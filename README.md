@@ -1,6 +1,6 @@
 # CCAO-F Academy
 
-Claude Certified Associate – Foundations(CCAO-F) 시험 대비 학습 코스. 7개 영역 레슨, 영어 연습 문제, 60문항 모의고사.
+Claude Certified Associate – Foundations(CCAO-F) 시험 대비 학습 코스. 6개 단원 레슨, 영어 연습 문제, 70문항 모의고사.
 
 https://thevoyager141.github.io/ccao-academy/
 

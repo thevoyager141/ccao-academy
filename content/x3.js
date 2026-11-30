@@ -4,7 +4,7 @@ window.CCAO_EXTRA.push(
   /* 2.1 기초 */
   { ts:"2.1", lvl:"기초",
     q:`A program manager at a youth nonprofit asks Claude to draft the outcomes section of a grant report from her program data. The draft says "participant engagement improved significantly" and "we recommend expanding to three new cities," but gives no time period, measure, or data behind either statement. What is the MOST appropriate next step before the report goes to the funder?`,
-    ko:`청소년 비영리단체의 사업 매니저가 사업 데이터를 바탕으로 지원금 보고서의 성과 부분 초안을 Claude에게 요청했다. 초안에는 "참여도가 크게 향상되었다"와 "3개 도시로 확대할 것을 권고한다"는 문장이 있지만, 두 문장 모두 기간, 측정 기준, 근거 데이터가 없다. 보고서를 후원 기관에 보내기 전 가장 적절한 다음 조치는 무엇인가?`,
+    ko:`청소년 비영리단체의 사업 매니저가 사업 데이터를 바탕으로 지원금 보고서의 성과 부분 초안을 Claude에게 요청했음. 초안에는 "참여도가 크게 향상되었다"와 "3개 도시로 확대할 것을 권고한다"는 문장이 있지만, 두 문장 모두 기간, 측정 기준, 근거 데이터가 없음. 보고서를 후원 기관에 보내기 전 가장 적절한 다음 조치는 무엇인가?`,
     opts:[
       {t:`Tie each claim and recommendation to specific figures and periods from her data, and cut any that the data cannot support.`, ko:`주장과 권고마다 자료의 구체적 수치와 기간을 붙이고, 데이터로 뒷받침되지 않는 것은 빼기`, ok:true},
       {t:`Send the section as written, since the funder already knows the program well and expects a short summary.`, ko:`후원 기관이 사업을 잘 알고 짧은 요약을 기대하므로 그대로 보내기`},
@@ -22,11 +22,11 @@ window.CCAO_EXTRA.push(
   /* 2.1 실전 */
   { ts:"2.1", lvl:"실전",
     q:`An operations manager receives two Claude outputs on the same afternoon: a list of activity ideas for the team's internal offsite, and a summary of a vendor's service agreement that the legal team will rely on when negotiating renewal terms. She is short on time and plans to give both the same quick read. What is the MOST appropriate approach?`,
-    ko:`운영 매니저가 같은 날 오후 Claude 결과물 두 개를 받았다. 첫째는 팀 내부 워크숍 활동 아이디어 목록이고, 둘째는 법무팀이 갱신 조건 협상에 활용할 공급업체 서비스 계약 요약이다. 시간이 부족해 두 결과물을 똑같이 빠르게 훑어볼 계획이다. 가장 적절한 방법은 무엇인가?`,
+    ko:`운영 매니저가 같은 날 오후 Claude 결과물 두 개를 받았음. 첫째는 팀 내부 워크숍 활동 아이디어 목록이고, 둘째는 법무팀이 갱신 조건 협상에 활용할 공급업체 서비스 계약 요약임. 시간이 부족해 두 결과물을 똑같이 빠르게 훑어볼 계획임. 가장 적절한 방법은 무엇인가?`,
     opts:[
       {t:`Give the ideas a light check, and verify every term in the agreement summary against the actual contract.`, ko:`아이디어 목록은 가볍게 확인하고, 계약 요약은 모든 조건을 실제 계약서와 대조하기`, ok:true},
       {t:`Check both outputs line by line against source material, so that her review standard stays consistent.`, ko:`검토 기준을 일관되게 유지하도록 두 결과물 모두 원자료와 한 줄씩 대조하기`},
-      {t:`Give both a quick read, since both came from the same Project with the same standing instructions.`, ko:`같은 Project와 같은 지시문에서 나왔으므로 두 결과물 모두 빠르게 훑어보기`},
+      {t:`Give both a quick read, since both came from the same Project with the same standing instructions.`, ko:`같은 프로젝트와 같은 지침에서 나왔으므로 두 결과물 모두 빠르게 훑어보기`},
       {t:`Ask Claude to rate the risk level of each output, and review in detail only the one that it rates as higher.`, ko:`Claude에게 결과물별 위험도를 매기게 하고 더 높다고 한 것만 자세히 검토하기`}
     ],
     explain:{ good:`검토 깊이는 결과물의 위험도에 맞춤. 내부 워크숍 아이디어는 틀려도 비용이 작으므로 가벼운 확인이면 충분함. 법무팀 협상의 근거가 될 계약 요약은 조건마다 원문 대조가 필요함.`,
@@ -40,7 +40,7 @@ window.CCAO_EXTRA.push(
   /* 2.2 기초 */
   { ts:"2.2", lvl:"기초",
     q:`A UX researcher asks Claude to summarize 24 customer interviews for the product team. Eight of the interviews were with customers over 60. The summary's five "key themes" all come from younger users, and the older customers' complaints about small text and hard-to-find buttons appear only as "a few users had other concerns." What is the MOST appropriate next step?`,
-    ko:`UX 리서처가 고객 인터뷰 24건을 제품팀용으로 요약해 달라고 Claude에게 요청했다. 이 중 8건은 60세 이상 고객 인터뷰였다. 요약의 "핵심 주제" 5개는 모두 젊은 사용자 의견에서 나왔고, 고령 고객의 작은 글씨와 찾기 어려운 버튼에 대한 불만은 "일부 사용자의 기타 의견"으로만 처리되었다. 가장 적절한 다음 조치는 무엇인가?`,
+    ko:`UX 리서처가 고객 인터뷰 24건을 제품팀용으로 요약해 달라고 Claude에게 요청했음. 이 중 8건은 60세 이상 고객 인터뷰였음. 요약의 "핵심 주제" 5개는 모두 젊은 사용자 의견에서 나왔고, 고령 고객의 작은 글씨와 찾기 어려운 버튼에 대한 불만은 "일부 사용자의 기타 의견"으로만 처리되었음. 가장 적절한 다음 조치는 무엇인가?`,
     opts:[
       {t:`Compare the summary against the interview breakdown, ask for themes by user group, and review the wording herself.`, ko:`인터뷰 구성과 요약을 비교하고, 사용자 집단별 주제를 요청한 뒤 표현을 직접 검토하기`, ok:true},
       {t:`Accept the summary, because every quote in it is accurate and the five themes reflect what most interviewees said.`, ko:`인용이 모두 정확하고 주제 5개가 다수 의견을 반영하므로 그대로 받아들이기`},
@@ -58,7 +58,7 @@ window.CCAO_EXTRA.push(
   /* 2.2 실전 */
   { ts:"2.2", lvl:"실전",
     q:`A communications lead is preparing her CEO's keynote for an industry conference that will be livestreamed. Claude's draft includes a quotation attributed to a well-known economist and a statistic from "a recent survey by a major consulting firm." She did not provide either source. The CEO wants the final text by tomorrow morning. What is the MOST appropriate action?`,
-    ko:`커뮤니케이션 리드가 생중계되는 업계 콘퍼런스의 CEO 기조연설문을 준비하고 있다. Claude 초안에는 유명 경제학자의 발언으로 소개된 인용문과 "대형 컨설팅사의 최근 조사"에서 나온 통계가 들어 있다. 리드는 두 출처 모두 제공하지 않았다. CEO는 내일 아침까지 최종 원고를 원한다. 가장 적절한 조치는 무엇인가?`,
+    ko:`커뮤니케이션 리드가 생중계되는 업계 콘퍼런스의 CEO 기조연설문을 준비하고 있음. Claude 초안에는 유명 경제학자의 발언으로 소개된 인용문과 "대형 컨설팅사의 최근 조사"에서 나온 통계가 들어 있음. 리드는 두 출처 모두 제공하지 않았음. CEO는 내일 아침까지 최종 원고를 원함. 가장 적절한 조치는 무엇인가?`,
     opts:[
       {t:`Locate the original sources for the quote and the statistic, and remove or replace anything she cannot trace.`, ko:`인용문과 통계의 원출처를 찾고, 추적할 수 없는 것은 빼거나 바꾸기`, ok:true},
       {t:`Ask Claude to provide a web link for each one, and keep the items that come with a link attached to them.`, ko:`Claude에게 각각의 웹 링크를 달라고 하고 링크가 붙은 항목은 유지하기`},
@@ -74,16 +74,16 @@ window.CCAO_EXTRA.push(
     principle:"원칙 ② 내보내기 전 검증" },
 
   /* 2.3 기초 */
-  { ts:"2.3", lvl:"기초",
+  { ts:"2.2", lvl:"기초",
     q:`An HR operations specialist used code execution to total overtime hours by department from a timesheet export. Most totals look reasonable, but one department's total is about double what she expected from last quarter. The totals will be shared with department heads next week. What should she do FIRST?`,
-    ko:`HR 운영 담당자가 근태 기록 추출 파일에서 부서별 초과근무 시간 합계를 Code Execution으로 계산했다. 대부분의 합계는 타당해 보이지만, 한 부서의 합계가 지난 분기를 기준으로 예상한 값의 약 두 배다. 합계는 다음 주 부서장들에게 공유된다. 가장 먼저 할 일은 무엇인가?`,
+    ko:`HR 운영 담당자가 근태 기록 추출 파일에서 부서별 초과근무 시간 합계를 코드 실행으로 계산했음. 대부분의 합계는 타당해 보이지만, 한 부서의 합계가 지난 분기를 기준으로 예상한 값의 약 두 배임. 합계는 다음 주 부서장들에게 공유됨. 가장 먼저 할 일은 무엇인가?`,
     opts:[
       {t:`Check how that total was calculated, such as which columns and filters were used and whether rows were duplicated.`, ko:`사용한 열과 필터, 행 중복 여부 등 그 합계의 계산 방식을 확인하기`, ok:true},
       {t:`Accept the figure as it is, because a result produced by running code is reliable in a way that a prose answer is not.`, ko:`코드를 실행해 나온 결과는 산문 답과 달리 신뢰할 수 있으므로 그대로 받아들이기`},
       {t:`Ask Claude to estimate the same total in prose without code, and use whichever figure seems more realistic.`, ko:`코드 없이 산문으로 같은 합계를 추정하게 하고 더 현실적인 값을 쓰기`},
       {t:`Run the same calculation three more times and report the average of the four results for that department.`, ko:`같은 계산을 세 번 더 실행해 그 부서의 네 결과 평균을 보고하기`}
     ],
-    explain:{ good:`Code Execution은 계산을 실제로 실행하지만, 코드는 Claude가 쓰므로 로직에 오류가 있을 수 있음. 이상한 값이 나오면 어떤 열과 조건으로 계산했는지, 중복 행이 들어갔는지부터 확인하고 고친 뒤 다시 실행함.`,
+    explain:{ good:`코드 실행은 계산을 실제로 실행하지만, 코드는 Claude가 쓰므로 로직에 오류가 있을 수 있음. 이상한 값이 나오면 어떤 열과 조건으로 계산했는지, 중복 행이 들어갔는지부터 확인하고 고친 뒤 다시 실행함.`,
       wrongs:[
         `<b>B:</b> 실행된 계산이라도 로직이 틀리면 값도 틀림. 보장되는 것은 확인하고 재실행할 수 있다는 점뿐임.`,
         `<b>C:</b> 산문 추정은 검증 수단이 아님. "더 현실적인 값"은 기준이 될 수 없음.`,
@@ -92,9 +92,9 @@ window.CCAO_EXTRA.push(
     principle:"원칙 ⑥ 원인 진단 후 수정" },
 
   /* 2.3 실전 (복수응답) */
-  { ts:"2.3", lvl:"실전", multi:2,
+  { ts:"2.2", lvl:"실전", multi:2,
     q:`A consultant asks Claude to estimate the size of the domestic pet insurance market for a client proposal. She asks the same question three times in separate chats and gets three different figures. The proposal is due to the client on Thursday, and the market size will appear on the opening slide. Which TWO actions are MOST appropriate? (Select TWO.)`,
-    ko:`컨설턴트가 고객 제안서에 넣을 국내 반려동물 보험 시장 규모를 Claude에게 추정해 달라고 했다. 별도 대화에서 같은 질문을 세 번 했더니 세 가지 다른 수치가 나왔다. 제안서는 목요일에 고객에게 가고, 시장 규모는 첫 슬라이드에 들어간다. 가장 적절한 조치 두 가지는 무엇인가? (두 개 선택)`,
+    ko:`컨설턴트가 고객 제안서에 넣을 국내 반려동물 보험 시장 규모를 Claude에게 추정해 달라고 했음. 별도 대화에서 같은 질문을 세 번 했더니 세 가지 다른 수치가 나왔음. 제안서는 목요일에 고객에게 가고, 시장 규모는 첫 슬라이드에 들어감. 가장 적절한 조치 두 가지는 무엇인가? (두 개 선택)`,
     opts:[
       {t:`Treat the disagreement as a sign that the figure is weak and must be checked before it is used.`, ko:`세 답이 갈린 것을 수치가 불확실하다는 신호로 보고 사용 전에 확인하기`, ok:true},
       {t:`Base the figure on an identified, authoritative source she has opened herself, and cite that source on the slide.`, ko:`직접 열어 본 신뢰할 수 있는 출처에 수치를 근거하고 슬라이드에 그 출처를 표기하기`, ok:true},
@@ -111,9 +111,9 @@ window.CCAO_EXTRA.push(
     principle:"원칙 ② 내보내기 전 검증" },
 
   /* 2.4 기초 */
-  { ts:"2.4", lvl:"기초",
+  { ts:"2.3", lvl:"기초",
     q:`A team lead at a marketing agency is writing a review rule after a client presentation went out with a wrong growth figure that Claude had produced. She wants a rule that will actually prevent a repeat without slowing down low-risk internal work. Which version of the rule is MOST effective?`,
-    ko:`마케팅 대행사 팀장이 Claude가 만든 틀린 성장률 수치가 고객 발표 자료에 들어간 채 나간 뒤 검토 규칙을 만들고 있다. 저위험 내부 작업은 늦추지 않으면서 같은 일이 다시 생기지 않게 막는 규칙을 원한다. 가장 효과적인 규칙은 무엇인가?`,
+    ko:`마케팅 대행사 팀장이 Claude가 만든 틀린 성장률 수치가 고객 발표 자료에 들어간 채 나간 뒤 검토 규칙을 만들고 있음. 저위험 내부 작업은 늦추지 않으면서 같은 일이 다시 생기지 않게 막는 규칙을 원함. 가장 효과적인 규칙은 무엇인가?`,
     opts:[
       {t:`Before any client deliverable is sent, the account lead checks its figures, client names, and commitments against source files.`, ko:`고객 산출물은 발송 전에 담당 리드가 수치, 고객명, 약속 문구를 원자료와 대조함`, ok:true},
       {t:`Someone on the team should take a look at any AI-generated content whenever they have some free time available.`, ko:`팀원 중 누군가가 시간이 날 때 AI가 만든 콘텐츠를 살펴봄`},
@@ -129,9 +129,9 @@ window.CCAO_EXTRA.push(
     principle:"원칙 ⑤ 정책·사람 판단 우선" },
 
   /* 2.4 실전 */
-  { ts:"2.4", lvl:"실전",
+  { ts:"2.3", lvl:"실전",
     q:`An event planner is deciding whether to cancel an outdoor festival because a major storm is forecast. Claude summarized the venue contract's cancellation terms, including clause numbers and the penalty amounts. Cancelling would cost the company a large fee that cannot be recovered, and the decision must be made within two days. What is the MOST appropriate next step?`,
-    ko:`행사 기획자가 대형 폭풍 예보 때문에 야외 축제를 취소할지 결정하고 있다. Claude는 조항 번호와 위약금 금액을 포함해 장소 계약서의 취소 조건을 요약했다. 취소하면 회사는 돌려받을 수 없는 큰 비용을 내야 하고, 결정은 이틀 안에 해야 한다. 가장 적절한 다음 조치는 무엇인가?`,
+    ko:`행사 기획자가 대형 폭풍 예보 때문에 야외 축제를 취소할지 결정하고 있음. Claude는 조항 번호와 위약금 금액을 포함해 장소 계약서의 취소 조건을 요약했음. 취소하면 회사는 돌려받을 수 없는 큰 비용을 내야 하고, 결정은 이틀 안에 해야 함. 가장 적절한 다음 조치는 무엇인가?`,
     opts:[
       {t:`Have the contract owner or a legal reviewer confirm the cancellation terms in the actual contract before deciding.`, ko:`결정 전에 계약 담당자나 법무 검토자가 실제 계약서에서 취소 조건을 확인하게 하기`, ok:true},
       {t:`Make the decision based on the summary, since it cites specific clause numbers that point to the actual contract.`, ko:`실제 계약서를 가리키는 조항 번호가 있으므로 요약을 근거로 결정하기`},
@@ -147,9 +147,9 @@ window.CCAO_EXTRA.push(
     principle:"원칙 ⑤ 정책·사람 판단 우선" },
 
   /* 2.5 기초 */
-  { ts:"2.5", lvl:"기초",
+  { ts:"2.4", lvl:"기초",
     q:`A nonprofit communications coordinator has an accurate draft of the monthly volunteer newsletter from Claude. Almost every sentence includes hedges such as "may possibly," "in some cases it could be said," and "to a certain extent," which makes the main points hard to find. Which edit is MOST appropriate?`,
-    ko:`비영리단체 커뮤니케이션 코디네이터에게 Claude가 쓴 월간 자원봉사자 뉴스레터의 정확한 초안이 있다. 거의 모든 문장에 "어쩌면 ~일 수도", "경우에 따라서는", "어느 정도는" 같은 단서가 붙어 있어 요점을 찾기 어렵다. 가장 적절한 편집은 무엇인가?`,
+    ko:`비영리단체 커뮤니케이션 코디네이터에게 Claude가 쓴 월간 자원봉사자 뉴스레터의 정확한 초안이 있음. 거의 모든 문장에 "어쩌면 ~일 수도", "경우에 따라서는", "어느 정도는" 같은 단서가 붙어 있어 요점을 찾기 어려움. 가장 적절한 편집은 무엇인가?`,
     opts:[
       {t:`Cut the unnecessary hedges and repetition while keeping the facts and any uncertainties that are real.`, ko:`사실과 실제로 불확실한 부분은 남기고 불필요한 단서와 반복을 지우기`, ok:true},
       {t:`Add more statistics to each paragraph so that every cautious statement is backed up by some supporting data.`, ko:`조심스러운 문장마다 근거가 붙도록 단락마다 통계를 더 넣기`},
@@ -165,9 +165,9 @@ window.CCAO_EXTRA.push(
     principle:"원칙 ⑥ 원인 진단 후 수정" },
 
   /* 2.5 실전 (복수응답) */
-  { ts:"2.5", lvl:"실전", multi:2,
+  { ts:"2.4", lvl:"실전", multi:2,
     q:`A university communications team must post a public FAQ for students and parents about a data incident in the campus housing system. Their prompt already includes the confirmed facts, the audience, the tone, and the topics to cover. Because the FAQ is sensitive and cannot be quietly taken back once posted, they want the best possible version. Which TWO actions are MOST appropriate? (Select TWO.)`,
-    ko:`대학 커뮤니케이션팀이 기숙사 시스템 데이터 사고에 대해 학생과 학부모용 공개 FAQ를 게시해야 한다. 프롬프트에는 이미 확인된 사실, 대상, 어조, 다룰 주제가 들어 있다. FAQ는 민감하고 게시 후 조용히 거둘 수 없으므로 최선의 버전을 원한다. 가장 적절한 조치 두 가지는 무엇인가? (두 개 선택)`,
+    ko:`대학 커뮤니케이션팀이 기숙사 시스템 데이터 사고에 대해 학생과 학부모용 공개 FAQ를 게시해야 함. 프롬프트에는 이미 확인된 사실, 대상, 어조, 다룰 주제가 들어 있음. FAQ는 민감하고 게시 후 조용히 거둘 수 없으므로 최선의 버전을 원함. 가장 적절한 조치 두 가지는 무엇인가? (두 개 선택)`,
     opts:[
       {t:`Generate several drafts and compare them against set criteria such as accuracy to confirmed facts, clarity, and tone.`, ko:`여러 초안을 받아 확인된 사실과의 일치, 명료성, 어조 같은 기준으로 비교하기`, ok:true},
       {t:`After editing the chosen draft, have the responsible officer review it against the confirmed facts before posting.`, ko:`선택한 초안을 편집한 뒤 게시 전에 책임자가 확인된 사실과 대조해 검토하게 하기`, ok:true},
@@ -184,13 +184,13 @@ window.CCAO_EXTRA.push(
     principle:"원칙 ⑤ 정책·사람 판단 우선" },
 
   /* 2.6 기초 */
-  { ts:"2.6", lvl:"기초",
+  { ts:"2.4", lvl:"기초",
     q:`A team lead wants a rough sense of how many hours per week her eight-person team spends writing meeting notes. She will mention it in an informal one-on-one with her manager about whether to try a new note-taking routine; no report or decision document will be produced. Which output is MOST appropriate?`,
-    ko:`팀장이 8명 팀원이 회의록 작성에 매주 쓰는 시간을 대략 알고 싶어 한다. 새 회의록 작성 방식을 시도할지 상사와 편하게 나누는 1:1 대화에서 언급할 예정이며, 보고서나 의사결정 문서는 만들지 않는다. 가장 적절한 출력은 무엇인가?`,
+    ko:`팀장이 8명 팀원이 회의록 작성에 매주 쓰는 시간을 대략 알고 싶어 함. 새 회의록 작성 방식을 시도할지 상사와 편하게 나누는 1:1 대화에서 언급할 예정이며, 보고서나 의사결정 문서는 만들지 않음. 가장 적절한 출력은 무엇인가?`,
     opts:[
       {t:`A quick inline estimate with its assumptions stated, such as the number of meetings and minutes per set of notes.`, ko:`회의 수, 회의록당 소요 시간 같은 가정을 밝힌 간단한 인라인 추정`, ok:true},
-      {t:`A code execution analysis of the team's full calendar export, reviewed by the finance team before the conversation.`, ko:`팀 전체 일정 추출 파일을 Code Execution으로 분석하고 대화 전에 재무팀 검토를 받기`},
-      {t:`An Artifact dashboard that tracks note-taking hours by person and by week for the next several months.`, ko:`앞으로 몇 달간 사람별·주별 회의록 작성 시간을 추적하는 Artifact 대시보드`},
+      {t:`A code execution analysis of the team's full calendar export, reviewed by the finance team before the conversation.`, ko:`팀 전체 일정 추출 파일을 코드 실행으로 분석하고 대화 전에 재무팀 검토를 받기`},
+      {t:`An Artifact dashboard that tracks note-taking hours by person and by week for the next several months.`, ko:`앞으로 몇 달간 사람별·주별 회의록 작성 시간을 추적하는 아티팩트 대시보드`},
       {t:`A structured table with a defined column schema for every meeting held by the team in the past quarter.`, ko:`지난 분기 팀의 모든 회의를 정해진 열 구조로 정리한 구조화 표`}
     ],
     explain:{ good:`대략적인 규모를 가늠하는 저위험 내부 대화용이므로 산문 추정으로 충분함. 가정을 함께 밝혀 두면 상사도 숫자의 성격을 알 수 있음. 정밀한 계산이나 추적 도구는 이 용도에 비해 과함.`,
@@ -202,13 +202,13 @@ window.CCAO_EXTRA.push(
     principle:"원칙 ③ 요구에 맞는 선택" },
 
   /* 2.6 실전 (복수응답) */
-  { ts:"2.6", lvl:"실전", multi:2,
+  { ts:"2.4", lvl:"실전", multi:2,
     q:`A grants manager runs a Claude Project whose knowledge base holds the 2023, 2024, and 2025 versions of a foundation's application guidelines. Recent drafts sometimes state eligibility rules that were dropped in 2025, and colleagues are starting to copy those drafts into live applications. Which TWO actions are MOST appropriate? (Select TWO.)`,
-    ko:`지원금 담당 매니저가 운영하는 Claude Project의 지식 베이스에 재단 신청 지침 2023년판, 2024년판, 2025년판이 모두 들어 있다. 최근 초안에 2025년에 삭제된 자격 요건이 가끔 나오고, 동료들은 그 초안을 실제 신청서에 옮기기 시작했다. 가장 적절한 조치 두 가지는 무엇인가? (두 개 선택)`,
+    ko:`지원금 담당 매니저가 운영하는 Claude 프로젝트의 지식 기반에 재단 신청 지침 2023년판, 2024년판, 2025년판이 모두 들어 있음. 최근 초안에 2025년에 삭제된 자격 요건이 가끔 나오고, 동료들은 그 초안을 실제 신청서에 옮기기 시작했음. 가장 적절한 조치 두 가지는 무엇인가? (두 개 선택)`,
     opts:[
-      {t:`Remove the superseded 2023 and 2024 guidelines from the knowledge base so that only the current version remains.`, ko:`지식 베이스에서 대체된 2023년판과 2024년판을 지워 현행판만 남기기`, ok:true},
+      {t:`Remove the superseded 2023 and 2024 guidelines from the knowledge base so that only the current version remains.`, ko:`지식 기반에서 대체된 2023년판과 2024년판을 지워 현행판만 남기기`, ok:true},
       {t:`Check every eligibility statement in recent drafts, including any already copied into applications, against the 2025 guidelines.`, ko:`이미 신청서에 옮긴 것을 포함해 최근 초안의 자격 요건 문장을 모두 2025년판과 대조하기`, ok:true},
-      {t:`Switch the Project to a more capable model so that it can tell on its own which guideline version is current.`, ko:`어느 지침이 현행인지 스스로 구분하도록 Project를 더 상위 모델로 바꾸기`},
+      {t:`Switch the Project to a more capable model so that it can tell on its own which guideline version is current.`, ko:`어느 지침이 현행인지 스스로 구분하도록 프로젝트를 더 상위 모델로 바꾸기`},
       {t:`Ask Claude for longer drafts that describe the eligibility rules from all three years so nothing is missed.`, ko:`누락이 없도록 세 연도의 자격 요건을 모두 설명하는 더 긴 초안을 요청하기`},
       {t:`Paste all three guideline versions into each new chat as well, so that Claude has the full history in front of it.`, ko:`Claude가 전체 이력을 보도록 새 대화마다 세 버전 지침을 모두 붙여 넣기`}
     ],

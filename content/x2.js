@@ -40,7 +40,7 @@ window.CCAO_EXTRA.push(
       {t:`Ask Claude to write a broad set of replies first, then check which of the tickets each reply would have answered.`, ko:`답변을 넓게 먼저 쓰게 한 뒤, 각 답변이 어떤 티켓에 해당했을지 확인하기`},
       {t:`Split the tickets into six batches and ask for replies in a separate conversation for each batch of fifty tickets.`, ko:`티켓을 50건씩 여섯 묶음으로 나누고 묶음마다 별도 대화에서 답변을 요청하기`}
     ],
-    explain:{ good:`문의 유형 분류와 건수는 어떤 답변을 쓸지 정하는 근거이므로 먼저 만들고 사람이 확인해야 함. 분류가 맞는지 확인한 뒤 상위 유형부터 답변을 쓰면 단계마다 근거를 설명할 수 있음. 건수 집계는 Code Execution으로 하면 더 믿을 수 있음.`,
+    explain:{ good:`문의 유형 분류와 건수는 어떤 답변을 쓸지 정하는 근거이므로 먼저 만들고 사람이 확인해야 함. 분류가 맞는지 확인한 뒤 상위 유형부터 답변을 쓰면 단계마다 근거를 설명할 수 있음. 건수 집계는 코드 실행으로 하면 더 믿을 수 있음.`,
       wrongs:[`<b>B:</b> 분류와 작성을 한 번에 하면 어떤 기준으로 흔한 문의를 골랐는지 확인할 지점이 없음.`,
               `<b>C:</b> 답변을 먼저 쓰고 근거를 나중에 맞추는 순서임. 실제로 많은 문의 유형이 빠질 수 있음.`,
               `<b>D:</b> 묶음마다 따로 처리하면 공통 분류가 없어 전체에서 어떤 문의가 가장 흔한지 알 수 없음.`]},
@@ -79,20 +79,20 @@ window.CCAO_EXTRA.push(
 
   { ts:"1.3", lvl:"실전",
     q:`Each month, a finance coordinator asks Claude in the team's Project to summarize department expenses. Every month the first draft includes internal test accounts and shows amounts in won instead of thousands of won, and she fixes both with follow-up messages. A colleague will take over the report next quarter. What is the BEST way to handle these fixes?`,
-    ko:`재무 담당자가 매달 팀 Project에서 Claude에 부서별 경비 요약을 요청함. 매달 첫 초안에는 내부 테스트 계정이 포함되고 금액이 천 원 단위가 아닌 원 단위로 나와서, 후속 메시지로 두 가지를 고침. 다음 분기부터는 동료가 이 보고서를 맡게 됨. 이 수정 사항을 처리하는 가장 좋은 방법은 무엇인가?`,
+    ko:`재무 담당자가 매달 팀 프로젝트에서 Claude에 부서별 경비 요약을 요청함. 매달 첫 초안에는 내부 테스트 계정이 포함되고 금액이 천 원 단위가 아닌 원 단위로 나와서, 후속 메시지로 두 가지를 고침. 다음 분기부터는 동료가 이 보고서를 맡게 됨. 이 수정 사항을 처리하는 가장 좋은 방법은 무엇인가?`,
     opts:[
-      {t:`Add both rules to the Project instructions so every future summary starts with them already applied.`, ko:`앞으로의 모든 요약이 처음부터 반영하도록 두 규칙을 프로젝트 지시문에 추가하기`, ok:true},
+      {t:`Add both rules to the Project instructions so every future summary starts with them already applied.`, ko:`앞으로의 모든 요약이 처음부터 반영하도록 두 규칙을 프로젝트 지침에 추가하기`, ok:true},
       {t:`Keep sending the two follow-up messages each month, since the second draft always comes out correct anyway.`, ko:`두 번째 초안은 항상 맞게 나오므로 매달 후속 메시지 두 개를 계속 보내기`},
       {t:`Write the two fixes in a handover note so the colleague remembers to send the same follow-up messages each month.`, ko:`동료가 매달 같은 후속 메시지를 보내는 것을 잊지 않도록 인수인계 메모에 두 수정 사항을 적기`},
-      {t:`Switch the Project to a more capable model so it learns to exclude test accounts without being told again.`, ko:`다시 말하지 않아도 테스트 계정을 빼도록 Project를 더 역량 높은 모델로 바꾸기`}
+      {t:`Switch the Project to a more capable model so it learns to exclude test accounts without being told again.`, ko:`다시 말하지 않아도 테스트 계정을 빼도록 프로젝트를 더 역량 높은 모델로 바꾸기`}
     ],
-    explain:{ good:`매달 같은 수정을 반복한다면 그 수정은 대화가 아닌 설정에 있어야 함. 프로젝트 지시문에 두 규칙을 넣으면 첫 초안부터 반영되고, 업무를 넘겨받는 동료도 같은 결과를 얻음. 수정 라운드를 줄이는 동시에 인수인계 과정에서 수정이 빠지는 위험도 막음.`,
+    explain:{ good:`매달 같은 수정을 반복한다면 그 수정은 대화가 아닌 설정에 있어야 함. 프로젝트 지침에 두 규칙을 넣으면 첫 초안부터 반영되고, 업무를 넘겨받는 동료도 같은 결과를 얻음. 수정 라운드를 줄이는 동시에 인수인계 과정에서 수정이 빠지는 위험도 막음.`,
       wrongs:[`<b>B:</b> 매달 같은 수정 라운드에 시간을 씀. 수정 내용이 대화 안에만 있어 업무를 넘겨받는 동료에게 전달되지 않음.`,
               `<b>C:</b> 사람의 기억에 의존하는 방식임. 한 번이라도 잊으면 테스트 계정이 포함된 보고서가 나감.`,
               `<b>D:</b> 모델이 바뀌어도 조직의 규칙(테스트 계정 제외, 천 원 단위)은 알려 주지 않으면 알 수 없음.`]},
     principle:"원칙 ④ 반복 맥락의 설정화" },
 
-  { ts:"1.4", lvl:"기초", multi:2,
+  { ts:"1.2", lvl:"기초", multi:2,
     q:`A university career center coordinator wants Claude to draft an email inviting alumni to mentor current students for one semester. She wants a usable draft on the first try but does not want to write the email herself. Which TWO things should her prompt specify MOST clearly? (Select TWO.)`,
     ko:`대학 취업지원센터 담당자가 졸업생에게 한 학기 동안 재학생 멘토를 맡아 달라고 부탁하는 이메일 초안을 Claude에 요청하려 함. 첫 시도에 쓸 만한 초안을 원하지만 이메일을 직접 쓰고 싶지는 않음. 프롬프트에서 가장 분명하게 정해야 할 두 가지는 무엇인가? (두 개 선택)`,
     opts:[
@@ -108,7 +108,7 @@ window.CCAO_EXTRA.push(
               `<b>E:</b> 제약을 최소로 두는 방식은 브레인스토밍에 맞음. 독자에게 보낼 글은 형태를 정해야 함.`]},
     principle:"원칙 ③ 요구에 맞는 선택" },
 
-  { ts:"1.4", lvl:"실전",
+  { ts:"1.2", lvl:"실전",
     q:`A product marketing manager ran a loose brainstorm with Claude and now has 40 varied tagline ideas for a budgeting app. She needs three to test with customers next week, and the legal team bans any claim about guaranteed savings. What is the BEST next prompt?`,
     ko:`제품 마케팅 매니저가 Claude와 조건을 느슨하게 둔 브레인스토밍을 해서 가계부 앱 슬로건 후보 40개를 다양하게 받음. 다음 주 고객 테스트에 쓸 3개가 필요하고, 법무팀은 절약 효과를 보장하는 표현을 금지함. 다음 프롬프트로 가장 좋은 것은 무엇인가?`,
     opts:[
