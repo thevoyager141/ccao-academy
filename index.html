@@ -1462,7 +1462,6 @@ function startReview(d){
 
 /* ================= 직접 써 보기 ================= */
 const GRADES = [["right","맞음"],["part","일부"],["wrong","틀림"]];
-const SCONF = [["sure","확실함"],["unsure","애매함"],["none","모름"]];
 let SP = null;
 function esc(t){ return String(t||"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function SD(){ return window.CCAO_STUDY || {map:{blanks:{},setOf:{}}, sets:[]}; }
@@ -1473,8 +1472,7 @@ function setQNo(set, id){ return setIds(set).indexOf(id) + 1; }
 function mapIds(){ return Object.keys(SD().map.blanks); }
 function studyStore(){ const s = store.get(); s.study = s.study || {}; s.study.v3 = s.study.v3 || {draft:{}, runs:{}}; return s; }
 function lastRun(key){ const v = (store.get().study||{}).v3; const L = v && v.runs[key]; return L && L.length ? L[L.length-1] : null; }
-function weakItems(run){ return run ? Object.entries(run.items).filter(([id,v])=>v.grade!=="right" || v.conf!=="sure") : []; }
-function riskItems(run){ return run ? Object.entries(run.items).filter(([id,v])=>v.conf==="sure" && v.grade!=="right") : []; }
+function weakItems(run){ return run ? Object.entries(run.items).filter(([id,v])=>v.grade!=="right") : []; }
 function normT(t){ return String(t||"").replace(/[\s·.,ㆍ・:]/g,""); }
 function mapDone(){ return !!lastRun("map"); }
 function setTitle(set){
@@ -1535,17 +1533,17 @@ function openStudy(){
     <div class="phead">
       <div class="eyebrow">WRITE FROM MEMORY</div>
       <h1>직접 써 보기</h1>
-      <div class="pdesc">파트마다 나오는 업무 처리 흐름 지도로 공부함. 먼저 지도의 굵은 글씨를 보지 않고 채우고, 그다음 지도의 상자마다 알아야 하는 개념을 주관식으로 풂. 칸마다 확신도를 고르고, 기준 답과 맞춰 본 뒤 직접 채점함.</div>
+      <div class="pdesc">파트마다 나오는 업무 처리 흐름 지도로 공부함. 먼저 지도의 굵은 글씨를 보지 않고 채우고, 그다음 지도의 상자마다 알아야 하는 개념의 설명을 주관식으로 씀. 기준 답과 맞춰 본 뒤 직접 채점함.</div>
     </div>
     <h2 class="sh2">1단계. 흐름 지도 채우기</h2>
     <div class="wcard">
       <div class="scue">굵은 글씨 빈칸 ${mn}개</div>
       <div class="muted" style="font-size:calc(13px*var(--fs))">상자 제목 5개, 되돌아가는 줄 3칸, 공통 줄 3칸을 채움. 작은 회색 글씨는 그대로 보임.</div>
-      <div class="muted" style="font-size:calc(13px*var(--fs));margin-top:2px">${mr? `마지막 ${mr.when} · 맞음 ${Object.values(mr.items).filter(v=>v.grade==="right").length}/${mn} · <span style="color:var(--no)">확실했는데 틀림 ${riskItems(mr).length}</span>` : "아직 채우지 않음"}</div>
+      <div class="muted" style="font-size:calc(13px*var(--fs));margin-top:2px">${mr? `마지막 ${mr.when} · 맞음 ${Object.values(mr.items).filter(v=>v.grade==="right").length}/${mn}` : "아직 채우지 않음"}</div>
       <div style="margin-top:10px"><button class="btn btn-primary" style="padding:9px 16px;font-size:calc(13.5px*var(--fs))" onclick="openStudyMap()">${mr? "다시 채우기" : "채우기 시작"}</button></div>
     </div>
     <h2 class="sh2">2단계. 상자별 주관식</h2>
-    <p class="muted" style="font-size:calc(13.5px*var(--fs));margin:-4px 0 10px">${mr? "" : "1단계를 한 번 저장하면 상자 제목이 보임. "}상자마다 그 단계에서 알아야 하는 개념을 묻는 문제가 나오고, 개념 이름과 설명을 직접 씀.</p>
+    <p class="muted" style="font-size:calc(13.5px*var(--fs));margin:-4px 0 10px">${mr? "" : "1단계를 한 번 저장하면 상자 제목이 보임. "}상자마다 그 단계에서 알아야 하는 개념 이름이 나오고, 그 개념의 설명을 직접 씀.</p>
     ${studyMap("nav")}
     ${weakSets.length? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px">${weakSets.map(set=>`<button class="btn btn-ghost" style="padding:8px 14px;font-size:calc(13px*var(--fs))" onclick="openStudySet('${set.id}', true)">${setTitle(set)} 약한 문제 ${weakItems(lastRun(set.id)).length}개 다시 풀기</button>`).join("")}</div>`:""}
     ${studyWeakHTML()}
@@ -1555,10 +1553,10 @@ function openStudy(){
 function studyWeakHTML(){
   const rows = [];
   ["map", ...SD().sets.map(x=>x.id)].forEach(key=>{ const r = lastRun(key); if(!r) return;
-    weakItems(r).forEach(([id,v])=>rows.push(`<tr><td>${key==="map"? "흐름 지도" : esc(studySet(key).dom)}</td><td>${itemLabel(key,id)}</td><td>${(SCONF.find(c=>c[0]===v.conf)||[])[1]||"-"}</td><td>${(GRADES.find(g=>g[0]===v.grade)||[])[1]||"-"}${v.conf==="sure"&&v.grade!=="right"? `<span class="sflag">위험</span>`:""}</td></tr>`)); });
+    weakItems(r).forEach(([id,v])=>rows.push(`<tr><td>${key==="map"? "흐름 지도" : esc(studySet(key).dom)}</td><td>${itemLabel(key,id)}</td><td>${(GRADES.find(g=>g[0]===v.grade)||[])[1]||"-"}</td></tr>`)); });
   if(!rows.length) return "";
   return `<h2 class="sh2">다시 볼 칸</h2>
-    <div class="prose"><div class="tbl"><table><tr><th>단원</th><th>칸</th><th>확신도</th><th>채점</th></tr>${rows.join("")}</table></div></div>`;
+    <div class="prose"><div class="tbl"><table><tr><th>단원</th><th>칸</th><th>채점</th></tr>${rows.join("")}</table></div></div>`;
 }
 function studyStart(key, ids, onlyWeak){
   const s = studyStore(); const draft = (s.study.v3.draft[key] = s.study.v3.draft[key] || {}); store.set(s);
@@ -1570,21 +1568,18 @@ function openStudyMap(){
   renderStudyMap();
 }
 function gradeHTML(id){ return `<div class="conf sgrade"><span class="conf-t">채점</span>${GRADES.map(([k,l])=>`<button class="cbtn ${SP.grades[id]===k?"on":""}" onclick="studyGrade('${id}','${k}')">${l}</button>`).join("")}</div>`; }
-function confHTML2(id, sel, locked){
-  return `<div class="conf"><span class="conf-t">확신도</span>${SCONF.map(([k,l])=>`<button class="cbtn ${sel===k?"on":""}" ${locked? "disabled":""} onclick="studyConf('${id}','${k}')">${l}</button>`).join("")}</div>`;
-}
 function studyButtons(){
-  const allConf = SP.ids.every(id=>SP.draft[id] && SP.draft[id].conf), allGraded = SP.ids.every(id=>SP.grades[id]);
+  const allGraded = SP.ids.every(id=>SP.grades[id]);
   return `<div style="margin:22px 0 10px;display:flex;gap:10px;flex-wrap:wrap">
       ${SP.revealed? `<button class="btn btn-primary" ${allGraded? "":"disabled"} id="stSave" onclick="studySave()">결과 저장</button>`
-                   : `<button class="btn btn-primary" ${allConf? "":"disabled"} id="stReveal" onclick="studyReveal()">답 맞춰 보기</button>`}
+                   : `<button class="btn btn-primary" id="stReveal" onclick="studyReveal()">답 맞춰 보기</button>`}
       <button class="btn btn-ghost" onclick="openStudy()">목록으로</button>
     </div>
     <p class="howto" id="stHint" style="margin-bottom:40px">${studyHint()}</p>`;
 }
 function studyHint(){
   if(SP.revealed) return SP.ids.every(id=>SP.grades[id]) ? "" : "모든 칸을 채점해야 저장됨";
-  return SP.ids.every(id=>SP.draft[id] && SP.draft[id].conf) ? "" : "모든 칸에 확신도를 골라야 답을 맞춰 볼 수 있음. 모르는 칸은 비워 두고 '모름'을 고름";
+  return "모르는 칸은 비워 두고 답을 맞춰 봐도 됨";
 }
 function renderStudyMap(){
   const B = SD().map.blanks;
@@ -1594,15 +1589,15 @@ function renderStudyMap(){
     <div class="phead">
       <div class="eyebrow">1단계 · WRITE FROM MEMORY</div>
       <h1>흐름 지도 채우기</h1>
-      <div class="pdesc">${SP.revealed? "빈칸 아래 초록 글씨가 기준 답임. 아래 목록에서 칸마다 맞음, 일부, 틀림을 고름. 띄어쓰기와 가운뎃점이 달라도 뜻이 같으면 맞음." : "지도의 굵은 글씨가 빈칸으로 바뀌어 있음. 보지 않고 채운 뒤 아래 목록에서 칸마다 확신도를 고름. 쓰는 내용은 이 브라우저에 자동 저장됨."}</div>
+      <div class="pdesc">${SP.revealed? "빈칸 아래 초록 글씨가 기준 답임. 아래 목록에서 칸마다 맞음, 일부, 틀림을 고름. 띄어쓰기와 가운뎃점이 달라도 뜻이 같으면 맞음." : "지도의 굵은 글씨가 빈칸으로 바뀌어 있음. 작은 회색 글씨를 보고 어느 파트인지 떠올린 뒤 보지 않고 채움. 쓰는 내용은 이 브라우저에 자동 저장됨."}</div>
     </div>
     ${studyMap("fill")}
-    <h2 class="sh2">칸별 ${SP.revealed? "채점" : "확신도"}</h2>
+    ${SP.revealed? `<h2 class="sh2">칸별 채점</h2>
     <div class="mlist">${SP.ids.map(id=>{ const v = SP.draft[id] || {};
       return `<div class="mrowc" id="si_${id}">
-        <div class="mlab">${B[id].label}${SP.revealed? `<div class="mmine">내 답: ${v.text? esc(v.text) : "(비움)"} · 기준 답: <b>${B[id].ans}</b></div>`:""}</div>
-        ${confHTML2(id, v.conf, SP.revealed)}${SP.revealed? gradeHTML(id) : ""}
-      </div>`; }).join("")}</div>
+        <div class="mlab">${B[id].label}<div class="mmine">내 답: ${v.text? esc(v.text) : "(비움)"} · 기준 답: <b>${B[id].ans}</b></div></div>
+        ${gradeHTML(id)}
+      </div>`; }).join("")}</div>` : ""}
     ${studyButtons()}
   </div>`;
 }
@@ -1628,15 +1623,14 @@ function renderStudySet(){
     <div class="phead">
       <div class="eyebrow">2단계 · ${set.dom}</div>
       <h1>${setTitle(set)}</h1>
-      <div class="pdesc">${SP.revealed? "문제마다 기준 답과 비교해 맞음, 일부, 틀림을 고름." : "지도에서 표시된 단계의 개념을 묻는 문제임. 문제마다 개념 이름과 설명을 보지 않고 쓰고, 확신도를 고름. 쓰는 내용은 이 브라우저에 자동 저장됨."}${SP.onlyWeak? " 지난번에 애매했거나 틀린 문제만 나옴." : ""}</div>
+      <div class="pdesc">${SP.revealed? "문제마다 기준 답과 비교해 맞음, 일부, 틀림을 고름." : "지도에서 표시된 단계의 개념을 묻는 문제임. 문제에 나온 개념의 설명을 보지 않고 씀. 쓰는 내용은 이 브라우저에 자동 저장됨."}${SP.onlyWeak? " 지난번에 애매했거나 틀린 문제만 나옴." : ""}</div>
     </div>
     ${studyMap("here", set.id)}
     ${set.groups.map((g,i)=>{ const ids = g.items.map((_,j)=>`g${i}_${j}`).filter(x=>inSet.has(x)); if(!ids.length) return "";
       return `<h3 class="sgh">${g.h}</h3>${ids.map(id=>{ const it = setItem(set,id), v = SP.draft[id] || {}, ro = SP.revealed ? "readonly" : "";
         return `<div class="wcard" id="si_${id}">
           <div class="scue"><span class="qno">문제 ${setQNo(set,id)}</span> ${esc(it.q)}</div>
-          <textarea id="st_${id}" ${ro} placeholder="개념 이름과 설명" oninput="studyType('${id}','text',this.value)">${esc(v.text)}</textarea>
-          ${confHTML2(id, v.conf, SP.revealed)}
+          <textarea id="st_${id}" ${ro} placeholder="설명" oninput="studyType('${id}','text',this.value)">${esc(v.text)}</textarea>
           ${SP.revealed? `<div class="sref"><b>기준 답: ${esc(it.name)}</b><br>${esc(it.def)}</div>${itemKeysHTML(it, v.text)}${gradeHTML(id)}` : ""}
         </div>`; }).join("")}`; }).join("")}
     ${studyButtons()}
@@ -1644,12 +1638,6 @@ function renderStudySet(){
 }
 function studySaveDraft(){ const s = studyStore(); s.study.v3.draft[SP.key] = SP.draft; store.set(s); }
 function studyType(id, f, val){ SP.draft[id] = SP.draft[id] || {}; SP.draft[id][f] = val; studySaveDraft(); }
-function studyConf(id, k){
-  SP.draft[id] = SP.draft[id] || {}; SP.draft[id].conf = k; studySaveDraft();
-  const el = document.querySelector(`#si_${id} .conf`); if(el) el.outerHTML = confHTML2(id, k, false);
-  const b = document.getElementById("stReveal"); if(b) b.disabled = !SP.ids.every(x=>SP.draft[x] && SP.draft[x].conf);
-  const h = document.getElementById("stHint"); if(h) h.textContent = studyHint();
-}
 function studyReveal(){ SP.revealed = true; SP.key==="map" ? renderStudyMap() : renderStudySet(); window.scrollTo(0,0); }
 function studyGrade(id, k){
   SP.grades[id] = k;
@@ -1660,14 +1648,13 @@ function studyGrade(id, k){
 function studySave(){
   const s = studyStore(); const prev = lastRun(SP.key);
   const items = Object.assign({}, prev && SP.onlyWeak ? prev.items : {});
-  SP.ids.forEach(id=>{ const v = SP.draft[id] || {}; items[id] = {text:v.text||"", conf:v.conf||"none", grade:SP.grades[id]}; });
+  SP.ids.forEach(id=>{ const v = SP.draft[id] || {}; items[id] = {text:v.text||"", grade:SP.grades[id]}; });
   (s.study.v3.runs[SP.key] = s.study.v3.runs[SP.key] || []).push({when:new Date().toISOString().slice(0,10), items});
   SP.ids.forEach(id=>{ delete SP.draft[id]; });
   s.study.v3.draft[SP.key] = SP.draft; store.set(s);
   const key = SP.key, ids = SP.ids, run = lastRun(key);
   const cnt = k => ids.filter(id=>SP.grades[id]===k).length;
-  const risk = ids.filter(id=>items[id].conf==="sure" && items[id].grade!=="right");
-  const vague = ids.filter(id=>items[id].conf!=="sure");
+  const miss = ids.filter(id=>items[id].grade!=="right");
   const title = key==="map" ? "흐름 지도 채우기" : setTitle(SP.set);
   view.innerHTML = `
   <div class="ppage">
@@ -1675,9 +1662,7 @@ function studySave(){
     <div class="score-hero"><div class="eyebrow">${key==="map"? "1단계" : "2단계 · "+SP.set.dom} · RESULT</div>
       <div class="sc">${cnt("right")} / ${ids.length}</div>
       <div class="sub">${title} · 맞음 ${cnt("right")} · 일부 ${cnt("part")} · 틀림 ${cnt("wrong")}</div></div>
-    ${risk.length? `<div class="callout" style="border-left-color:var(--no)"><b>확실하다고 썼는데 맞지 않은 칸 ${risk.length}개</b><br>정확히 안다고 생각했는데 설명이 틀리거나 빠진 개념임. 시험에서 가장 위험함.<ul style="padding-left:18px">${risk.map(id=>`<li>${itemLabel(key,id)}</li>`).join("")}</ul></div>`:""}
-    ${vague.length? `<div class="callout"><b>애매하거나 몰랐던 칸 ${vague.length}개</b><ul style="padding-left:18px">${vague.map(id=>`<li>${itemLabel(key,id)} · ${GRADES.find(g=>g[0]===items[id].grade)[1]}</li>`).join("")}</ul></div>`:""}
-    ${!risk.length && !vague.length? `<div class="callout">모든 칸을 확실하게 맞게 씀.</div>`:""}
+    ${miss.length? `<div class="callout" style="border-left-color:var(--no)"><b>일부만 맞거나 틀린 칸 ${miss.length}개</b><br>설명이 틀리거나 빠진 개념임. 정답처럼 보이는 오답에 걸리기 쉬운 곳이라 다시 봐야 함.<ul style="padding-left:18px">${miss.map(id=>`<li>${itemLabel(key,id)} · ${GRADES.find(g=>g[0]===items[id].grade)[1]}</li>`).join("")}</ul></div>` : `<div class="callout">모든 칸을 맞게 씀.</div>`}
     <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
       ${key!=="map" && weakItems(run).length? `<button class="btn btn-primary" onclick="openStudySet('${key}', true)">약한 문제만 다시 풀기</button>`:""}
       ${key==="map"? `<button class="btn btn-primary" onclick="openStudy()">2단계 상자별 주관식으로</button>`:""}
