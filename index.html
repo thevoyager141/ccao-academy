@@ -248,6 +248,22 @@ try{ if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) w
   .cbtn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
   .cbtn:disabled{cursor:default}
   .navcount{display:inline-block;min-width:18px;margin-left:4px;padding:0 5px;border-radius:99px;background:var(--warn-soft);color:var(--warn);font-size:11px;line-height:18px}
+  .sdiag{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface);margin:16px 0}
+  .sdiag .sdt{font-weight:700;font-size:calc(15px*var(--fs));margin-bottom:12px;text-align:center}
+  .sdiag .sdn{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .sdiag .sbox{border:1.5px solid var(--accent-line);background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:calc(13px*var(--fs));min-height:64px}
+  .sdiag .sbox b{display:block;margin-bottom:4px}
+  .sdiag .blank{color:var(--muted);font-weight:700}
+  .wcard{display:block;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--surface)}
+  .wcard .scue{font-weight:700;font-size:calc(14.5px*var(--fs));margin-bottom:8px}
+  .wcard textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-family:inherit;font-size:calc(14px*var(--fs));padding:10px;line-height:1.55;resize:vertical;box-sizing:border-box}
+  .wcard .sref{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--ok-soft);border:1px solid var(--ok-line);font-size:calc(13.5px*var(--fs))}
+  .wcard .skeys{margin-top:8px;font-size:calc(12.5px*var(--fs));color:var(--muted)}
+  .kh{display:inline-block;margin:2px 4px 2px 0;padding:1px 8px;border-radius:99px;border:1px solid var(--line)}
+  .kh.hit{color:var(--ok);border-color:var(--ok-line);background:var(--ok-soft)}
+  .kh.miss{color:var(--no);border-color:var(--no-line);background:var(--no-soft)}
+  .wcard .conf{margin:10px 0 0}
+  .sflag{font-size:calc(11.5px*var(--fs));font-weight:700;color:var(--no);margin-left:6px}
   .multi-note{display:inline-block;margin-top:6px;font-size:calc(12.5px*var(--fs));font-weight:700;color:var(--warn);background:var(--warn-soft);border:1px solid var(--warn-line);border-radius:8px;padding:3px 10px}
 
   .fb{border-radius:12px;padding:15px 18px;margin-top:18px;font-size:calc(14.5px*var(--fs));animation:fadein .25s ease}
@@ -289,8 +305,9 @@ try{ if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) w
 
   .toast{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom, 0px));left:50%;transform:translateX(-50%);background:var(--surface2);border:1px solid var(--line);color:var(--text);padding:11px 18px;border-radius:10px;font-size:calc(13.5px*var(--fs));z-index:99;animation:fadein .25s ease;max-width:calc(100% - 32px)}
 
-  .modal-bg{position:fixed;inset:0;background:var(--shade);z-index:90;display:flex;align-items:center;justify-content:center;animation:fadein .2s ease;padding-left:var(--gut-l);padding-right:var(--gut-r)}
-  .modal{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:460px;width:100%;max-height:calc(100% - 40px);overflow:auto}
+  .modal-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--shade);z-index:90;display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;animation:fadein .2s ease;padding:max(24px, env(safe-area-inset-top, 0px)) var(--gut-r) max(24px, env(safe-area-inset-bottom, 0px)) var(--gut-l)}
+  .modal{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:460px;width:100%;height:auto;margin:12vh auto 0;box-sizing:border-box}
+  .modal .mrow .btn{display:block;flex:0 0 auto;min-height:46px;padding:12px 16px;line-height:1.35;white-space:normal}
   .modal h3{font-size:calc(17px*var(--fs));font-weight:700;margin-bottom:6px}
   .modal .msub{font-size:calc(13px*var(--fs));color:var(--muted);margin-bottom:16px}
   .modal .mrow{display:flex;flex-direction:column;gap:10px}
@@ -452,6 +469,7 @@ try{ if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) w
       <button data-tab="sprint" onclick="renderSprint()">학습 코스</button>
       <button data-tab="exam" onclick="openPart('p8')">모의고사</button>
       <button data-tab="review" onclick="openReview()">다시 풀기<span class="navcount" id="revCount"></span></button>
+      <button data-tab="study" onclick="openStudy()">직접 써 보기</button>
       <button data-tab="appendix" onclick="renderAppendix()">부록</button>
     </nav>
     <div class="hright">
@@ -463,7 +481,7 @@ try{ if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) w
     </div>
   </div>
   <div class="wrap"><div class="mnav">
-    <button onclick="go('home')">홈</button><button onclick="go('home','#parts')">강의</button><button onclick="renderSprint()">학습 코스</button><button onclick="openPart('p8')">모의고사</button><button onclick="openReview()">다시 풀기</button><button onclick="renderAppendix()">부록</button>
+    <button onclick="go('home')">홈</button><button onclick="go('home','#parts')">강의</button><button onclick="renderSprint()">학습 코스</button><button onclick="openPart('p8')">모의고사</button><button onclick="openReview()">다시 풀기</button><button onclick="openStudy()">직접 써 보기</button><button onclick="renderAppendix()">부록</button>
   </div></div>
 </header>
 
@@ -503,6 +521,7 @@ try{ if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) w
 <script src="content/appendix.js"></script>
 <script src="content/sprint.js"></script>
 <script src="content/mock.js"></script>
+<script src="content/study.js"></script>
 <script>
 /* ================= 시험 메타 ================= */
 const OBJ = {
@@ -1408,6 +1427,157 @@ function startReview(d){
   attemptSalt = ((Math.random()*0x7ffffffe)|0) + 1;
   T = {pk:null, idx:null, L:{id:"review", title:"다시 풀기"+(d? " · "+d:"")}, qs:list.map(x=>x.q), i:-1, answers:[], confs:[], curConf:null, review:true};
   testNext();
+}
+
+/* ================= 직접 써 보기 ================= */
+const GRADES = [["right","맞음"],["part","일부"],["wrong","틀림"]];
+const SCONF = [["sure","확실함"],["unsure","애매함"],["none","모름"]];
+let SP = null;
+function studyData(pk){ return (window.CCAO_STUDY||[]).find(x=>x.part===pk); }
+function studyItems(d){
+  const it = [{id:"t", cue:"다이어그램 제목", ref:d.diagram.title, keys:[]}];
+  d.diagram.nodes.forEach((n,i)=>it.push({id:"n"+i, name:`구성 요소 ${i+1} (${n.label})`, cue:`구성 요소 ${i+1}: 이름과 내용`, ref:`<b>${n.label}</b>: ${n.desc}`, keys:n.keys||[]}));
+  d.concepts.forEach((c,i)=>it.push({id:"c"+i, cue:c.cue, ref:c.ref, keys:c.keys||[]}));
+  return it;
+}
+function studyStore(){ const s = store.get(); s.study = s.study || {draft:{}, runs:{}}; s.study.draft = s.study.draft||{}; s.study.runs = s.study.runs||{}; return s; }
+function lastRun(pk){ const r = (store.get().study||{}).runs; return r && r[pk] && r[pk].length ? r[pk][r[pk].length-1] : null; }
+function weakItems(run){ return run ? Object.entries(run.items).filter(([id,v])=>v.grade!=="right" || v.conf!=="sure") : []; }
+function riskItems(run){ return run ? Object.entries(run.items).filter(([id,v])=>v.conf==="sure" && v.grade!=="right") : []; }
+function openStudy(){
+  setTab("study");
+  const list = window.CCAO_STUDY || [];
+  view.innerHTML = `
+  <div class="ppage">
+    <button class="crumb" onclick="go('home')">← 홈</button>
+    <div class="phead">
+      <div class="eyebrow">WRITE FROM MEMORY</div>
+      <h1>직접 써 보기</h1>
+      <div class="pdesc">파트마다 요약 다이어그램의 제목과 구성 요소, 반드시 알아야 할 개념을 보지 않고 직접 씀. 항목마다 확신도를 고르고, 기준 답과 맞춰 본 뒤 스스로 채점함. 확실하다고 썼는데 틀린 항목이 가장 위험한 개념임.</div>
+    </div>
+    ${list.map(d=>{
+      const r = lastRun(d.part); const n = studyItems(d).length;
+      const right = r ? Object.values(r.items).filter(v=>v.grade==="right").length : 0;
+      const risk = riskItems(r).length, weak = weakItems(r).length;
+      return `<div class="wcard">
+        <div class="scue">${d.dom} ${d.name}</div>
+        <div class="muted" style="font-size:calc(13px*var(--fs))">${r? `마지막 ${r.when} · 맞음 ${right}/${n} · <span style="color:var(--no)">확실했는데 틀림 ${risk}</span> · 다시 써 볼 항목 ${weak}` : `항목 ${n}개 · 아직 쓰지 않음`}</div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary" style="padding:9px 16px;font-size:calc(13.5px*var(--fs))" onclick="openStudyPart('${d.part}')">${r? "다시 쓰기" : "쓰기 시작"}</button>
+          ${r && weak? `<button class="btn btn-ghost" style="padding:9px 16px;font-size:calc(13.5px*var(--fs))" onclick="openStudyPart('${d.part}', true)">다시 써 볼 항목만 (${weak})</button>`:""}
+        </div></div>`;}).join("")}
+    ${studyWeakHTML()}
+  </div>`;
+  window.scrollTo(0,0);
+}
+function studyWeakHTML(){
+  const rows = [];
+  (window.CCAO_STUDY||[]).forEach(d=>{ const r = lastRun(d.part); if(!r) return; const its = studyItems(d);
+    weakItems(r).forEach(([id,v])=>{ const it = its.find(x=>x.id===id); if(it) rows.push(`<tr><td>${d.dom}</td><td>${it.name||it.cue}</td><td>${SCONF.find(c=>c[0]===v.conf)?.[1]||"-"}</td><td>${GRADES.find(g=>g[0]===v.grade)?.[1]||"-"}${v.conf==="sure"&&v.grade!=="right"? `<span class="sflag">위험</span>`:""}</td></tr>`); }); });
+  if(!rows.length) return "";
+  return `<h2 style="font-size:calc(17px*var(--fs));margin:28px 0 12px">다시 써 볼 항목</h2>
+    <div class="prose"><div class="tbl"><table><tr><th>단원</th><th>항목</th><th>확신도</th><th>채점</th></tr>${rows.join("")}</table></div></div>`;
+}
+function openStudyPart(pk, onlyWeak){
+  setTab("study");
+  const d = studyData(pk); let items = studyItems(d);
+  if(onlyWeak){ const w = new Set(weakItems(lastRun(pk)).map(([id])=>id)); items = items.filter(it=>w.has(it.id)); }
+  const s = studyStore(); const draft = (s.study.draft[pk] = s.study.draft[pk] || {}); store.set(s);
+  SP = {pk, d, items, draft, revealed:false, grades:{}, onlyWeak:!!onlyWeak};
+  renderStudyPart();
+}
+function studyDiagramHTML(show){
+  const d = SP.d;
+  return `<div class="sdiag"><div class="sdt">${show? d.diagram.title : `<span class="blank">다이어그램 제목 ?</span>`}</div>
+    <div class="sdn">${d.diagram.nodes.map((n,i)=>`<div class="sbox">${show? `<b>${i+1}. ${n.label}</b>${n.desc}` : `<b class="blank">${i+1}. ?</b>`}</div>`).join("")}</div></div>`;
+}
+function esc(t){ return String(t||"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function keyHTML(it, text){
+  if(!it.keys.length) return "";
+  const norm = String(text||"").replace(/\s+/g,"");
+  return `<div class="skeys">핵심어: ${it.keys.map(k=>`<span class="kh ${norm.includes(k.replace(/\s+/g,""))? "hit":"miss"}">${k}</span>`).join("")}<br>초록색은 내 글에 들어간 핵심어, 빨간색은 빠진 핵심어. 표현이 달라도 뜻이 같으면 맞은 것으로 채점할 것</div>`;
+}
+function renderStudyPart(){
+  const {d, items, draft, revealed} = SP;
+  const allConf = items.every(it=>draft[it.id] && draft[it.id].conf);
+  const allGraded = items.every(it=>SP.grades[it.id]);
+  const card = it => {
+    const v = draft[it.id] || {};
+    return `<div class="wcard" id="si_${it.id}">
+      <div class="scue">${it.cue}</div>
+      <textarea id="st_${it.id}" ${revealed? "readonly":""} placeholder="기억나는 대로 쓸 것. 모르면 비워 두고 '모름'을 고름" oninput="studyType('${it.id}', this.value)">${esc(v.text)}</textarea>
+      ${confHTML2(it.id, v.conf, revealed)}
+      ${revealed? `<div class="sref"><b>기준 답</b><br>${it.ref}</div>${keyHTML(it, v.text)}
+        <div class="conf"><span class="conf-t">스스로 채점</span>${GRADES.map(([k,l])=>`<button class="cbtn ${SP.grades[it.id]===k?"on":""}" onclick="studyGrade('${it.id}','${k}')">${l}</button>`).join("")}</div>` : ""}
+    </div>`;
+  };
+  const diagItems = items.filter(it=>it.id[0]!=="c"), conItems = items.filter(it=>it.id[0]==="c");
+  view.innerHTML = `
+  <div class="ppage">
+    <button class="crumb" onclick="openStudy()">← 직접 써 보기</button>
+    <div class="phead">
+      <div class="eyebrow">${d.dom} · WRITE FROM MEMORY</div>
+      <h1>${d.name}</h1>
+      <div class="pdesc">${revealed? "기준 답과 비교해 항목마다 맞음, 일부, 틀림을 고른 뒤 결과를 저장함." : "레슨이나 부록을 보지 않고 씀. 쓰는 내용은 이 브라우저에 자동 저장됨. 항목마다 확신도를 골라야 답을 맞춰 볼 수 있음."}${SP.onlyWeak? " 지난번에 애매했거나 틀린 항목만 나옴." : ""}</div>
+    </div>
+    ${diagItems.length? `<h2 style="font-size:calc(17px*var(--fs));margin:20px 0 6px">1. 요약 다이어그램 채우기</h2>
+    <p class="muted" style="font-size:calc(13px*var(--fs))">이 파트를 한 장으로 정리한 다이어그램. 제목과 구성 요소 ${d.diagram.nodes.length}개를 씀</p>
+    ${studyDiagramHTML(revealed)}${diagItems.map(card).join("")}` : ""}
+    ${conItems.length? `<h2 style="font-size:calc(17px*var(--fs));margin:26px 0 6px">${diagItems.length? "2. ":""}반드시 알아야 할 개념</h2>${conItems.map(card).join("")}` : ""}
+    <div style="margin:22px 0 40px;display:flex;gap:10px;flex-wrap:wrap">
+      ${revealed? `<button class="btn btn-primary" ${allGraded? "":"disabled"} id="stSave" onclick="studySave()">결과 저장</button>`
+                : `<button class="btn btn-primary" ${allConf? "":"disabled"} id="stReveal" onclick="studyReveal()">답 맞춰 보기</button>`}
+      <button class="btn btn-ghost" onclick="openStudy()">목록으로</button>
+    </div>
+    <p class="howto" id="stHint">${revealed? (allGraded? "" : "모든 항목을 채점해야 저장됨") : (allConf? "" : "모든 항목에 확신도를 골라야 답을 맞춰 볼 수 있음")}</p>
+  </div>`;
+}
+function confHTML2(id, sel, locked){
+  return `<div class="conf"><span class="conf-t">확신도</span>${SCONF.map(([k,l])=>`<button class="cbtn ${sel===k?"on":""}" ${locked? "disabled":""} onclick="studyConf('${id}','${k}')">${l}</button>`).join("")}</div>`;
+}
+function studySaveDraft(){ const s = studyStore(); s.study.draft[SP.pk] = SP.draft; store.set(s); }
+function studyType(id, val){ SP.draft[id] = SP.draft[id] || {}; SP.draft[id].text = val; studySaveDraft(); }
+function studyConf(id, k){
+  SP.draft[id] = SP.draft[id] || {}; SP.draft[id].conf = k; studySaveDraft();
+  const el = document.querySelector(`#si_${id} .conf`); if(el) el.outerHTML = confHTML2(id, k, false);
+  const ok = SP.items.every(it=>SP.draft[it.id] && SP.draft[it.id].conf);
+  const b = document.getElementById("stReveal"); if(b) b.disabled = !ok;
+  const h = document.getElementById("stHint"); if(h) h.textContent = ok? "" : "모든 항목에 확신도를 골라야 답을 맞춰 볼 수 있음";
+}
+function studyReveal(){ SP.revealed = true; renderStudyPart(); window.scrollTo(0,0); }
+function studyGrade(id, k){
+  SP.grades[id] = k;
+  document.querySelectorAll(`#si_${id} .conf`)[1].innerHTML = `<span class="conf-t">스스로 채점</span>${GRADES.map(([g,l])=>`<button class="cbtn ${k===g?"on":""}" onclick="studyGrade('${id}','${g}')">${l}</button>`).join("")}`;
+  const ok = SP.items.every(it=>SP.grades[it.id]);
+  const b = document.getElementById("stSave"); if(b) b.disabled = !ok;
+  const h = document.getElementById("stHint"); if(h) h.textContent = ok? "" : "모든 항목을 채점해야 저장됨";
+}
+function studySave(){
+  const s = studyStore(); const prev = lastRun(SP.pk);
+  const items = Object.assign({}, prev && SP.onlyWeak ? prev.items : {});
+  SP.items.forEach(it=>{ const v = SP.draft[it.id] || {}; items[it.id] = {text:v.text||"", conf:v.conf||"none", grade:SP.grades[it.id]}; });
+  (s.study.runs[SP.pk] = s.study.runs[SP.pk] || []).push({when:new Date().toISOString().slice(0,10), items});
+  SP.items.forEach(it=>{ delete SP.draft[it.id]; });
+  s.study.draft[SP.pk] = SP.draft; store.set(s);
+  const run = lastRun(SP.pk); const its = studyItems(SP.d);
+  const cnt = k => SP.items.filter(it=>SP.grades[it.id]===k).length;
+  const risk = SP.items.filter(it=>items[it.id].conf==="sure" && items[it.id].grade!=="right");
+  const vague = SP.items.filter(it=>items[it.id].conf!=="sure");
+  view.innerHTML = `
+  <div class="ppage">
+    <button class="crumb" onclick="openStudy()">← 직접 써 보기</button>
+    <div class="score-hero"><div class="eyebrow">${SP.d.dom} · RESULT</div>
+      <div class="sc">${cnt("right")} / ${SP.items.length}</div>
+      <div class="sub">맞음 ${cnt("right")} · 일부 ${cnt("part")} · 틀림 ${cnt("wrong")}</div></div>
+    ${risk.length? `<div class="callout" style="border-left-color:var(--no)"><b>확실하다고 썼는데 맞지 않은 항목 ${risk.length}개</b><br>정확히 안다고 생각했지만 설명이 틀리거나 빠진 개념. 시험에서 가장 위험함.<ul style="padding-left:18px">${risk.map(it=>`<li>${it.name||it.cue}</li>`).join("")}</ul></div>`:""}
+    ${vague.length? `<div class="callout"><b>애매하거나 몰랐던 항목 ${vague.length}개</b><ul style="padding-left:18px">${vague.map(it=>`<li>${it.name||it.cue} · ${GRADES.find(g=>g[0]===items[it.id].grade)[1]}</li>`).join("")}</ul></div>`:""}
+    ${!risk.length && !vague.length? `<div class="callout">모든 항목을 확실하게 맞게 씀.</div>`:""}
+    <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+      ${weakItems(run).length? `<button class="btn btn-primary" onclick="openStudyPart('${SP.pk}', true)">다시 써 볼 항목만 (${weakItems(run).length})</button>`:""}
+      <button class="btn btn-ghost" onclick="openStudy()">목록으로</button>
+    </div>
+  </div>`;
+  window.scrollTo(0,0);
 }
 
 /* ================= 모의고사 ================= */
