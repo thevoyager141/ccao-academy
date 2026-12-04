@@ -242,6 +242,12 @@ try{ if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) w
   .opt.right{border-color:var(--ok);background:var(--ok-soft)}
   .opt.wrong{border-color:var(--no);background:var(--no-soft);opacity:.85}
   .opt:disabled{cursor:default}
+  .conf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 4px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px}
+  .conf-t{font-size:calc(13px*var(--fs));font-weight:700;color:var(--muted);margin-right:4px}
+  .cbtn{background:var(--surface);border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;font-size:calc(13px*var(--fs));font-weight:600;color:var(--text);cursor:pointer}
+  .cbtn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  .cbtn:disabled{cursor:default}
+  .navcount{display:inline-block;min-width:18px;margin-left:4px;padding:0 5px;border-radius:99px;background:var(--warn-soft);color:var(--warn);font-size:11px;line-height:18px}
   .multi-note{display:inline-block;margin-top:6px;font-size:calc(12.5px*var(--fs));font-weight:700;color:var(--warn);background:var(--warn-soft);border:1px solid var(--warn-line);border-radius:8px;padding:3px 10px}
 
   .fb{border-radius:12px;padding:15px 18px;margin-top:18px;font-size:calc(14.5px*var(--fs));animation:fadein .25s ease}
@@ -445,6 +451,7 @@ try{ if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) w
       <button data-tab="course" onclick="go('home','#parts')">강의</button>
       <button data-tab="sprint" onclick="renderSprint()">학습 코스</button>
       <button data-tab="exam" onclick="openPart('p8')">모의고사</button>
+      <button data-tab="review" onclick="openReview()">다시 풀기<span class="navcount" id="revCount"></span></button>
       <button data-tab="appendix" onclick="renderAppendix()">부록</button>
     </nav>
     <div class="hright">
@@ -456,7 +463,7 @@ try{ if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) w
     </div>
   </div>
   <div class="wrap"><div class="mnav">
-    <button onclick="go('home')">홈</button><button onclick="go('home','#parts')">강의</button><button onclick="renderSprint()">학습 코스</button><button onclick="openPart('p8')">모의고사</button><button onclick="renderAppendix()">부록</button>
+    <button onclick="go('home')">홈</button><button onclick="go('home','#parts')">강의</button><button onclick="renderSprint()">학습 코스</button><button onclick="openPart('p8')">모의고사</button><button onclick="openReview()">다시 풀기</button><button onclick="renderAppendix()">부록</button>
   </div></div>
 </header>
 
@@ -951,6 +958,13 @@ function openLesson(pk, idx){
   ctx = {pk, idx, L};
   const saved = store.lesson(L.id);
   quizState = saved.answers || {};
+  /* 문항을 바꾼 뒤에는 예전 문항의 풀이 기록을 지움 (끝낸 레슨 표시는 그대로) */
+  Object.keys(quizState).forEach(k=>{
+    const st = L.steps[k];
+    const a = quizState[k];
+    if(!st || st.type!=="quiz") { delete quizState[k]; return; }
+    if(a.qid ? a.qid!==qid(st) : (window.CCAO_QV||1)>=2) delete quizState[k];
+  });
   cur = saved.done ? 0 : Math.min(saved.step||0, L.steps.length-1);
   renderStep();
 }
@@ -1057,7 +1071,7 @@ function whyPick(i){
     document.querySelectorAll(".wopt").forEach(b=>b.disabled=true);
     btn.classList.add("right");
     if(st.why.explain) document.getElementById("wfb").innerHTML = `<div class="wdone">${st.why.explain}</div>`;
-    document.getElementById("nextBtn").disabled = false;
+    document.getElementById("nextBtn").disabled = !stepCleared(st, qs);
     persist();
   } else {
     btn.classList.add("wrong"); btn.disabled = true;
@@ -1069,6 +1083,7 @@ function whyPick(i){
 function stepCleared(st, qs){
   if(!st || st.type !== "quiz") return true;
   if(!qs || !qs.resolved) return false;
+  if(qs.needConf) return false;
   if(st.why && !qs.whyOk) return false;
   return true;
 }
@@ -1076,7 +1091,7 @@ function stepHTML(st){
   if(st.type==="concept"){
     return `<div class="step">${briefHTML(st)}<div class="kind"><span class="eyebrow">${st.kind}</span></div><h2>${st.h}</h2><div class="prose">${renderTokens(st.html)}</div></div>`;
   }
-  if(!quizState[cur]) quizState[cur] = {tries:0, resolved:false, wrong:[]};
+  if(!quizState[cur]) quizState[cur] = {tries:0, resolved:false, wrong:[], qid:qid(st)};
   return `<div class="step">${briefHTML(st)}<div class="kind"><span class="eyebrow">${st.kind}</span></div>
     <h2>${st.h}</h2>
     <div class="prose"><p>${koQ(st.q, st.ko)}</p></div>
@@ -1094,7 +1109,7 @@ function restoreQuiz(st, qs){
   document.getElementById("fb").innerHTML = qs.outcome==="right" ? goodFB(st, qs, true) : badFB(st, okIdx, true);
 }
 function goodFB(st, qs, restored){
-  return `<div class="fb good"><div class="fb-t">✓ 정답${restored? " (기록됨)": qs.tries===0? " · 한 번에 맞힘":" · 힌트 확인 후 맞힘"}</div>
+  return `<div id="confRow">${(qs.needConf||qs.conf)? confHTML("lessonConf", qs.conf, !qs.needConf, "맞혔음. 고를 때 얼마나 자신 있었음?") : ""}</div><div class="fb good"><div class="fb-t">✓ 정답${restored? " (기록됨)": qs.tries===0? " · 한 번에 맞힘":" · 힌트 확인 후 맞힘"}</div>
     ${st.explain.good}
     <ul>${dispWrongs(st).map(w=>`<li>${w}</li>`).join("")}</ul>
     ${st.principle? `<span class="chip">${st.principle}</span>`:""}</div>` + whyHTML(st);
@@ -1112,6 +1127,7 @@ function pick(i){
   const today = new Date().toISOString().slice(0,10);
   if(displayOpts(st)[i].ok){
     qs.resolved = true; qs.outcome = "right";
+    if(qs.tries===0) qs.needConf = true; else recordQ(st, false, null);
     document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
     btn.classList.add("right");
     fb.innerHTML = goodFB(st, qs, false);
@@ -1126,6 +1142,7 @@ function pick(i){
       persist();
     } else {
       qs.resolved = true; qs.outcome = "revealed";
+      recordQ(st, false, null);
       document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
       const okIdx = dispOkIdx(st);
       document.getElementById("opt"+okIdx).classList.add("right");
@@ -1135,6 +1152,15 @@ function pick(i){
       persist();
     }
   }
+}
+function lessonConf(k){
+  const st = ctx.L.steps[cur], qs = quizState[cur];
+  if(!qs || !qs.needConf) return;
+  qs.conf = k; qs.needConf = false;
+  recordQ(st, true, k);
+  document.getElementById("confRow").innerHTML = confHTML("lessonConf", k, true, "맞혔음. 고를 때 얼마나 자신 있었음?");
+  document.getElementById("nextBtn").disabled = !stepCleared(st, qs);
+  persist();
 }
 function prevStep(){ if(cur>0){ cur--; persist(); renderStep(); } }
 function nextStep(){ cur++; persist(); renderStep(); }
@@ -1181,7 +1207,7 @@ function buildTestSet(L){
 function openTest(pk, idx){
   const L = partLessons(pk)[idx];
   attemptSalt = ((Math.random()*0x7ffffffe)|0) + 1;
-  T = {pk, idx, L, qs: buildTestSet(L), i:-1, answers:[]};
+  T = {pk, idx, L, qs: buildTestSet(L), i:-1, answers:[], confs:[], curConf:null};
   const prev = store.test(L.id);
   view.innerHTML = `
     <div class="stage" style="padding-top:56px">
@@ -1207,13 +1233,14 @@ function openTest(pk, idx){
   window.scrollTo(0,0);
 }
 function testNext(sel){
-  if(T.i >= 0 && sel !== undefined) T.answers[T.i] = sel;
+  if(T.i >= 0 && sel !== undefined){ T.answers[T.i] = sel; T.confs[T.i] = T.curConf; }
+  T.curConf = null; tReady = false;
   T.i++;
   if(T.i >= T.qs.length) return testResult();
   const q = T.qs[T.i];
   view.innerHTML = `
     <div class="lesson-top"><div class="lt-wrap">
-      <button class="back" onclick="askConfirm('미니테스트 중단','지금 나가면 이번 응시는 저장되지 않음.','중단하고 나가기',()=>openPart(T.pk),true)" aria-label="중단">←</button>
+      <button class="back" onclick="askConfirm('${T.review? "다시 풀기 중단":"미니테스트 중단"}','지금 나가면 이번 풀이는 저장되지 않음.','중단하고 나가기',()=>T.review? openReview() : openPart(T.pk),true)" aria-label="중단">←</button>
       <div class="info"><div class="t">${T.L.title}</div><div class="s">Q${T.i+1} / ${T.qs.length} · 답해야 진행</div></div>
       <div class="segs">${T.qs.map((_,i)=>`<i class="${i<T.i?"done":i===T.i?"now":""}"></i>`).join("")}</div>
     </div></div>
@@ -1225,15 +1252,16 @@ function testNext(sel){
         <div class="opts">${displayOpts(q).map((o,i)=>`
           <button class="opt" id="topt${i}" onclick="testPick(${i})"><span class="abc">${"ABCDE"[i]}</span><span>${o.t}${koOpt(o.ko)}</span></button>`).join("")}
         </div>
+        <div id="confRow">${confHTML("testConf", null)}</div>
       </div>
     </div>
     <div class="bbar"><div class="bb-wrap">
-      <span class="pos">답을 골라야 진행됨</span>
+      <span class="pos">답과 확신도를 골라야 진행됨</span>
       <button class="btn btn-primary" id="tnext" disabled>다음 →</button>
     </div></div>`;
   window.scrollTo(0,0);
 }
-let tSel = null, tSelM = [];
+let tSel = null, tSelM = [], tReady = false;
 function testPick(i){
   const q = T.qs[T.i];
   const btn = document.getElementById("tnext");
@@ -1241,14 +1269,20 @@ function testPick(i){
     const k = tSelM.indexOf(i);
     if(k >= 0) tSelM.splice(k, 1); else if(tSelM.length < q.multi) tSelM.push(i);
     document.querySelectorAll(".opt").forEach((b,j)=>b.classList.toggle("sel", tSelM.includes(j)));
-    btn.disabled = tSelM.length !== q.multi;
+    tReady = tSelM.length === q.multi;
     btn.onclick = ()=>{ const a=[...tSelM].sort((x,y)=>x-y); tSelM=[]; testNext(a); };
   } else {
     tSel = i;
     document.querySelectorAll(".opt").forEach((b,j)=>b.classList.toggle("sel", j===i));
-    btn.disabled = false;
+    tReady = true;
     btn.onclick = ()=>{ const a = tSel; tSel=null; testNext(a); };
   }
+  btn.disabled = !(tReady && T.curConf);
+}
+function testConf(k){
+  T.curConf = k;
+  document.getElementById("confRow").innerHTML = confHTML("testConf", k);
+  document.getElementById("tnext").disabled = !(tReady && T.curConf);
 }
 function reviewHTML(q, my, i, extra){
   const dop = displayOpts(q);
@@ -1268,25 +1302,29 @@ function reviewHTML(q, my, i, extra){
 function testResult(){
   const L = T.L;
   let right = 0; const perTs = {};
+  const before = T.review ? reviewList().length : 0;
   T.qs.forEach((q,i)=>{
     const ok = ansRight(q, T.answers[i]);
+    recordQ(q, ok, T.confs[i]);
     perTs[q.ts] = perTs[q.ts] || {r:0,t:0};
     perTs[q.ts].t++;
     if(ok){ right++; perTs[q.ts].r++; }
   });
-  const prev = store.test(L.id);
+  const prev = T.review ? null : store.test(L.id);
   const best = Math.max(right, (prev && prev.best)||0);
-  store.saveTest(L.id, {best, last:right, when:new Date().toISOString().slice(0,10)});
-  store.addLog({d:new Date().toISOString().slice(0,10), lesson:L.id, step:"mini-test", outcome:`${right}/${T.qs.length}`});
+  if(!T.review) store.saveTest(L.id, {best, last:right, when:new Date().toISOString().slice(0,10)});
+  store.addLog({d:new Date().toISOString().slice(0,10), lesson:L.id, step:T.review? "review":"mini-test", outcome:`${right}/${T.qs.length}`});
+  const after = T.review ? reviewList().length : 0;
   const pct = Math.round(right/T.qs.length*100);
   view.innerHTML = `
   <div class="ppage">
-    <button class="crumb" onclick="openPart(T.pk)">← 파트로</button>
+    <button class="crumb" onclick="${T.review? "openReview()" : "openPart(T.pk)"}">← ${T.review? "다시 풀기":"파트로"}</button>
     <div class="score-hero">
       <div class="eyebrow">RESULT</div>
       <div class="sc">${right} / ${T.qs.length}</div>
-      <div class="sub">${pct}% · ${pct>=75? "기준 정답률 75% 충족" : "기준 정답률 75% 미달. 틀린 문항의 레슨을 복습한 뒤 다시 응시할 것"}${prev? ` · 최고 기록 ${best}`:""}</div>
+      <div class="sub">${pct}% · ${T.review? `다시 풀기 목록 ${before}개 → ${after}개. 확실하다고 고르고 맞힌 문항만 목록에서 빠짐` : pct>=75? "기준 정답률 75% 충족" : "기준 정답률 75% 미달. 틀린 문항의 레슨을 복습한 뒤 다시 응시할 것"}${prev? ` · 최고 기록 ${best}`:""}</div>
     </div>
+    ${confSummaryHTML(T.qs.map((q,i)=>({ok:ansRight(q, T.answers[i]), conf:T.confs[i]})))}
     <h2 style="font-size:calc(17px*var(--fs));margin:24px 0 12px">평가 항목별 정답</h2>
     ${Object.entries(perTs).sort().map(([ts,v])=>`
       <div class="tsrow"><span class="n">${ts} ${OBJ[ts]? OBJ[ts][1]:""}</span><div class="bar"><i style="width:${Math.round(v.r/v.t*100)}%"></i></div><span class="pct">${v.r}/${v.t}</span></div>`).join("")}
@@ -1294,11 +1332,81 @@ function testResult(){
     <h2 style="font-size:calc(17px*var(--fs));margin:28px 0 12px">전 문항 해설</h2>
     ${T.qs.map((q,i)=>reviewHTML(q, T.answers[i], i, ` <span class="muted" style="font-weight:600">· 목표 ${q.ts}</span>`)).join("")}
     <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
-      <button class="btn btn-primary" onclick="openTest(T.pk, T.idx)">다시 응시</button>
-      <button class="btn btn-ghost" onclick="openPart(T.pk)">파트 목록</button>
+      ${T.review? `<button class="btn btn-primary" onclick="openReview()">다시 풀기 목록</button>` : `<button class="btn btn-primary" onclick="openTest(T.pk, T.idx)">다시 응시</button>
+      <button class="btn btn-ghost" onclick="openPart(T.pk)">파트 목록</button>`}
     </div>
   </div>`;
   window.scrollTo(0,0);
+}
+
+/* ================= 확신도 · 다시 풀기 ================= */
+const CONF = [["sure","확실함"],["unsure","애매함"],["guess","찍음"]];
+function confHTML(fn, sel, locked, label){
+  return `<div class="conf"><span class="conf-t">${label||"이 답, 얼마나 자신 있음?"}</span>${CONF.map(([k,l])=>`<button class="cbtn ${sel===k?"on":""}" ${locked? "disabled":""} onclick="${fn}('${k}')">${l}</button>`).join("")}</div>`;
+}
+/* 문항별 마지막 풀이: 틀렸거나, 맞혔어도 확실하지 않았으면 다시 풀기 목록에 들어감 */
+function recordQ(q, right, conf){
+  const s = store.get(); s.qrec = s.qrec || {};
+  const id = qid(q); const r = s.qrec[id] || {n:0, wrong:0};
+  r.n++; if(!right) r.wrong++;
+  r.last = right ? "right" : "wrong"; r.conf = conf || null; r.when = new Date().toISOString().slice(0,10);
+  s.qrec[id] = r; store.set(s);
+  updateRevCount();
+}
+function needsReview(r){ return !!r && (r.last==="wrong" || r.conf!=="sure"); }
+function mockQuestions(){ return window.CCAO_MOCK || []; }
+function qIndex(){ const m = {}; allPoolQuestions().concat(mockQuestions()).forEach(q=>{ m[qid(q)] = q; }); return m; }
+function reviewList(){
+  const rec = store.get().qrec || {}; const idx = qIndex();
+  return Object.entries(rec).filter(([id,r])=>needsReview(r) && idx[id]).map(([id,r])=>({q:idx[id], r}));
+}
+function updateRevCount(){ const el = document.getElementById("revCount"); if(el){ const n = reviewList().length; el.textContent = n? n : ""; el.style.display = n? "":"none"; } }
+function confSummaryHTML(rows){
+  const done = rows.filter(r=>r.conf);
+  if(!done.length) return "";
+  const sureWrong = done.filter(r=>r.conf==="sure" && !r.ok).length;
+  const luckyRight = done.filter(r=>r.conf!=="sure" && r.ok).length;
+  const sureRight = done.filter(r=>r.conf==="sure" && r.ok).length;
+  return `<div class="callout"><b>확신도로 본 결과</b><br>
+    확실하다고 골라서 맞힘 ${sureRight}개 · <b style="color:var(--no)">확실하다고 골랐는데 틀림 ${sureWrong}개</b> · 애매하거나 찍어서 맞힘 ${luckyRight}개<br>
+    <span class="muted">확실하다고 골랐는데 틀린 문항이 시험에서 가장 위험한 문항임. 틀린 문항과 애매하게 맞힌 문항은 모두 '다시 풀기'에 모임.</span></div>`;
+}
+function openReview(){
+  setTab("review");
+  const list = reviewList();
+  const byD = {}; list.forEach(({q})=>{ const d = domOf(q); byD[d] = (byD[d]||0)+1; });
+  const sureWrong = list.filter(x=>x.r.last==="wrong" && x.r.conf==="sure").length;
+  view.innerHTML = `
+  <div class="ppage">
+    <button class="crumb" onclick="go('home')">← 홈</button>
+    <div class="phead">
+      <div class="eyebrow">REVIEW</div>
+      <h1>다시 풀기</h1>
+      <div class="pdesc">틀린 문항과 애매하거나 찍어서 맞힌 문항을 모은 목록. 다시 풀어서 '확실함'을 고르고 맞혀야 목록에서 빠짐.</div>
+    </div>
+    ${list.length? `
+    <div class="stats" style="margin-top:6px">
+      <div class="stat"><div class="k">다시 풀 문항</div><div class="v">${list.length}<small>개</small></div></div>
+      <div class="stat"><div class="k">확실하다고 했는데 틀린 문항</div><div class="v">${sureWrong}<small>개</small></div></div>
+    </div>
+    <h2 style="font-size:calc(17px*var(--fs));margin:24px 0 12px">단원별</h2>
+    ${Object.keys(EXAM_COUNTS).map(d=>`<div class="tsrow"><span class="n">${d} ${DOMS[d].ko}</span><div class="bar"><i style="width:${list.length? Math.round((byD[d]||0)/list.length*100):0}%"></i></div><span class="pct">${byD[d]||0}</span></div>`).join("")}
+    <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="startReview()">다시 풀기 시작 (${Math.min(20, list.length)}문항)</button>
+      ${Object.keys(EXAM_COUNTS).filter(d=>byD[d]).map(d=>`<button class="btn btn-ghost" onclick="startReview('${d}')">${d}만 (${Math.min(20, byD[d])})</button>`).join("")}
+    </div>
+    <p class="howto">한 번에 최대 20문항. 확실하다고 골랐는데 틀린 문항부터 먼저 나옴</p>`
+    : `<div class="callout">아직 다시 풀 문항이 없음. 레슨 연습 문제, 미니테스트, 모의고사를 풀면 틀린 문항과 애매하게 맞힌 문항이 여기에 모임.</div>`}
+  </div>`;
+  window.scrollTo(0,0);
+}
+function startReview(d){
+  let list = reviewList().filter(x=>!d || domOf(x.q)===d);
+  const rank = x => x.r.last==="wrong" && x.r.conf==="sure" ? 0 : x.r.last==="wrong" ? 1 : 2;
+  list = shuffleArr(list).sort((a,b)=>rank(a)-rank(b)).slice(0,20);
+  attemptSalt = ((Math.random()*0x7ffffffe)|0) + 1;
+  T = {pk:null, idx:null, L:{id:"review", title:"다시 풀기"+(d? " · "+d:"")}, qs:list.map(x=>x.q), i:-1, answers:[], confs:[], curConf:null, review:true};
+  testNext();
 }
 
 /* ================= 모의고사 ================= */
@@ -1308,6 +1416,11 @@ function buildExamPools(){
   const pools = {D1:[],D2:[],D3:[],D4:[],D5:[],D6:[]}; const seen = new Set();
   allPoolQuestions().forEach(q=>{ const id = qid(q); if(seen.has(id)) return; seen.add(id); const d = domOf(q); if(pools[d]) pools[d].push(q); });
   return pools;
+}
+function mockSetsHTML(){
+  const sets = [...new Set(mockQuestions().map(q=>q.set))].sort();
+  const runs = store.get().mockRuns || {};
+  return sets.map(n=>`<button class="btn btn-primary" onclick="startExam(false, ${n})">전용 ${n}회차 시작${runs[n]? ` · 최고 ${runs[n].best}점`:""}</button>`).join("");
 }
 function openExam(){
   if(EX && EX.timerId) clearInterval(EX.timerId);
@@ -1325,7 +1438,9 @@ function openExam(){
             <li><strong>70문항 · 120분</strong> 카운트다운. 시간이 끝나면 자동 제출</li>
             <li>단원별 문항 수: D1 11 · D2 14 · D3 10 · D4 13 · D5 10 · D6 12. 공식 비중에 70문항을 나눈 수</li>
             <li>실제 시험의 비채점 10문항이 어느 단원인지는 공식 자료에 안내 없음</li>
-            <li>전체 문항 풀 ${poolSize}개에서 응시마다 새로 추첨됨. 영역 순서는 섞여서 출제됨</li>
+            ${mockQuestions().length? `<li><strong>전용 회차</strong>는 연습 문제에 없는 새 문항 70개로만 구성됨. 처음 볼 때 점수가 실력에 가장 가까움</li>
+            <li>추첨 방식은 연습 문제 풀 ${poolSize}개에서 응시마다 새로 뽑음. 이미 본 문제가 섞이므로 점수가 높게 나올 수 있음</li>` : `<li>전체 문항 풀 ${poolSize}개에서 응시마다 새로 추첨됨. 영역 순서는 섞여서 출제됨</li>`}
+            <li>문항마다 답과 함께 확신도(확실함·애매함·찍음)를 고름. 결과 화면에 확실하다고 했는데 틀린 문항 수가 나옴</li>
             <li>답을 골라야 다음 문항으로 넘어감. 중간 채점 없음. 한국어 번역 잠김</li>
             <li>복수응답 문항에는 고를 개수가 표시됨</li>
             <li>종료 후: 추정 점수(합격선 720) + 영역별 정답률 + 전 문항 해설</li>
@@ -1334,30 +1449,36 @@ function openExam(){
           <div class="callout">120분을 연속으로 확보한 뒤 시작할 것. 중간에 나가면 이번 응시는 기록되지 않음.</div>
         </div>
         <div style="margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-          <button class="btn btn-primary" onclick="startExam(false)">응시 시작</button>
-          ${store.lastExam()? `<button class="btn btn-ghost" onclick="startExam(true)">직전 회차와 겹치지 않게 시작</button>`:""}
+          ${mockSetsHTML()}
+          <button class="btn ${mockQuestions().length? "btn-ghost":"btn-primary"}" onclick="startExam(false)">연습 문제 풀에서 추첨해 시작</button>
+          ${store.lastExam()? `<button class="btn btn-ghost" onclick="startExam(true)">추첨 · 직전 회차와 겹치지 않게</button>`:""}
           <button class="btn btn-ghost" onclick="openPart('p8')">돌아가기</button>
         </div>
       </div>
     </div>`;
   window.scrollTo(0,0);
 }
-function startExam(avoidLast){
+function startExam(avoidLast, mockSet){
   lockKo(true);
   attemptSalt = ((Math.random()*0x7ffffffe)|0) + 1;
-  const pools = buildExamPools();
   const prev = avoidLast ? store.lastExam() : null;
   const prevQ = new Set((prev && prev.qids) || []);
   const flat = [];
-  Object.entries(EXAM_COUNTS).forEach(([d,n])=>{
-    const pool = pools[d] || [];
-    const unseen = shuffleArr(pool.filter(q=>!prevQ.has(qid(q))));
-    const seen = shuffleArr(pool.filter(q=>prevQ.has(qid(q))));
-    [...unseen, ...seen].slice(0,n).forEach(q=>flat.push({q, d}));
-  });
+  if(mockSet){
+    /* 모의고사 전용 회차: 연습 문제와 겹치지 않는 고정 70문항 */
+    mockQuestions().filter(q=>q.set===mockSet).forEach(q=>flat.push({q, d:domOf(q)}));
+  } else {
+    const pools = buildExamPools();
+    Object.entries(EXAM_COUNTS).forEach(([d,n])=>{
+      const pool = pools[d] || [];
+      const unseen = shuffleArr(pool.filter(q=>!prevQ.has(qid(q))));
+      const seen = shuffleArr(pool.filter(q=>prevQ.has(qid(q))));
+      [...unseen, ...seen].slice(0,n).forEach(q=>flat.push({q, d}));
+    });
+  }
   shuffleArr(flat);
-  EX = {flat, i:-1, answers:new Array(flat.length).fill(null), sel:null,
-        deadline: Date.now()+120*60*1000, timerId:null, timedOut:false, fresh:!!avoidLast,
+  EX = {flat, i:-1, answers:new Array(flat.length).fill(null), confs:new Array(flat.length).fill(null), sel:null, curConf:null,
+        mockSet: mockSet||null, deadline: Date.now()+120*60*1000, timerId:null, timedOut:false, fresh:!!avoidLast,
         freshCount: prev ? flat.filter(it=>!prevQ.has(qid(it.q))).length : flat.length};
   EX.timerId = setInterval(()=>{
     const left = EX.deadline - Date.now();
@@ -1372,8 +1493,8 @@ function startExam(avoidLast){
   examNext();
 }
 function examNext(){
-  if(EX.i >= 0 && EX.sel !== null) EX.answers[EX.i] = EX.sel;
-  EX.sel = null;
+  if(EX.i >= 0 && EX.sel !== null){ EX.answers[EX.i] = EX.sel; EX.confs[EX.i] = EX.curConf; }
+  EX.sel = null; EX.curConf = null;
   EX.i++;
   if(EX.i >= EX.flat.length) return finishExam();
   const q = EX.flat[EX.i].q;
@@ -1392,10 +1513,11 @@ function examNext(){
         <div class="opts">${displayOpts(q).map((o,i)=>`
           <button class="opt" id="exopt${i}" onclick="examPick(${i})"><span class="abc">${"ABCDE"[i]}</span><span>${o.t}</span></button>`).join("")}
         </div>
+        <div id="confRow">${confHTML("examConf", null)}</div>
       </div>
     </div>
     <div class="bbar"><div class="bb-wrap">
-      <span class="pos">답을 선택해야 다음으로 진행됨</span>
+      <span class="pos">답과 확신도를 골라야 진행됨</span>
       <button class="btn btn-primary" id="exNext" disabled onclick="examNext()">다음 →</button>
     </div></div>`;
   window.scrollTo(0,0);
@@ -1407,28 +1529,33 @@ function examPick(i){
     const k = EX.sel.indexOf(i);
     if(k >= 0) EX.sel.splice(k, 1); else if(EX.sel.length < q.multi) EX.sel.push(i);
     document.querySelectorAll(".opt").forEach((b,j)=>b.classList.toggle("sel", EX.sel.includes(j)));
-    document.getElementById("exNext").disabled = EX.sel.length !== q.multi;
   } else {
     EX.sel = i;
     document.querySelectorAll(".opt").forEach((b,j)=>b.classList.toggle("sel", j===i));
-    document.getElementById("exNext").disabled = false;
   }
+  examBtn();
 }
+function examReady(){ const q = EX.flat[EX.i].q; return q.multi ? (Array.isArray(EX.sel) && EX.sel.length===q.multi) : EX.sel!==null; }
+function examBtn(){ document.getElementById("exNext").disabled = !(examReady() && EX.curConf); }
+function examConf(k){ EX.curConf = k; document.getElementById("confRow").innerHTML = confHTML("examConf", k); examBtn(); }
 function finishExam(){
   lockKo(false);
   clearInterval(EX.timerId);
-  if(EX.i >= 0 && EX.sel !== null && EX.i < EX.flat.length) EX.answers[EX.i] = EX.sel;
+  if(EX.i >= 0 && EX.sel !== null && EX.i < EX.flat.length && examReady()){ EX.answers[EX.i] = EX.sel; EX.confs[EX.i] = EX.curConf; }
   let right = 0; const dom = {}, obj = {};
   EX.flat.forEach((item,i)=>{
     const d = item.d, o = item.q.ts;
     dom[d] = dom[d]||{r:0,t:0}; obj[o] = obj[o]||{r:0,t:0};
     dom[d].t++; obj[o].t++;
-    if(ansRight(item.q, EX.answers[i])){ right++; dom[d].r++; obj[o].r++; }
+    const ok = ansRight(item.q, EX.answers[i]);
+    if(EX.answers[i]!=null) recordQ(item.q, ok, EX.confs[i]);
+    if(ok){ right++; dom[d].r++; obj[o].r++; }
   });
   const total = EX.flat.length;
   const scaled = Math.min(1000, Math.round(right/total*960));
   const pass = scaled >= 720;
   const prev = store.test("exam");
+  if(EX.mockSet){ const s = store.get(); s.mockRuns = s.mockRuns || {}; const m = s.mockRuns[EX.mockSet] || {attempts:0, best:0}; m.attempts++; m.best = Math.max(m.best, scaled); m.last = scaled; m.when = new Date().toISOString().slice(0,10); s.mockRuns[EX.mockSet] = m; store.set(s); }
   store.saveTest("exam", {best: Math.max(scaled, (prev && prev.best)||0), last: scaled,
     when: new Date().toISOString().slice(0,10), attempts:((prev && prev.attempts)||0)+1});
   store.addLog({d:new Date().toISOString().slice(0,10), lesson:"exam", step:"mock-exam", outcome:`${right}/${total} (${scaled})`});
@@ -1443,6 +1570,7 @@ function finishExam(){
       <div class="sub" style="font-weight:700;font-size:calc(16px*var(--fs));color:${pass? "var(--ok)":"var(--no)"}">${pass? "Pass":"Did Not Pass"}</div>
       <div class="sub">추정 점수 · 정답 ${right}/${total} (${Math.round(right/total*100)}%) · 정답률 75%를 합격선 720에 맞춘 보수적 환산이며 실제 점수 산식과 다름</div>
     </div>
+    ${confSummaryHTML(EX.flat.map((item,i)=>({ok:ansRight(item.q, EX.answers[i]), conf:EX.confs[i]})))}
     <h2 style="font-size:calc(17px*var(--fs));margin:24px 0 12px">Performance by domain</h2>
     ${Object.keys(EXAM_COUNTS).filter(d=>dom[d]).map(d=>{
       const v = dom[d]; const pct = Math.round(v.r/v.t*100);
@@ -1452,7 +1580,7 @@ function finishExam(){
       <div class="prose"><ul>${weakObj.map(([o,v])=>`<li>${o} ${OBJ[o]? OBJ[o][1]:""} · ${v.r}/${v.t}</li>`).join("")}</ul></div>`:""}
     <h2 style="font-size:calc(17px*var(--fs));margin:28px 0 12px">전 문항 해설 (오답은 펼쳐진 상태)</h2>
     ${EX.flat.map((item,i)=>reviewHTML(item.q, EX.answers[i], i, ` <span class="muted" style="font-weight:600">· ${item.d} · 목표 ${item.q.ts}</span>`)).join("")}
-    ${EX.fresh? `<div class="callout" style="margin-top:18px">이번 회차는 직전 회차와 겹치지 않게 구성됨. 새 문항 ${EX.freshCount}개.</div>`:""}
+    ${EX.fresh && !EX.mockSet? `<div class="callout" style="margin-top:18px">이번 회차는 직전 회차와 겹치지 않게 구성됨. 새 문항 ${EX.freshCount}개.</div>`:""}
     <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn btn-primary" onclick="openExam()">새 모의고사</button>
       <button class="btn btn-ghost" onclick="go('home')">홈으로</button>
@@ -1563,10 +1691,11 @@ function renderAppendix(){
     <button class="crumb" onclick="go('home')">← 홈</button>
     <div class="phead">
       <div class="eyebrow">APPENDIX</div>
-      <h1>부록: 판단 원칙 · 단원별 선택표 · 용어</h1>
+      <h1>부록: 헷갈리는 개념 · 판단 원칙 · 선택표 · 용어</h1>
       <div class="pdesc">시험 전날 복습용. 새 내용을 보지 말고 이 페이지와 오답 기록만 확인할 것.</div>
     </div>
     <div class="prose">
+      ${A.pairs? `<h2 style="font-size:calc(19px*var(--fs));margin:6px 0 8px">헷갈리는 개념 비교표</h2>${renderTokens(A.pairs)}<div style="height:26px"></div>` : ""}
       <h2 style="font-size:calc(19px*var(--fs));margin:6px 0 8px">판단 원칙 6</h2>
       ${renderTokens(A.principles)}
       <h2 style="font-size:calc(19px*var(--fs));margin:32px 0 8px">상황별 선택표</h2>
@@ -1593,6 +1722,7 @@ document.querySelectorAll("footer a").forEach(a=>{ a.target = "_blank"; a.rel = 
 applyThemeIcon();
 applyKo();
 renderHome();
+updateRevCount();
 </script>
 
 <script>
