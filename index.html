@@ -1495,7 +1495,7 @@ function esc(t){ return String(t||"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&
 function keyHTML(it, text){
   if(!it.keys.length) return "";
   const norm = String(text||"").replace(/\s+/g,"");
-  return `<div class="skeys">핵심어: ${it.keys.map(k=>`<span class="kh ${norm.includes(k.replace(/\s+/g,""))? "hit":"miss"}">${k}</span>`).join("")}<br>초록색은 내 글에 들어간 핵심어, 빨간색은 빠진 핵심어. 표현이 달라도 뜻이 같으면 맞은 것으로 채점할 것</div>`;
+  return `<div class="skeys">핵심어: ${it.keys.map(k=>`<span class="kh ${norm.includes(k.replace(/\s+/g,""))? "hit":"miss"}">${k}</span>`).join("")}<br>초록색은 내 글에 들어간 핵심어, 빨간색은 빠진 핵심어. 핵심어가 다 들어가도 설명이 정확해야 맞음. 핵심어가 빠져도 뜻이 같으면 맞음</div>`;
 }
 function renderStudyPart(){
   const {d, items, draft, revealed} = SP;
