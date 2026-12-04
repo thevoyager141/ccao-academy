@@ -8,47 +8,58 @@ window.CCAO_STUDY = {
   "blanks": {
    "m1": {
     "label": "① 상자 제목",
-    "ans": "도구·모델 선택"
+    "ans": "도구·모델 선택",
+    "en": "Capability, Model, and Context Selection"
    },
    "m2": {
     "label": "② 상자 제목",
-    "ans": "환경 설정"
+    "ans": "환경 설정",
+    "en": "Configuration and Knowledge Management"
    },
    "m3": {
     "label": "③ 상자 제목",
-    "ans": "요청 작성"
+    "ans": "요청 작성",
+    "en": "Task Definition and Prompting"
    },
    "m4": {
     "label": "④ 상자 제목",
-    "ans": "결과 검증·다듬기"
+    "ans": "결과 검증·다듬기",
+    "en": "Output Evaluation and Quality Control"
    },
    "m5": {
     "label": "⑤ 상자 제목",
-    "ans": "업무 적용"
+    "ans": "업무 적용",
+    "en": "Workflow Design and Integration"
    },
    "m6": {
     "label": "되돌아가는 줄의 시작",
-    "ans": "결과 불량"
+    "ans": "결과 불량",
+    "en": "generic or off-target output"
    },
    "m7": {
     "label": "되돌아가는 줄에서 하는 일",
-    "ans": "원인 진단·수정"
+    "ans": "원인 진단·수정",
+    "en": "Prompt Diagnosis and Iteration, Configuration Lifecycle and Degradation"
    },
    "m8": {
     "label": "되돌아가는 곳",
-    "ans": "②·③으로 복귀"
+    "ans": "②·③으로 복귀",
+    "en": "restore performance"
    },
    "m9": {
     "label": "공통 줄 첫째",
-    "ans": "데이터 민감도"
+    "ans": "데이터 민감도",
+    "en": "data sensitivity"
    },
    "m10": {
     "label": "공통 줄 둘째",
-    "ans": "조직 정책"
+    "ans": "조직 정책",
+    "en": "organizational policy"
    },
    "m11": {
     "label": "공통 줄 셋째",
-    "ans": "사람 검토와 승인"
+    "ans": "사람 검토와 승인",
+    "en": "human review, human oversight"
    }
   },
   "setOf": {
@@ -367,9 +378,9 @@ window.CCAO_STUDY = {
      "h": "평가하기(Output Evaluation and Fitness for Purpose)",
      "items": [
       {
-       "q": "결과를 평가하는 검토 기준 3가지(evaluation criteria, 직접 옮김)는 무엇인가?",
-       "name": "검토 기준 3가지(evaluation criteria, 직접 옮김)",
-       "def": "요청한 내용을 빠짐없이 다뤘는가, 제공한 원자료와 일치하는가, 전문 기준(단위, 근거, 확인 가능한 인용)을 갖췄는가",
+       "q": "결과를 평가하는 검토 기준 3가지(accuracy, completeness, fitness for purpose)는 무엇인가?",
+       "name": "검토 기준 3가지(accuracy, completeness, fitness for purpose)",
+       "def": "요청한 내용을 빠짐없이 다뤘는가(completeness), 제공한 원자료와 일치하는가(accuracy), 전문 기준(단위, 근거, 확인 가능한 인용)을 갖췄는가(fitness for purpose)",
        "keys": [
         "빠짐없이",
         "원자료",
@@ -377,9 +388,9 @@ window.CCAO_STUDY = {
        ]
       },
       {
-       "q": "판정 3가지(three verdicts, 직접 옮김)는 무엇이고, 각각 어떤 경우인가?",
-       "name": "판정 3가지(three verdicts, 직접 옮김)",
-       "def": "바로 사용(Ready to use), 수정 후 사용(Requires revision, 다시 요청하거나 손봐서 고칠 수 있는 결함), 사람의 수정 필요(Requires human correction, 전문 지식이나 사실 확인이 있어야 고칠 수 있음)",
+       "q": "판정 3가지(classification)는 무엇이고, 각각 어떤 경우인가?",
+       "name": "판정 3가지(classification)",
+       "def": "바로 사용(ready to use), 수정 후 사용(requiring revision, 다시 요청하거나 손봐서 고칠 수 있는 결함), 사람의 수정 필요(requiring human correction, 전문 지식이나 사실 확인이 있어야 고칠 수 있음)",
        "keys": [
         "바로 사용",
         "수정 후 사용",
@@ -403,9 +414,9 @@ window.CCAO_STUDY = {
        ]
       },
       {
-       "q": "독립 검증(independent verification, 직접 옮김)은 누가 무엇과 대조하는 것이고, 확인되지 않는 내용은 어떻게 처리하는가?",
-       "name": "독립 검증(independent verification, 직접 옮김)",
-       "def": "수치와 인용은 사람이 원자료나 공신력 있는 출처와 직접 대조함. Claude에게 다시 확인시키는 것은 독립된 확인이 아님. 확인되지 않는 것만 빼거나 표시하고, 통째로 지우지 않음",
+       "q": "독립 검증(independent verification)은 누가 무엇과 대조하는 것이고, 확인되지 않는 내용은 어떻게 처리하는가?",
+       "name": "독립 검증(independent verification)",
+       "def": "수치와 인용은 사람이 원자료나 공신력 있는 출처와 직접 대조함(source checking). Claude에게 다시 확인시키는 것은 독립된 확인이 아님. 확인되지 않는 것만 빼거나 표시하고, 통째로 지우지 않음",
        "keys": [
         "원자료",
         "대조",
@@ -555,8 +566,8 @@ window.CCAO_STUDY = {
        ]
       },
       {
-       "q": "변경 확정 전 비교(compare before rollout, 직접 옮김)는 어떻게 하고, 효과는 무엇으로 측정하는가?",
-       "name": "변경 확정 전 비교(compare before rollout, 직접 옮김)",
+       "q": "변경 확정 전 비교(consistency across runs and users)는 어떻게 하고, 효과는 무엇으로 측정하는가?",
+       "name": "변경 확정 전 비교(consistency across runs and users)",
        "def": "바꾼 설정은 몇 회차 동안 기존 방식과 함께 돌려 비교한 뒤 확정함. 효과는 걸린 시간, 수정 횟수, 일관성으로 측정함",
        "keys": [
         "비교",
@@ -566,8 +577,8 @@ window.CCAO_STUDY = {
        ]
       },
       {
-       "q": "업무 흐름을 개발 조직에 넘길 신호(engineering handoff signals, 직접 옮김)는 무엇인가?",
-       "name": "개발 조직에 넘길 신호(engineering handoff signals, 직접 옮김)",
+       "q": "업무 흐름을 개발 조직에 넘길 신호(handoff)는 무엇인가?",
+       "name": "개발 조직에 넘길 신호(handoff)",
        "def": "여러 사람이 매일 의존하는 도구가 되어 커넥터가 없는 사내 시스템 연동, 장애 대응 책임, 보안 검토가 필요해지는 경우",
        "keys": [
         "사내 시스템",
@@ -618,8 +629,8 @@ window.CCAO_STUDY = {
        ]
       },
       {
-       "q": "증상 시점으로 원인 가르기(diagnose by symptom timing, 직접 옮김)는 어떻게 하는가? 시점이나 모양마다 원인을 쓰기.",
-       "name": "증상 시점으로 원인 가르기(diagnose by symptom timing, 직접 옮김)",
+       "q": "증상 시점으로 원인 가르기(attribute the deficiency)는 어떻게 하는가? 시점이나 모양마다 원인을 쓰기.",
+       "name": "증상 시점으로 원인 가르기(attribute the deficiency)",
        "def": "새 대화 첫 응답부터 틀리면 명세 부족(under-specification), 대화 후반부터면 컨텍스트 과부하(context overload), 숫자만 틀리거나 깊이만 부족하면 기능·모델 선택 오류(wrong feature or model), 예전에는 됐으면 낡은 설정(stale configuration), 어떤 조정으로도 안 되면 기대 불일치(expectation mismatch)",
        "keys": [
         "첫 응답",
@@ -655,8 +666,8 @@ window.CCAO_STUDY = {
        ]
       },
       {
-       "q": "\"더 잘 써 줘\" 같은 막연한 수정 요청(vague revision request, 직접 옮김)이 오답인 이유는 무엇인가?",
-       "name": "막연한 수정 요청(vague revision request, 직접 옮김) (오답)",
+       "q": "\"더 잘 써 줘\" 같은 막연한 수정 요청(ambiguous instruction)이 오답인 이유는 무엇인가?",
+       "name": "막연한 수정 요청(ambiguous instruction) (오답)",
        "def": "\"더 잘 써 줘\", \"더 전문적으로\"는 무엇을 바꿀지 정하지 않아 표현만 바뀜. 같은 지시를 반복하는 것도 오답",
        "keys": [
         "막연",
@@ -669,8 +680,8 @@ window.CCAO_STUDY = {
      "h": "설정 유지와 품질 저하(Configuration Lifecycle and Degradation)",
      "items": [
       {
-       "q": "정기 점검(periodic review, 직접 옮김)과 이전 버전(superseded document) 삭제는 얼마나 자주 무엇을 하는 것인가?",
-       "name": "정기 점검(periodic review, 직접 옮김)과 이전 버전(superseded document) 삭제",
+       "q": "정기 점검(knowledge freshness)과 이전 버전(superseded document) 삭제는 얼마나 자주 무엇을 하는 것인가?",
+       "name": "정기 점검(knowledge freshness)과 이전 버전(superseded document) 삭제",
        "def": "활성 프로젝트는 월 1회쯤 현재 업무와 대조함. 새 버전 문서를 올리면 이전 버전(superseded document)은 지움",
        "keys": [
         "점검",
@@ -782,9 +793,9 @@ window.CCAO_STUDY = {
        ]
       },
       {
-       "q": "기능 설정의 한계(limits of feature settings, 직접 옮김)에서 시크릿 채팅과 팀 전용 프로젝트는 각각 무엇을 다루고, 둘 다 바꾸지 못하는 것은 무엇인가?",
-       "name": "기능 설정의 한계(limits of feature settings, 직접 옮김)",
-       "def": "시크릿 채팅(incognito chat)은 보관과 기억만 다루고, 팀 전용 프로젝트는 볼 사람만 줄임. 둘 다 무엇이 공유되는지는 바꾸지 못함",
+       "q": "기능 설정의 한계(memory and incognito controls)에서 시크릿 채팅과 팀 전용 프로젝트는 각각 무엇을 다루고, 둘 다 바꾸지 못하는 것은 무엇인가?",
+       "name": "기능 설정의 한계(memory and incognito controls)",
+       "def": "시크릿 채팅(incognito chat)은 보관과 기억만 다루고(control retention and memory), 팀 전용 프로젝트는 볼 사람만 줄임. 둘 다 무엇이 공유되는지는 바꾸지 못함(do not change what is disclosed)",
        "keys": [
         "시크릿",
         "보관",
@@ -817,8 +828,8 @@ window.CCAO_STUDY = {
        ]
       },
       {
-       "q": "윤리적 영향 점검(ethical impact review, 직접 옮김)은 무엇을 보고, 어떤 질문을 던지는가?",
-       "name": "윤리적 영향 점검(ethical impact review, 직접 옮김)",
+       "q": "윤리적 영향 점검(ethical risks)은 무엇을 보고, 어떤 질문을 던지는가?",
+       "name": "윤리적 영향 점검(ethical risks)",
        "def": "편향(bias), 공정성(fairness), 투명성(transparency)을 점검함. 누가 영향을 받는가, 무엇이 잘못될 수 있는가, 공정한 결과는 어떤 모습인가, 어떤 공개가 필요한가를 묻고 추론을 기록함",
        "keys": [
         "편향",
