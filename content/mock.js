@@ -1751,7 +1751,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
-  "sc": "m2s2",
+  "sc": "m2s4",
   "ts": "2.3",
   "lvl": "기초",
   "q": "Adriana, a team manager, used Claude to draft the agenda for next Tuesday's internal team meeting. The agenda lists five discussion topics and will be posted in the team's shared document, where anyone on the team can edit it before the meeting. A new teammate asks whether it should go to the department director for approval first, as the team does for client deliverables. What is the MOST appropriate response?",
@@ -4120,8 +4120,8 @@ window.CCAO_MOCK = [
   "sc": "m2s2",
   "ts": "5.1",
   "lvl": "기초",
-  "q": "An IT support lead set up a Project to draft answers to employee laptop questions. Answers varied from person to person, so she added an instruction: \"Answer from the official troubleshooting guide and cite the section number.\" The next answers include section numbers, but several of those sections do not exist, and some steps differ from the guide. The Project's files are empty; the guide lives only on the company intranet. What should she do next?",
-  "ko": "IT 지원 리드가 직원 노트북 문의 답변 초안을 쓰는 프로젝트를 만듦. 답변이 사람마다 달라서 \"공식 문제 해결 가이드를 근거로 답하고 해당 절 번호를 밝힐 것\"이라는 지침을 추가함. 이후 답변에는 절 번호가 붙었지만 그중 몇 개는 존재하지 않는 절이고, 일부 단계는 가이드와 다름. 프로젝트 파일은 비어 있고 가이드는 회사 인트라넷에만 있음. 리드는 다음에 무엇을 해야 하는가?",
+  "q": "An IT support lead set up a Project to draft answers to employee laptop questions. Answers varied from person to person, so she added an instruction: \"Answer from the official troubleshooting guide and cite the section number.\" The next answers include section numbers, but several of those sections do not exist, and some steps differ from the guide. The Project's files are empty; the guide lives only on the network's intranet. What should she do next?",
+  "ko": "IT 지원 리드가 직원 노트북 문의 답변 초안을 쓰는 프로젝트를 만듦. 답변이 사람마다 달라서 \"공식 문제 해결 가이드를 근거로 답하고 해당 절 번호를 밝힐 것\"이라는 지침을 추가함. 이후 답변에는 절 번호가 붙었지만 그중 몇 개는 존재하지 않는 절이고, 일부 단계는 가이드와 다름. 프로젝트 파일은 비어 있고 가이드는 사내 인트라넷에만 있음. 리드는 다음에 무엇을 해야 하는가?",
   "opts": [
    {
     "t": "Upload the current troubleshooting guide to the Project's files, remove the instruction, and check a few answers against the guide.",
@@ -4382,7 +4382,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
-  "sc": "m2s2",
+  "sc": "m2s1",
   "ts": "5.4",
   "lvl": "기초",
   "q": "A finance team formats invoices with a Skill that the organization deployed to all staff. Since a tax rule changed last month, invoices drafted with the Skill still show the old tax field. An accounts specialist heard that a corrected version of the Skill exists but has not yet been approved for deployment. Several invoices go to clients every day. What should the specialist do FIRST?",
