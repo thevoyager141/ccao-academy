@@ -382,6 +382,9 @@ try{ if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) w
   .exscen .bb p:last-child{margin-bottom:0}
   .exscen .tap{display:none}
   .exnote{font-size:calc(12.5px*var(--fs));color:var(--muted);margin-top:26px}
+  .bb-wrap.ex .grp{flex-shrink:0}
+  .bb-wrap.ex .btn:disabled{opacity:.45;cursor:default}
+  @media(max-width:600px){ .bb-wrap.ex{flex-wrap:wrap} .bb-wrap.ex .pos{flex-basis:100%} .bb-wrap.ex .grp{width:100%} .bb-wrap.ex .grp .btn{flex:1} .stage.exwide{padding-bottom:190px} }
   .exnote-in{display:block;font-weight:500;font-size:calc(12px*var(--fs));margin-top:2px}
   @media(max-width:900px){
     .exgrid{grid-template-columns:minmax(0,1fr);gap:18px}
@@ -1730,7 +1733,7 @@ function openExam(){
             ${mockQuestions().length? `<li><strong>전용 회차</strong>는 연습 문제에 없는 새 문항 70개로만 구성됨. 처음 볼 때 점수가 실력에 가장 가까움</li>
             <li>추첨 방식은 연습 문제 풀 ${poolSize}개에서 응시마다 새로 뽑음. 이미 본 문제가 섞이므로 점수가 높게 나올 수 있음</li>` : `<li>전체 문항 풀 ${poolSize}개에서 응시마다 새로 추첨됨. 영역 순서는 섞여서 출제됨</li>`}
             <li>문항마다 답과 함께 확신도(확실함·애매함·찍음)를 고름. 결과 화면에 확실하다고 했는데 틀린 문항 수가 나옴</li>
-            <li>답을 골라야 다음 문항으로 넘어감. 중간 채점 없음. 한국어 번역 잠김</li>
+            <li>한 화면에 한 문항. 답을 골라야 다음 문항으로 넘어감. 이전 버튼으로 돌아가 답을 고칠 수 있음. 중간 채점 없음. 한국어 번역 잠김</li>
             <li>복수응답 문항에는 고를 개수가 표시됨</li>
             <li>종료 후: 추정 점수(합격선 720) + 영역별 정답률 + 전 문항 해설</li>
             ${prev? `<li>기록: 최고 <strong>${prev.best}점</strong> · ${prev.attempts||1}회 응시 (마지막 ${prev.when})</li>`:""}
@@ -1807,16 +1810,30 @@ function startExam(avoidLast, mockSet){
   }, 1000);
   examNext();
 }
+/* 문항 이동: 한 화면에 한 문항. 아래 막대의 이전·다음으로 오가고, 이미 고른 답은 돌아가서 고칠 수 있음 */
+function examReady(){ const q = EX.flat[EX.i].q; return q.multi ? (Array.isArray(EX.sel) && EX.sel.length===q.multi) : (EX.sel!==null && EX.sel!==undefined && !Array.isArray(EX.sel)); }
+function examDone(){ return examReady() && !!EX.curConf; }
+function examKeep(){
+  if(EX.i < 0 || EX.i >= EX.flat.length || !examDone()) return;
+  EX.answers[EX.i] = Array.isArray(EX.sel)? EX.sel.slice() : EX.sel;
+  EX.confs[EX.i] = EX.curConf;
+}
 function examNext(){
-  if(EX.i >= 0 && EX.sel !== null){ EX.answers[EX.i] = EX.sel; EX.confs[EX.i] = EX.curConf; }
-  EX.sel = null; EX.curConf = null;
-  EX.i++;
-  if(EX.i >= EX.flat.length) return finishExam();
-  const item = EX.flat[EX.i], q = item.q, split = !!item.sc;
+  examKeep();
+  if(EX.i >= EX.flat.length-1){ EX.i = EX.flat.length; return finishExam(); }
+  EX.i++; examShow();
+}
+function examPrev(){ if(EX.i <= 0) return; examKeep(); EX.i--; examShow(); }
+function examShow(){
+  const item = EX.flat[EX.i], q = item.q, split = !!item.sc, last = EX.i === EX.flat.length-1;
+  const kept = EX.answers[EX.i];
+  EX.sel = Array.isArray(kept)? kept.slice() : (kept===undefined? null : kept);
+  EX.curConf = EX.confs[EX.i] || null;
+  const picked = i => Array.isArray(EX.sel)? EX.sel.includes(i) : EX.sel===i;
   view.innerHTML = `
     <div class="lesson-top"><div class="lt-wrap${split? " wide":""}">
       <button class="back" onclick="askConfirm('모의고사 중단','지금 나가면 이번 응시는 기록되지 않음.','중단하고 나가기',()=>{clearInterval(EX.timerId);lockKo(false);openPart('p8');},true)" aria-label="중단">←</button>
-      <div class="info"><div class="t">모의고사 · CCAO-F</div><div class="s">Q${EX.i+1} / ${EX.flat.length}${split? ` · 시나리오 ${item.blk}/${item.nblk}`:""} · 미응답 시 진행 불가</div></div>
+      <div class="info"><div class="t">모의고사 · CCAO-F</div><div class="s">Q${EX.i+1} / ${EX.flat.length}${split? ` · 시나리오 ${item.blk}/${item.nblk}`:""}</div></div>
       <div class="dday" id="exTimer">--:--</div>
     </div></div>
     <div class="stage${split? " exwide":""}">
@@ -1827,15 +1844,18 @@ function examNext(){
         ${q.brief? `<div class="brief"><div class="bb">${q.brief.body}</div></div>`:""}
         <div class="prose"><p style="font-size:calc(16px*var(--fs));font-weight:600">${q.q}</p></div>
         <div class="opts">${displayOpts(q).map((o,i)=>`
-          <button class="opt" id="exopt${i}" onclick="examPick(${i})"><span class="abc">${"ABCDE"[i]}</span><span>${o.t}</span></button>`).join("")}
+          <button class="opt${picked(i)? " sel":""}" id="exopt${i}" onclick="examPick(${i})"><span class="abc">${"ABCDE"[i]}</span><span>${o.t}</span></button>`).join("")}
         </div>
-        <div id="confRow">${confHTML("examConf", null)}</div>
+        <div id="confRow">${confHTML("examConf", EX.curConf)}</div>
       </div>
       ${split? `</div>`:""}
     </div>
-    <div class="bbar"><div class="bb-wrap${split? " wide":""}">
-      <span class="pos">답과 확신도를 골라야 진행됨<span class="exnote-in">${EXAM_NOTICE}</span></span>
-      <button class="btn btn-primary" id="exNext" disabled onclick="examNext()">다음 →</button>
+    <div class="bbar"><div class="bb-wrap ex${split? " wide":""}">
+      <span class="pos">답과 확신도를 골라야 다음으로 진행됨<span class="exnote-in">${EXAM_NOTICE}</span></span>
+      <div class="grp">
+        <button class="btn btn-ghost" id="exPrev" ${EX.i===0? "disabled":""} onclick="examPrev()">← 이전</button>
+        <button class="btn btn-primary" id="exNext" ${examDone()? "":"disabled"} onclick="examNext()">${last? "제출":"다음 →"}</button>
+      </div>
     </div></div>`;
   window.scrollTo(0,0);
 }
@@ -1852,13 +1872,12 @@ function examPick(i){
   }
   examBtn();
 }
-function examReady(){ const q = EX.flat[EX.i].q; return q.multi ? (Array.isArray(EX.sel) && EX.sel.length===q.multi) : EX.sel!==null; }
-function examBtn(){ document.getElementById("exNext").disabled = !(examReady() && EX.curConf); }
+function examBtn(){ document.getElementById("exNext").disabled = !examDone(); }
 function examConf(k){ EX.curConf = k; document.getElementById("confRow").innerHTML = confHTML("examConf", k); examBtn(); }
 function finishExam(){
   lockKo(false);
   clearInterval(EX.timerId);
-  if(EX.i >= 0 && EX.sel !== null && EX.i < EX.flat.length && examReady()){ EX.answers[EX.i] = EX.sel; EX.confs[EX.i] = EX.curConf; }
+  examKeep();
   let right = 0; const dom = {}, obj = {};
   EX.flat.forEach((item,i)=>{
     const d = item.d, o = item.q.ts;
