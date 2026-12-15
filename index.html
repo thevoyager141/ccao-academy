@@ -369,6 +369,16 @@ try{ if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) w
   .brief .bt{font-size:calc(11px*var(--fs));letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px}
   .brief .bb{font-size:calc(14.5px*var(--fs));line-height:1.65}
 
+  /* 시험 구조 분석: 연습용 상황 카드 */
+  .scgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:14px 0 22px}
+  .scb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .scb .scn{font-size:calc(11.5px*var(--fs));letter-spacing:.06em;color:var(--accent);font-weight:800}
+  .scb h5{font-size:calc(15.5px*var(--fs));font-weight:750;margin:6px 0 2px;color:var(--text)}
+  .scb .sce{font-size:calc(12.5px*var(--fs));color:var(--muted);margin-bottom:10px}
+  .scb .scd{font-size:calc(13.5px*var(--fs));line-height:1.65;margin:0 0 4px;color:var(--text)}
+  .scb .sclab{font-size:calc(11.5px*var(--fs));letter-spacing:.04em;color:var(--muted);font-weight:800;margin:12px 0 6px}
+  .scb ul{margin:0;padding-left:18px}
+  .scb li{font-size:calc(13px*var(--fs));margin-bottom:4px;line-height:1.55}
   /* 모의고사 좌우 화면: 왼쪽 상황, 오른쪽 문항 */
   .lt-wrap.wide,.bb-wrap.wide,.stage.exwide{max-width:1240px}
   .exgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:start}
@@ -1101,7 +1111,24 @@ function aoMap(z){
     <div class="arow"><div class="ab ${on("gov")}" style="flex:1 1 100%"><b>전 단계 공통: 데이터 민감도 · 조직 정책 · 사람 검토와 승인</b><small>D6</small></div></div>
   </div>`;
 }
-function renderTokens(html){ return String(html).replace(/__MAP:(\w*)__/g, (m,z)=>aoMap(z)).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (m,l,t)=>`<a href="#" class="xref${l.length<=16?" nw":""}" data-to="${t}">${l}</a>`)
+/* 연습용 상황 카드: 콘텐츠의 __SCEN:회차__ 토큰을 그 회차의 상황 카드로 바꿈. 자료는 content/mock.js의 CCAO_SCEN과 문항의 sc 값 */
+function scenCards(set){
+  const S = window.CCAO_SCEN || {}; const qs = (window.CCAO_MOCK || []).filter(q=>q.set===+set && S[q.sc]);
+  const keys = [...new Set(qs.map(q=>q.sc))].sort();
+  if(!keys.length) return "";
+  return `<div class="scgrid">${keys.map(k=>{
+    const sc = S[k]; const mine = qs.filter(q=>q.sc===k); const dom = {};
+    mine.forEach(q=>{ const d = "D"+String(q.ts).split(".")[0]; dom[d] = (dom[d]||0)+1; });
+    const first = (String(sc.briefKo||"").match(/<p>([\s\S]*?)<\/p>/)||[])[1] || "";
+    return `<div class="scb"><div class="scn">전용 ${set}회차 · ${mine.length}문항</div>
+      <h5>${sc.ko}</h5><div class="sce">${sc.en}</div>
+      <p class="scd">${first}</p>
+      ${(sc.asks||[]).length? `<div class="sclab">묻는 내용</div><ul>${sc.asks.map(a=>`<li>${a}</li>`).join("")}</ul>`:""}
+      <div class="sclab">단원별 문항 수</div>
+      <ul><li>${Object.keys(dom).sort().map(d=>`${d} ${dom[d]}문항`).join(", ")}</li></ul></div>`;
+  }).join("")}</div>`;
+}
+function renderTokens(html){ return String(html).replace(/__MAP:(\w*)__/g, (m,z)=>aoMap(z)).replace(/__SCEN:(\d+)__/g, (m,n)=>scenCards(n)).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (m,l,t)=>`<a href="#" class="xref${l.length<=16?" nw":""}" data-to="${t}">${l}</a>`)
     .replace(/(<div class="sample[^"]*">)(<span class="sl">[\s\S]*?<\/span>)?([\s\S]*?)(<\/div>)/g, (m,a,sl,body,e)=> a+(sl||"")+body.split("\n").map(l=> l.trim()? `<span class="ln">${l}</span>` : `<span class="ln gap"></span>`).join("")+e); }
 /* 대상: part:p3 = 파트 화면, p1c4 = 레슨, p0l1#1 = 레슨의 두 번째 화면, exam = 모의고사, appendix = 부록 */
 function goRef(t){

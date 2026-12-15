@@ -1,55 +1,63 @@
 /* 모의고사 전용 문항: 연습 문제와 겹치지 않음. set 1·2 = 회차 */
 window.CCAO_QV = 2;
 /* 연습용 상황: 문항의 sc 값이 가리키는 상황. 모의고사 화면 왼쪽에 brief가 나옴.
-   공식 가이드에는 상황 목록이 없어서 이 사이트가 만든 연습용 상황임. en·brief는 시험 화면용 영어, ko·briefKo는 해설과 시험 구조 분석용 번역 */
+   공식 가이드에는 상황 목록이 없어서 이 사이트가 만든 연습용 상황임. en·brief는 시험 화면용 영어, ko·briefKo는 해설과 시험 구조 분석용 번역, asks는 시험 구조 분석에 나오는 '묻는 내용' */
 window.CCAO_SCEN = {
  "m1s1": {
   "en": "Day-to-day operations at a home electronics retailer",
   "ko": "가전·전자제품 유통사의 일상 업무",
   "brief": "<p>You work at a home electronics and appliance retailer that runs about 60 stores, an online shop, and two warehouses. Teams in finance, purchasing, warehouse operations, customer support, and e-commerce use Claude for everyday work such as reports, summaries, data cleanup, and drafts that go to customers. Much of this work is checked by a colleague or a manager before it is used, and some of it ends up in front of executives, suppliers, or customers.</p><p>Each question in this scenario describes one employee's task at the retailer. Answer each question on its own. Details given in one question do not carry over to the next.</p>",
-  "briefKo": "<p>매장 약 60곳, 온라인몰, 물류창고 두 곳을 운영하는 가전·전자제품 유통사에서 일함. 재무, 구매, 창고 운영, 고객지원, 이커머스 팀이 보고서, 요약, 데이터 정리, 고객에게 나가는 초안 같은 일상 업무에 Claude를 씀. 이 작업의 상당수는 쓰기 전에 동료나 관리자가 확인하고, 일부는 경영진, 공급업체, 고객에게 전달됨.</p><p>이 상황의 문항은 저마다 유통사 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>"
+  "briefKo": "<p>매장 약 60곳, 온라인몰, 물류창고 두 곳을 운영하는 가전·전자제품 유통사에서 일함. 재무, 구매, 창고 운영, 고객지원, 이커머스 팀이 보고서, 요약, 데이터 정리, 고객에게 나가는 초안 같은 일상 업무에 Claude를 씀. 이 작업의 상당수는 쓰기 전에 동료나 관리자가 확인하고, 일부는 경영진, 공급업체, 고객에게 전달됨.</p><p>이 상황의 문항은 저마다 유통사 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>",
+  "asks": ["보고서, 메모, 데이터 정리를 요청할 때 프롬프트에 넣을 맥락과 제약", "요약, 표, 고객 안내문 초안에서 먼저 확인할 부분과 사람이 정해야 할 내용", "대량 반복 작업과 계산에 맞는 모델·기능 선택, 낡은 프로젝트 지침·파일·스킬 고치기", "Claude에게 맡길 단계와 사람이 맡을 단계 구분, 고객 정보가 든 파일을 올리기 전에 할 일"]
  },
  "m1s2": {
   "en": "Customer-facing teams at a business software company",
   "ko": "기업용 소프트웨어 회사의 고객 접점 팀",
   "brief": "<p>You work at a software company that sells an online booking and scheduling product to small businesses and enterprise customers. The company has offices in several cities, including Seoul. Marketing, sales, customer support, product, and legal operations teams use Claude for campaign reports, sales materials, customer communications, and internal reviews. Some of this work happens in shared Claude Projects that several people rely on.</p><p>Each question in this scenario describes one employee's task at the company. Answer each question on its own. Details given in one question do not carry over to the next.</p>",
-  "briefKo": "<p>소상공인과 대기업 고객에게 온라인 예약·일정 관리 제품을 파는 소프트웨어 회사에서 일함. 회사는 서울을 포함한 여러 도시에 사무실이 있음. 마케팅, 영업, 고객지원, 제품, 법무 운영 팀이 캠페인 보고서, 영업 자료, 고객 커뮤니케이션, 내부 검토에 Claude를 씀. 이 작업의 일부는 여러 사람이 함께 쓰는 Claude 프로젝트에서 이뤄짐.</p><p>이 상황의 문항은 저마다 회사 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>"
+  "briefKo": "<p>소상공인과 대기업 고객에게 온라인 예약·일정 관리 제품을 파는 소프트웨어 회사에서 일함. 회사는 서울을 포함한 여러 도시에 사무실이 있음. 마케팅, 영업, 고객지원, 제품, 법무 운영 팀이 캠페인 보고서, 영업 자료, 고객 커뮤니케이션, 내부 검토에 Claude를 씀. 이 작업의 일부는 여러 사람이 함께 쓰는 Claude 프로젝트에서 이뤄짐.</p><p>이 상황의 문항은 저마다 회사 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>",
+  "asks": ["여러 단계로 나눈 조사·보고 작업의 순서와 긴 대화에서 생긴 문제의 원인", "마케팅 보고서와 블로그 초안에 섞인 근거 없는 수치, 한쪽으로 치우친 요약의 확인", "프로젝트, 메모리, 스킬, 커넥터 중 반복 절차와 팀 공유에 맞는 설정", "고객 데이터 업로드, 정책에 없는 커넥터 연결, 자동 분류의 공정성 점검"]
  },
  "m1s3": {
   "en": "Client work at a professional services firm",
   "ko": "전문 서비스 회사의 고객사 업무",
   "brief": "<p>You work at a professional services firm of about 300 people. Its practices cover strategy consulting, market research, brand and design work, and engineering services. Most projects are done for outside clients, and some of those clients compete with each other. Consultants, analysts, and designers use Claude for research, analysis, reports, and proposals, and so do the firm's own legal, finance, HR, and marketing staff.</p><p>Each question in this scenario describes one employee's task at the firm. Answer each question on its own. Details given in one question do not carry over to the next.</p>",
-  "briefKo": "<p>직원 약 300명의 전문 서비스 회사에서 일함. 사업 부문은 전략 컨설팅, 시장조사, 브랜드·디자인, 엔지니어링 서비스임. 프로젝트 대부분은 외부 고객사의 일이고, 고객사 중에는 서로 경쟁하는 곳도 있음. 컨설턴트, 분석가, 디자이너가 조사, 분석, 보고서, 제안서에 Claude를 쓰고, 회사 안의 법무, 재무, 인사, 마케팅 담당자도 Claude를 씀.</p><p>이 상황의 문항은 저마다 회사 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>"
+  "briefKo": "<p>직원 약 300명의 전문 서비스 회사에서 일함. 사업 부문은 전략 컨설팅, 시장조사, 브랜드·디자인, 엔지니어링 서비스임. 프로젝트 대부분은 외부 고객사의 일이고, 고객사 중에는 서로 경쟁하는 곳도 있음. 컨설턴트, 분석가, 디자이너가 조사, 분석, 보고서, 제안서에 Claude를 쓰고, 회사 안의 법무, 재무, 인사, 마케팅 담당자도 Claude를 씀.</p><p>이 상황의 문항은 저마다 회사 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>",
+  "asks": ["고객사 조사와 여러 날에 걸친 작업에서 앞 단계 결과를 이어 쓰는 방법", "연구 보고서의 출처 확인, 검토자가 없을 때의 제출 판단, 외부 공개용으로 고칠 때 뺄 내용", "반복 보고 업무를 개선하는 순서와 목표를 이룬 뒤의 판단", "경쟁하는 고객사 자료의 분리, 출처를 모르는 스킬의 신뢰 평가, 평가 문서의 편향"]
  },
  "m1s4": {
   "en": "Public services at a city government",
   "ko": "시청의 공공 업무",
   "brief": "<p>You work for a mid-size city government. Its departments include finance, human resources, housing, recreation centers, city-run schools, and adult education programs. Staff use Claude for drafting, summarizing, data analysis, and process design. Many of the outputs affect residents or employees directly, so it matters who reviews a result and who makes the final decision.</p><p>Each question in this scenario describes one employee's task at the city. Answer each question on its own. Details given in one question do not carry over to the next.</p>",
-  "briefKo": "<p>중간 규모 도시의 시청에서 일함. 부서에는 재무, 인사, 주택, 체육센터, 시립 학교, 평생교육 과정이 있음. 직원들은 초안 작성, 요약, 데이터 분석, 절차 설계에 Claude를 씀. 결과물의 상당수가 시민이나 직원에게 직접 영향을 주므로 누가 결과를 검토하고 누가 최종 결정을 하는지가 중요함.</p><p>이 상황의 문항은 저마다 시청 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>"
+  "briefKo": "<p>중간 규모 도시의 시청에서 일함. 부서에는 재무, 인사, 주택, 체육센터, 시립 학교, 평생교육 과정이 있음. 직원들은 초안 작성, 요약, 데이터 분석, 절차 설계에 Claude를 씀. 결과물의 상당수가 시민이나 직원에게 직접 영향을 주므로 누가 결과를 검토하고 누가 최종 결정을 하는지가 중요함.</p><p>이 상황의 문항은 저마다 시청 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>",
+  "asks": ["간단한 작업과 깊은 추론이 필요한 작업의 구분", "법률 해석이나 합계 오류처럼 사람 검토가 필요한 결과의 판단 기준과 넘기는 방법", "업무 단계를 Claude 실행, 사람 검토, 사람 전담으로 나누고 검토 관문 정하기", "주거, 학생, 건강 정보처럼 사람에게 영향이 큰 분야의 사용 요건과 데이터 처리"]
  },
  "m2s1": {
   "en": "Supply chain and sales at a consumer goods company",
   "ko": "소비재 제조사의 공급망과 영업",
   "brief": "<p>You work at a consumer goods company that makes packaged foods and small kitchen appliances. It sells them through its own stores, its online shop, and retail partners. Teams in procurement, logistics, warehouse operations, product engineering, sales, marketing, finance, and HR use Claude for analysis, summaries, reports, and announcements. Figures from this work often go to directors, the finance committee, or the board.</p><p>Each question in this scenario describes one employee's task at the company. Answer each question on its own. Details given in one question do not carry over to the next.</p>",
-  "briefKo": "<p>포장 식품과 소형 주방 가전을 만드는 소비재 제조사에서 일함. 제품은 직영 매장, 온라인몰, 유통 협력사를 통해 팖. 구매, 물류, 창고 운영, 제품 엔지니어링, 영업, 마케팅, 재무, 인사 팀이 분석, 요약, 보고서, 공지에 Claude를 씀. 이 작업에서 나온 수치는 자주 이사, 재무위원회, 이사회에 올라감.</p><p>이 상황의 문항은 저마다 회사 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>"
+  "briefKo": "<p>포장 식품과 소형 주방 가전을 만드는 소비재 제조사에서 일함. 제품은 직영 매장, 온라인몰, 유통 협력사를 통해 팖. 구매, 물류, 창고 운영, 제품 엔지니어링, 영업, 마케팅, 재무, 인사 팀이 분석, 요약, 보고서, 공지에 Claude를 씀. 이 작업에서 나온 수치는 자주 이사, 재무위원회, 이사회에 올라감.</p><p>이 상황의 문항은 저마다 회사 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>",
+  "asks": ["조사와 비교를 요청할 때 원하는 작업과 확인할 수 있는 결과를 지정하는 방법", "재고, 관세, 매출처럼 Claude가 볼 수 없거나 계산이 필요한 수치의 확인", "아티팩트, 커넥터, 웹 검색, 연구 기능 중 업무에 맞는 기능 선택", "인사와 재무처럼 책임이 따르는 단계의 사람 검토, 기밀 분석을 할 대화의 선택"]
  },
  "m2s2": {
   "en": "Support functions at a hospital network",
   "ko": "병원 네트워크의 지원 부서",
   "brief": "<p>You work at a hospital network that runs several hospitals and clinics and its own regional health plan. Staff in communications, HR and recruiting, IT support, facilities, finance, compliance, and legal operations use Claude for drafts, summaries, reports, and internal guides. Much of this work touches employees, job candidates, or patients, so it matters what data goes into Claude and who checks the output before it is used.</p><p>Each question in this scenario describes one employee's task at the network. Answer each question on its own. Details given in one question do not carry over to the next.</p>",
-  "briefKo": "<p>병원과 의원 여러 곳, 그리고 지역 건강보험 부문을 운영하는 병원 네트워크에서 일함. 커뮤니케이션, 인사·채용, IT 지원, 시설, 재무, 준법, 법무 운영 담당자가 초안, 요약, 보고서, 내부 안내서에 Claude를 씀. 이 작업의 상당수가 직원, 지원자, 환자와 관련되므로 어떤 데이터를 Claude에 넣는지와 쓰기 전에 누가 결과를 확인하는지가 중요함.</p><p>이 상황의 문항은 저마다 네트워크 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>"
+  "briefKo": "<p>병원과 의원 여러 곳, 그리고 지역 건강보험 부문을 운영하는 병원 네트워크에서 일함. 커뮤니케이션, 인사·채용, IT 지원, 시설, 재무, 준법, 법무 운영 담당자가 초안, 요약, 보고서, 내부 안내서에 Claude를 씀. 이 작업의 상당수가 직원, 지원자, 환자와 관련되므로 어떤 데이터를 Claude에 넣는지와 쓰기 전에 누가 결과를 확인하는지가 중요함.</p><p>이 상황의 문항은 저마다 네트워크 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>",
+  "asks": ["결과물의 위험도에 맞춘 검토 깊이와 반복 수정을 멈출 시점", "분류와 요약 작업에 맞는 모델과 노력 수준, 대화 초반에 잘못 잡힌 맥락을 고치는 방법", "프로젝트 지침, 지식 파일, 스킬, 커넥터 권한의 관리", "환자와 지원자에게 영향을 주는 사용의 적절성, 시크릿 채팅의 범위, 채용 요약의 편향 점검"]
  },
  "m2s3": {
   "en": "Product and customer teams at a consumer subscription company",
   "ko": "소비자 구독 서비스 회사의 제품·고객 팀",
   "brief": "<p>You work at a consumer technology company with two subscription products: a fitness tracker with a companion app, and a meal-kit delivery app. The company also sells group plans to enterprise accounts. Product, marketing, sales operations, customer support, customer success, finance, and legal operations teams use Claude for reports, customer messages, plans, and market research.</p><p>Each question in this scenario describes one employee's task at the company. Answer each question on its own. Details given in one question do not carry over to the next.</p>",
-  "briefKo": "<p>구독 제품 두 가지를 운영하는 소비자 기술 회사에서 일함. 하나는 전용 앱이 딸린 피트니스 트래커이고 다른 하나는 밀키트 배송 앱임. 회사는 기업 고객에게 단체 요금제도 팖. 제품, 마케팅, 영업 운영, 고객지원, 고객 성공, 재무, 법무 운영 팀이 보고서, 고객 메시지, 계획, 시장 조사에 Claude를 씀.</p><p>이 상황의 문항은 저마다 회사 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>"
+  "briefKo": "<p>구독 제품 두 가지를 운영하는 소비자 기술 회사에서 일함. 하나는 전용 앱이 딸린 피트니스 트래커이고 다른 하나는 밀키트 배송 앱임. 회사는 기업 고객에게 단체 요금제도 팖. 제품, 마케팅, 영업 운영, 고객지원, 고객 성공, 재무, 법무 운영 팀이 보고서, 고객 메시지, 계획, 시장 조사에 Claude를 씀.</p><p>이 상황의 문항은 저마다 회사 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>",
+  "asks": ["연결되지 않은 데이터와 최신 가격처럼 Claude가 모르는 정보를 다루는 방법", "한 번에 하나씩 바꾸는 원인 진단, 대화와 프로젝트 설정의 정리", "고객에게 나가는 메일과 뉴스레터의 검토 관문, 읽는 사람에 맞춘 형식", "협력사 기밀과 고객 통화 기록처럼 정책 확인이 필요한 자료"]
  },
  "m2s4": {
   "en": "Project work at a public policy research institute",
   "ko": "공공 정책 연구원의 프로젝트 업무",
   "brief": "<p>You work at a public policy research institute. Its teams carry out policy studies, advise public-sector and business clients, and run a small-business grant program on behalf of a city. The institute also applies for foundation grants to fund its own research. Researchers, consultants, and program staff use Claude to summarize sources, analyze data, and draft reports and briefings, and many of these outputs are published or presented to clients, boards, and residents.</p><p>Each question in this scenario describes one employee's task at the institute. Answer each question on its own. Details given in one question do not carry over to the next.</p>",
-  "briefKo": "<p>공공 정책 연구원에서 일함. 연구원의 팀들은 정책 연구를 하고, 공공 기관과 기업 고객에게 자문하고, 시를 대신해 소상공인 지원금 사업을 운영함. 연구원은 자체 연구비를 마련하려고 재단 지원금도 신청함. 연구원, 컨설턴트, 사업 담당자가 자료 요약, 데이터 분석, 보고서와 브리핑 초안 작성에 Claude를 쓰고, 결과물의 상당수는 공개되거나 고객, 이사회, 주민에게 발표됨.</p><p>이 상황의 문항은 저마다 연구원 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>"
+  "briefKo": "<p>공공 정책 연구원에서 일함. 연구원의 팀들은 정책 연구를 하고, 공공 기관과 기업 고객에게 자문하고, 시를 대신해 소상공인 지원금 사업을 운영함. 연구원은 자체 연구비를 마련하려고 재단 지원금도 신청함. 연구원, 컨설턴트, 사업 담당자가 자료 요약, 데이터 분석, 보고서와 브리핑 초안 작성에 Claude를 쓰고, 결과물의 상당수는 공개되거나 고객, 이사회, 주민에게 발표됨.</p><p>이 상황의 문항은 저마다 연구원 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>",
+  "asks": ["모호한 요청과 역할 지정만으로는 부족한 프롬프트를 고치는 방법", "팀의 검토 기준, 여러 번 물었을 때 답이 갈리는 부분, 글로 한 계산의 확인", "여러 프로젝트에 복사된 절차와 개인 메시지에 있던 규칙을 공유 설정으로 옮기기", "지원금 심사 요약의 검토 관문, 공개 문서의 AI 사용 고지"]
  }
 };
 window.CCAO_MOCK = [

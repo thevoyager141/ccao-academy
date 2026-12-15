@@ -72,6 +72,47 @@ window.CCAO.p0 = { id:"p0", lessons:[
         <li>데이터·정책·사람 판단(D6)은 모든 단계에 적용</li>
       </ul>`},
 
+    {type:"concept", kind:"FORMAT · 출제 형식", h:"시나리오 기반 출제와 모의고사 구성",
+     html:`<div class="callout warn">이 사이트의 연습 문제와 모의고사: 공식 자료와 시험 가이드를 바탕으로 생성한 문항이며 실제 시험과 다를 수 있음</div>
+      <h4>① 시험 가이드의 문항 형식</h4>
+      <ul>
+        <li>가이드 원문: "Scenario-based multiple-choice items"</li>
+        <li>시나리오 기반 객관식: 업무 상황(시나리오)을 주고 그 상황에 대한 문항을 내는 방식</li>
+        <li>문항마다 고를 답의 개수 표시</li>
+        <li>시나리오 목록, 시나리오 개수, 시나리오별 문항 수: 가이드에 안내 없음</li>
+      </ul>
+      <p class="cap">원문: <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener">CCAO-F 시험 가이드 ↗</a></p>
+      <h4>② 이 사이트 모의고사의 구성</h4>
+      <div class="tbl kv"><table>
+        <tr><th>항목</th><th>내용</th></tr>
+        <tr><td>상황 묶음</td><td>[[모의고사|exam]] 전용 회차 70문항을 연습용 상황 4개로 묶음</td></tr>
+        <tr><td>화면</td><td>왼쪽에 줄글로 쓴 상황 설명, 오른쪽에 그 상황의 문항 한 개, 아래에 이전·다음 버튼</td></tr>
+        <tr><td>상황별 문항 수</td><td>상황마다 다름. 1회차 14~19문항, 2회차 13~20문항</td></tr>
+        <tr><td>순서</td><td>상황 순서와 상황 안의 문항 순서는 응시마다 섞임</td></tr>
+        <tr><td>문항의 조건</td><td>문항마다 따로 답함. 한 문항에 나온 조건은 다음 문항에 이어지지 않음</td></tr>
+        <tr><td>결과 화면</td><td>단원별 정답률, 상황별 정답률, 전 문항 해설</td></tr>
+      </table></div>
+      <ul>
+        <li>연습용 상황: 이 사이트가 시험 가이드의 평가 항목으로 만든 것. 실제 시험의 시나리오와 다름</li>
+      </ul>
+      <h4>③ 전용 1회차의 연습용 상황</h4>
+      __SCEN:1__
+      <h4>④ 전용 2회차의 연습용 상황</h4>
+      __SCEN:2__
+      <h4>⑤ 시간 배분</h4>
+      <div class="tbl"><table>
+        <tr><th>상황의 문항 수</th><th>쓸 수 있는 시간</th></tr>
+        <tr><td>13문항</td><td>약 22분</td></tr>
+        <tr><td>14문항</td><td>약 24분</td></tr>
+        <tr><td>18문항</td><td>약 31분</td></tr>
+        <tr><td>20문항</td><td>약 34분</td></tr>
+      </table></div>
+      <ul>
+        <li>계산 기준: 120분을 70문항으로 나눈 문항당 평균 약 1분 43초. 이 사이트의 계산값이고 공식 권장 시간은 아님</li>
+        <li>상황 설명을 읽는 시간도 이 시간에 포함</li>
+        <li>읽는 순서: 상황이 바뀌면 상황 설명부터 읽고, 문항에서는 그 문항에만 나오는 조건을 확인</li>
+      </ul>`},
+
     {type:"concept", kind:"GUIDE · 학습 방법", h:"공식 자료와 이 사이트 사용 방법",
      html:`<h4>① 공식 자료</h4>
       <div class="tbl"><table>
