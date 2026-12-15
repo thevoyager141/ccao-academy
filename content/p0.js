@@ -76,10 +76,10 @@ window.CCAO.p0 = { id:"p0", lessons:[
      html:`<div class="callout warn">이 사이트의 연습 문제와 모의고사: 공식 자료와 시험 가이드를 바탕으로 생성한 문항이며 실제 시험과 다를 수 있음</div>
       <h4>① 시험 가이드의 문항 형식</h4>
       <ul>
-        <li>가이드 원문: "Scenario-based multiple-choice items"</li>
-        <li>시나리오 기반 객관식: 업무 상황(시나리오)을 주고 그 상황에 대한 문항을 내는 방식</li>
-        <li>문항마다 고를 답의 개수 표시</li>
-        <li>시나리오 목록, 시나리오 개수, 시나리오별 문항 수: 가이드에 안내 없음</li>
+        <li>가이드 원문: "Scenario-based multiple-choice items; each item states how many responses to select"</li>
+        <li>번역: 시나리오 기반 객관식 문항. 문항마다 고를 답의 개수를 밝힘</li>
+        <li>시나리오 목록, 시나리오 개수, 시나리오별 문항 수, 시험 화면 배치: 가이드에 안내 없음</li>
+        <li>이 사이트의 풀이: 업무 상황(시나리오)을 주고 그 상황에 대한 문항을 내는 방식. 가이드에 이 풀이 문장은 없음</li>
       </ul>
       <p class="cap">원문: <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf" target="_blank" rel="noopener">CCAO-F 시험 가이드 ↗</a></p>
       <h4>② 이 사이트 모의고사의 구성</h4>
