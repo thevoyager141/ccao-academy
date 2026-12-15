@@ -325,6 +325,7 @@ try{ if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) w
   .score-hero .sub{color:var(--muted);font-size:calc(13.5px*var(--fs));margin-top:4px}
   .tsrow{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:calc(13.5px*var(--fs))}
   .tsrow .n{width:170px;color:var(--muted);flex-shrink:0}
+  .tsrow.wide .n{width:min(300px,52%)}
   .tsrow .bar{flex:1;height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;min-width:40px}
   .tsrow .bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
   .tsrow .pct{width:52px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
@@ -1731,6 +1732,7 @@ function openExam(){
             <li>단원별 문항 수: D1 11 · D2 14 · D3 10 · D4 13 · D5 10 · D6 12. 공식 비중에 70문항을 나눈 수</li>
             <li>실제 시험의 비채점 10문항이 어느 단원인지는 공식 자료에 안내 없음</li>
             ${mockQuestions().length? `<li><strong>전용 회차</strong>는 연습 문제에 없는 새 문항 70개로만 구성됨. 처음 볼 때 점수가 실력에 가장 가까움</li>
+            <li>전용 회차는 연습용 상황 4개로 묶여 나옴. 화면 왼쪽에 상황 설명, 오른쪽에 그 상황의 문항이 한 개씩 나옴. 상황마다 문항 수가 다름. 상황은 이 사이트가 만든 것이고 공식 가이드에는 상황 목록이 없음</li>
             <li>추첨 방식은 연습 문제 풀 ${poolSize}개에서 응시마다 새로 뽑음. 이미 본 문제가 섞이므로 점수가 높게 나올 수 있음</li>` : `<li>전체 문항 풀 ${poolSize}개에서 응시마다 새로 추첨됨. 영역 순서는 섞여서 출제됨</li>`}
             <li>문항마다 답과 함께 확신도(확실함·애매함·찍음)를 고름. 결과 화면에 확실하다고 했는데 틀린 문항 수가 나옴</li>
             <li>한 화면에 한 문항. 답을 골라야 다음 문항으로 넘어감. 이전 버튼으로 돌아가 답을 고칠 수 있음. 중간 채점 없음. 한국어 번역 잠김</li>
@@ -1887,6 +1889,8 @@ function finishExam(){
     if(EX.answers[i]!=null) recordQ(item.q, ok, EX.confs[i]);
     if(ok){ right++; dom[d].r++; obj[o].r++; }
   });
+  const scn = []; const scnBy = {};
+  EX.flat.forEach((item,i)=>{ if(!item.sc) return; if(!scnBy[item.sc]){ scnBy[item.sc] = {k:item.sc, blk:item.blk, r:0, t:0}; scn.push(scnBy[item.sc]); } scnBy[item.sc].t++; if(ansRight(item.q, EX.answers[i])) scnBy[item.sc].r++; });
   const total = EX.flat.length;
   const scaled = Math.min(1000, Math.round(right/total*960));
   const pass = scaled >= 720;
@@ -1913,10 +1917,14 @@ function finishExam(){
       const v = dom[d]; const pct = Math.round(v.r/v.t*100);
       return `<div class="tsrow"><span class="n">${d} ${DOMS[d].ko}${pct<75? ` <span style="color:var(--no);font-size:calc(11px*var(--fs));font-weight:700">보강 필요</span>`:""}</span><div class="bar"><i style="width:${pct}%;background:${pct<75? "var(--no)":"var(--ok)"}"></i></div><span class="pct">${v.r}/${v.t}</span></div>`;}).join("")}
     <p class="howto">막대: 단원별 정답 비율. 75% 미만은 빨간색</p>
+    ${scn.length? `<h2 style="font-size:calc(17px*var(--fs));margin:24px 0 12px">Performance by scenario</h2>
+    ${scn.map(v=>{ const sc = scenOf(v.k); const pct = Math.round(v.r/v.t*100);
+      return `<div class="tsrow wide"><span class="n">시나리오 ${v.blk} · ${sc.ko||sc.en}</span><div class="bar"><i style="width:${pct}%;background:${pct<75? "var(--no)":"var(--ok)"}"></i></div><span class="pct">${v.r}/${v.t}</span></div>`;}).join("")}
+    <p class="howto">막대: 상황별 정답 비율. 상황은 이 사이트가 만든 연습용임</p>`:""}
     ${weakObj.length? `<h2 style="font-size:calc(17px*var(--fs));margin:24px 0 12px">정답률 50% 미만 평가 항목</h2>
       <div class="prose"><ul>${weakObj.map(([o,v])=>`<li>${o} ${OBJ[o]? OBJ[o][1]:""} · ${v.r}/${v.t}</li>`).join("")}</ul></div>`:""}
     <h2 style="font-size:calc(17px*var(--fs));margin:28px 0 12px">전 문항 해설 (오답은 펼쳐진 상태)</h2>
-    ${EX.flat.map((item,i)=>reviewHTML(item.q, EX.answers[i], i, ` <span class="muted" style="font-weight:600">· ${item.d} · 목표 ${item.q.ts}</span>`)).join("")}
+    ${EX.flat.map((item,i)=>reviewHTML(item.q, EX.answers[i], i, ` <span class="muted" style="font-weight:600">· ${item.d} · 목표 ${item.q.ts}${item.sc? ` · 시나리오 ${item.blk}`:""}</span>`)).join("")}
     ${EX.fresh && !EX.mockSet? `<div class="callout" style="margin-top:18px">이번 회차는 직전 회차와 겹치지 않게 구성됨. 새 문항 ${EX.freshCount}개.</div>`:""}
     <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn btn-primary" onclick="openExam()">새 모의고사</button>

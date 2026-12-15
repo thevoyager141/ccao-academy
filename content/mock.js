@@ -26,6 +26,30 @@ window.CCAO_SCEN = {
   "ko": "시청의 공공 업무",
   "brief": "<p>You work for a mid-size city government. Its departments include finance, human resources, housing, recreation centers, city-run schools, and adult education programs. Staff use Claude for drafting, summarizing, data analysis, and process design. Many of the outputs affect residents or employees directly, so it matters who reviews a result and who makes the final decision.</p><p>Each question in this scenario describes one employee's task at the city. Answer each question on its own. Details given in one question do not carry over to the next.</p>",
   "briefKo": "<p>중간 규모 도시의 시청에서 일함. 부서에는 재무, 인사, 주택, 체육센터, 시립 학교, 평생교육 과정이 있음. 직원들은 초안 작성, 요약, 데이터 분석, 절차 설계에 Claude를 씀. 결과물의 상당수가 시민이나 직원에게 직접 영향을 주므로 누가 결과를 검토하고 누가 최종 결정을 하는지가 중요함.</p><p>이 상황의 문항은 저마다 시청 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>"
+ },
+ "m2s1": {
+  "en": "Supply chain and sales at a consumer goods company",
+  "ko": "소비재 제조사의 공급망과 영업",
+  "brief": "<p>You work at a consumer goods company that makes packaged foods and small kitchen appliances. It sells them through its own stores, its online shop, and retail partners. Teams in procurement, logistics, warehouse operations, product engineering, sales, marketing, finance, and HR use Claude for analysis, summaries, reports, and announcements. Figures from this work often go to directors, the finance committee, or the board.</p><p>Each question in this scenario describes one employee's task at the company. Answer each question on its own. Details given in one question do not carry over to the next.</p>",
+  "briefKo": "<p>포장 식품과 소형 주방 가전을 만드는 소비재 제조사에서 일함. 제품은 직영 매장, 온라인몰, 유통 협력사를 통해 팖. 구매, 물류, 창고 운영, 제품 엔지니어링, 영업, 마케팅, 재무, 인사 팀이 분석, 요약, 보고서, 공지에 Claude를 씀. 이 작업에서 나온 수치는 자주 이사, 재무위원회, 이사회에 올라감.</p><p>이 상황의 문항은 저마다 회사 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>"
+ },
+ "m2s2": {
+  "en": "Support functions at a hospital network",
+  "ko": "병원 네트워크의 지원 부서",
+  "brief": "<p>You work at a hospital network that runs several hospitals and clinics and its own regional health plan. Staff in communications, HR and recruiting, IT support, facilities, finance, compliance, and legal operations use Claude for drafts, summaries, reports, and internal guides. Much of this work touches employees, job candidates, or patients, so it matters what data goes into Claude and who checks the output before it is used.</p><p>Each question in this scenario describes one employee's task at the network. Answer each question on its own. Details given in one question do not carry over to the next.</p>",
+  "briefKo": "<p>병원과 의원 여러 곳, 그리고 지역 건강보험 부문을 운영하는 병원 네트워크에서 일함. 커뮤니케이션, 인사·채용, IT 지원, 시설, 재무, 준법, 법무 운영 담당자가 초안, 요약, 보고서, 내부 안내서에 Claude를 씀. 이 작업의 상당수가 직원, 지원자, 환자와 관련되므로 어떤 데이터를 Claude에 넣는지와 쓰기 전에 누가 결과를 확인하는지가 중요함.</p><p>이 상황의 문항은 저마다 네트워크 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>"
+ },
+ "m2s3": {
+  "en": "Product and customer teams at a consumer subscription company",
+  "ko": "소비자 구독 서비스 회사의 제품·고객 팀",
+  "brief": "<p>You work at a consumer technology company with two subscription products: a fitness tracker with a companion app, and a meal-kit delivery app. The company also sells group plans to enterprise accounts. Product, marketing, sales operations, customer support, customer success, finance, and legal operations teams use Claude for reports, customer messages, plans, and market research.</p><p>Each question in this scenario describes one employee's task at the company. Answer each question on its own. Details given in one question do not carry over to the next.</p>",
+  "briefKo": "<p>구독 제품 두 가지를 운영하는 소비자 기술 회사에서 일함. 하나는 전용 앱이 딸린 피트니스 트래커이고 다른 하나는 밀키트 배송 앱임. 회사는 기업 고객에게 단체 요금제도 팖. 제품, 마케팅, 영업 운영, 고객지원, 고객 성공, 재무, 법무 운영 팀이 보고서, 고객 메시지, 계획, 시장 조사에 Claude를 씀.</p><p>이 상황의 문항은 저마다 회사 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>"
+ },
+ "m2s4": {
+  "en": "Project work at a public policy research institute",
+  "ko": "공공 정책 연구원의 프로젝트 업무",
+  "brief": "<p>You work at a public policy research institute. Its teams carry out policy studies, advise public-sector and business clients, and run a small-business grant program on behalf of a city. The institute also applies for foundation grants to fund its own research. Researchers, consultants, and program staff use Claude to summarize sources, analyze data, and draft reports and briefings, and many of these outputs are published or presented to clients, boards, and residents.</p><p>Each question in this scenario describes one employee's task at the institute. Answer each question on its own. Details given in one question do not carry over to the next.</p>",
+  "briefKo": "<p>공공 정책 연구원에서 일함. 연구원의 팀들은 정책 연구를 하고, 공공 기관과 기업 고객에게 자문하고, 시를 대신해 소상공인 지원금 사업을 운영함. 연구원은 자체 연구비를 마련하려고 재단 지원금도 신청함. 연구원, 컨설턴트, 사업 담당자가 자료 요약, 데이터 분석, 보고서와 브리핑 초안 작성에 Claude를 쓰고, 결과물의 상당수는 공개되거나 고객, 이사회, 주민에게 발표됨.</p><p>이 상황의 문항은 저마다 연구원 직원 한 명의 업무를 다룸. 문항마다 따로 답할 것. 한 문항에 나온 조건은 다음 문항에 이어지지 않음.</p>"
  }
 };
 window.CCAO_MOCK = [
@@ -450,6 +474,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "1.1",
   "lvl": "기초",
   "q": "Daniel, a sales operations analyst, asks Claude, \"Which of our enterprise accounts renewed late last year, and by how many days?\" Claude replies with a general explanation of why renewals slip and a few example account types. The renewal dates live in the company's CRM (customer relationship management system), which is not connected to Claude. Daniel can export the renewal records as a spreadsheet. What is the MOST appropriate next step?",
@@ -486,6 +511,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s4",
   "ts": "1.1",
   "lvl": "실전",
   "q": "Aisha, a strategy associate, asked Claude to turn her cost-reduction analysis into a one-page briefing. The draft was accurate but flat, so she added, \"Make it more impactful, polished, and professional.\" The new draft uses grander adjectives but is otherwise the same. The briefing goes to the CFO (chief financial officer), who reads only the opening lines and wants every figure traceable to the analysis. What is the BEST revision?",
@@ -522,6 +548,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s4",
   "ts": "1.1",
   "lvl": "실전",
   "multi": 2,
@@ -564,6 +591,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "1.2",
   "lvl": "실전",
   "q": "Beatriz, a retail expansion manager, asked Claude which of three neighborhoods is best for a six-month pop-up store, and Claude recommended the riverside district. Her director now wants the reasoning behind the choice for Thursday's investment committee. Beatriz has a requirements brief covering budget, foot traffic, and lease terms, plus a data sheet for each neighborhood, but none of these were used in the first prompt. What should she do next?",
@@ -600,6 +628,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "1.2",
   "lvl": "실전",
   "q": "Yusuf, a product analyst, has been writing two unrelated quarterly reports in a single chat, one for a meal-kit app and one for a fitness tracker, uploading each product's data as he goes. The meal-kit report is finished and approved. The latest draft of the fitness tracker report quotes a retention figure that comes from the meal-kit data. He still has three sections of the fitness report to write. What should he do next?",
@@ -636,11 +665,12 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "1.2",
   "lvl": "기초",
   "multi": 2,
-  "q": "Rina, a market analyst at a food company, will use Research to study the domestic plant-based dairy market for an internal strategy deck. Last time, a similar request came back with confident market-size figures she could not trace, and some answers wandered into unrelated beverage categories. This time she wants results she can check one by one before they go into the deck. Which TWO instructions should her prompt include? (Select TWO.)",
-  "ko": "식품 회사의 시장 분석가 리나가 사내 전략 자료에 쓰려고 연구 기능으로 국내 식물성 유제품 시장을 조사하려 함. 지난번 비슷한 요청에서는 근거를 찾을 수 없는 시장 규모 수치가 자신 있게 나왔고, 일부 답은 관련 없는 음료 분야로 벗어났음. 이번에는 자료에 넣기 전에 하나씩 확인할 수 있는 결과를 원함. 프롬프트에 넣어야 할 지시 두 가지는 무엇인가? (두 개 선택)",
+  "q": "Rina, a market analyst, will use Research to study the domestic plant-based dairy market for an internal strategy deck. Last time, a similar request came back with confident market-size figures she could not trace, and some answers wandered into unrelated beverage categories. This time she wants results she can check one by one before they go into the deck. Which TWO instructions should her prompt include? (Select TWO.)",
+  "ko": "시장 분석가 리나가 사내 전략 자료에 쓰려고 연구 기능으로 국내 식물성 유제품 시장을 조사하려 함. 지난번 비슷한 요청에서는 근거를 찾을 수 없는 시장 규모 수치가 자신 있게 나왔고, 일부 답은 관련 없는 음료 분야로 벗어났음. 이번에는 자료에 넣기 전에 하나씩 확인할 수 있는 결과를 원함. 프롬프트에 넣어야 할 지시 두 가지는 무엇인가? (두 개 선택)",
   "opts": [
    {
     "t": "Limit the request to three named questions and say which source types, such as industry reports, to favor.",
@@ -678,6 +708,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "1.2",
   "lvl": "기초",
   "q": "Hannah, a store operations coordinator, needs an announcement email about a new branch opening for regular customers. To get it right, her prompt spells out every sentence of the email word for word, and Claude returns almost exactly what she wrote. She feels she might as well have written it herself. She wants a draft that fits the audience but saves her time. What is the BEST change to her prompt?",
@@ -714,10 +745,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s4",
   "ts": "1.3",
   "lvl": "기초",
-  "q": "Omar, a nonprofit grants officer, gets a draft cover letter for a foundation grant from Claude. He feels something is off but cannot say what. He is about to reply, \"This isn't quite right, try again,\" when a colleague suggests he first work out what is actually wrong before sending any feedback. The letter is due to the foundation in two weeks. What should Omar do FIRST?",
-  "ko": "비영리 단체의 지원금 담당자 오마르가 재단 지원금 신청용 커버레터 초안을 Claude에게 받음. 뭔가 아쉽다고 느끼지만 무엇이 문제인지 말하지 못함. \"좀 아닌 것 같아, 다시 해 줘\"라고 답하려는 참에, 동료가 피드백을 보내기 전에 실제로 무엇이 문제인지부터 찾아보라고 권함. 커버레터는 2주 뒤 재단에 제출함. 오마르가 가장 먼저 할 일은 무엇인가?",
+  "q": "Omar, a grants officer, gets a draft cover letter for a foundation grant from Claude. He feels something is off but cannot say what. He is about to reply, \"This isn't quite right, try again,\" when a colleague suggests he first work out what is actually wrong before sending any feedback. The letter is due to the foundation in two weeks. What should Omar do FIRST?",
+  "ko": "지원금 담당자 오마르가 재단 지원금 신청용 커버레터 초안을 Claude에게 받음. 뭔가 아쉽다고 느끼지만 무엇이 문제인지 말하지 못함. \"좀 아닌 것 같아, 다시 해 줘\"라고 답하려는 참에, 동료가 피드백을 보내기 전에 실제로 무엇이 문제인지부터 찾아보라고 권함. 커버레터는 2주 뒤 재단에 제출함. 오마르가 가장 먼저 할 일은 무엇인가?",
   "opts": [
    {
     "t": "Compare the draft and his prompt against the five prompt elements himself, and name which element falls short.",
@@ -750,6 +782,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s2",
   "ts": "1.3",
   "lvl": "실전",
   "q": "Each quarter, Celine, a compliance analyst, uses a Claude Project to produce a vendor risk report. This quarter the report used last year's layout, which the audit team has retired. She replaced the old layout guide in the Project's knowledge base with the new one and deleted the old file, but the next report still used the retired layout. The Project also uses a report-formatting Skill she uploaded last year, which she has not touched. What should she do next?",
@@ -786,6 +819,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "1.3",
   "lvl": "기초",
   "q": "Marta, a customer success manager, gets weak churn-risk summaries from Claude for her weekly account review. Her teammate suggests changing three things at once: switching to the most capable model, rewriting the whole prompt, and turning on Research. Marta wants to know what actually fixes the problem, so she can reuse the same fix every week without guessing. What is the BEST approach?",
@@ -822,6 +856,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "1.3",
   "lvl": "실전",
   "multi": 2,
@@ -1400,6 +1435,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "2.1",
   "lvl": "실전",
   "q": "Olga, a logistics coordinator, asked Claude to compare four freight carriers' rate sheets, which she uploaded as PDFs, in a single table of prices and contract terms. She then traced every row back to the PDFs. Three rows match exactly. The row for one carrier leaves out a fuel surcharge condition that appears in its PDF, which makes that carrier look cheaper than it is. What should she do next?",
@@ -1436,6 +1472,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s4",
   "ts": "2.1",
   "lvl": "기초",
   "q": "Imani leads a five-person research team that uses Claude daily. She notices that teammates review Claude outputs very differently: some trace every figure to its source, while others only read for flow, especially on busy days. She wants every review to cover the same ground, no matter who does it or how busy the week is. What should she set up?",
@@ -1472,10 +1509,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "2.1",
   "lvl": "실전",
-  "q": "Arjun, a finance manager at a startup, receives a Claude-drafted investor update built from the company's monthly financials. It is fluent, gives figures to one decimal place, and sounds like an expert wrote it. His CEO says it 'looks ready' and wants it sent to investors today. Arjun has not yet compared it with anything. On what basis should he decide whether it is ready to send?",
-  "ko": "스타트업 재무 매니저 아르준이 회사 월간 재무 자료로 만든 투자자 업데이트 초안을 Claude에게서 받았음. 문장이 매끄럽고 수치가 소수점 첫째 자리까지 나오며 전문가가 쓴 것처럼 읽힘. CEO는 “준비된 것 같다”며 오늘 투자자에게 보내길 원함. 아르준은 아직 아무것과도 대조하지 않았음. 보낼 준비가 됐는지 무엇을 근거로 판단해야 하는가?",
+  "q": "Arjun, a finance manager, receives a Claude-drafted investor update built from the company's monthly financials. It is fluent, gives figures to one decimal place, and sounds like an expert wrote it. His CEO says it 'looks ready' and wants it sent to investors today. Arjun has not yet compared it with anything. On what basis should he decide whether it is ready to send?",
+  "ko": "재무 매니저 아르준이 회사 월간 재무 자료로 만든 투자자 업데이트 초안을 Claude에게서 받았음. 문장이 매끄럽고 수치가 소수점 첫째 자리까지 나오며 전문가가 쓴 것처럼 읽힘. CEO는 “준비된 것 같다”며 오늘 투자자에게 보내길 원함. 아르준은 아직 아무것과도 대조하지 않았음. 보낼 준비가 됐는지 무엇을 근거로 판단해야 하는가?",
   "opts": [
    {
     "t": "Compare it against the requested contents, the source financials, and professional standards, then weigh where it is going.",
@@ -1508,6 +1546,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s4",
   "ts": "2.2",
   "lvl": "실전",
   "multi": 2,
@@ -1550,6 +1589,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "2.2",
   "lvl": "실전",
   "q": "Ana, an inventory planner, is working in a Claude chat with no connectors or other tools enabled. She asks how many units of a popular blender are currently in stock so she can plan this week's reorder. Claude replies, 'I checked your inventory system: there are 340 units in stock across both warehouses.' The reorder must be placed with the supplier by tomorrow. What should she do next?",
@@ -1586,6 +1626,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "2.2",
   "lvl": "기초",
   "q": "Leon, an import coordinator, asks Claude for the current tariff rates on a product category his company imports, for a cost estimate due next week. Tariff rates on that category were changed recently. Web search is available but was not turned on for this chat. Claude answers with a confident list of specific rates. What should he do before using the rates?",
@@ -1622,6 +1663,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s2",
   "ts": "2.2",
   "lvl": "기초",
   "q": "Hannah, an internal communications specialist, is editing a Claude draft of an all-staff email about a new wellness program. The draft says, '62% of employees at similar companies report lower stress after joining such programs.' No source is given, and the figure is not in the program materials she provided. A colleague suggests changing it to 'most employees report lower stress.' What is the MOST appropriate handling?",
@@ -1658,6 +1700,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s2",
   "ts": "2.3",
   "lvl": "실전",
   "multi": 2,
@@ -1700,6 +1743,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s2",
   "ts": "2.3",
   "lvl": "기초",
   "q": "Adriana, a team manager, used Claude to draft the agenda for next Tuesday's internal team meeting. The agenda lists five discussion topics and will be posted in the team's shared document, where anyone on the team can edit it before the meeting. A new teammate asks whether it should go to the department director for approval first, as the team does for client deliverables. What is the MOST appropriate response?",
@@ -1736,6 +1780,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s2",
   "ts": "2.3",
   "lvl": "실전",
   "q": "Tobias, an IT support lead, is using Claude to write an internal how-to guide for resetting printer settings, which only his own team will use. After six rounds of prompts, the latest two changed only a few words, and two paragraphs still read awkwardly. The facts in the guide are correct, and any errors would be easy to fix later. What should he do next?",
@@ -1772,6 +1817,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "2.4",
   "lvl": "실전",
   "q": "Clara, a public relations coordinator, asked Claude to draft a press release about a new store opening, then spent an hour editing the draft for clarity, tone, and length. It now reads well. She has not yet compared the opening date, the store address, or the quote from the regional director with the source materials. The release goes to reporters this afternoon. What should she do next?",
@@ -1808,6 +1854,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "2.4",
   "lvl": "실전",
   "multi": 2,
@@ -1850,6 +1897,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "2.4",
   "lvl": "기초",
   "q": "Gloria, a sales manager, asked Claude in a regular chat for total annual revenue by region from an uploaded sales file, and Claude answered in a paragraph. She plans to put the totals on a board slide, and the year-over-year growth figures on two other slides will be calculated from them. Which approach is MOST appropriate for producing these totals?",
@@ -1886,6 +1934,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "2.4",
   "lvl": "기초",
   "q": "Maya, a marketing lead, needs to send her chief marketing officer a weekly campaign update through the company messenger, which the CMO reads on a phone between meetings. Claude's accurate draft opens with three paragraphs on methodology, and the decision the CMO must make this week about moving budget between channels appears only at the end. Which edit is MOST appropriate?",
@@ -2304,6 +2353,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "3.1",
   "lvl": "기초",
   "q": "Priscila, a warehouse shift supervisor, wants a simple tool her team leads can open to enter how many orders each picker finished per hour and see who is above or below the target pace. She does not write code, and she wants to keep adjusting the tool by asking Claude for changes, such as adding a column for break time. Which approach BEST fits?",
@@ -2340,11 +2390,12 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "3.1",
   "lvl": "실전",
   "multi": 2,
-  "q": "Every morning, Ravi, a project coordinator at an engineering firm, writes a short status note for his director. The note draws on the team's project tracker documents in Google Drive, which engineers update several times a day, plus a quick check of whether any industry regulator announced something relevant that morning. Right now he uploads the tracker files and searches the news himself before each note. Which TWO choices BEST improve this routine? (Select TWO.)",
-  "ko": "엔지니어링 회사의 프로젝트 코디네이터 Ravi는 매일 아침 이사에게 짧은 상황 메모를 씀. 메모는 엔지니어들이 하루에도 여러 번 고치는 Google Drive의 프로젝트 추적 문서와, 그날 아침 업계 규제 기관이 관련 발표를 했는지 가볍게 확인한 내용을 바탕으로 함. 지금은 메모를 쓸 때마다 추적 파일을 직접 올리고 뉴스도 직접 찾음. 이 일과를 가장 잘 개선하는 선택 두 가지는 무엇인가? (두 개 선택)",
+  "q": "Every morning, Ravi, a project coordinator in product engineering, writes a short status note for his director. The note draws on the team's project tracker documents in Google Drive, which engineers update several times a day, plus a quick check of whether any industry regulator announced something relevant that morning. Right now he uploads the tracker files and searches the news himself before each note. Which TWO choices BEST improve this routine? (Select TWO.)",
+  "ko": "제품 엔지니어링팀의 프로젝트 코디네이터 Ravi는 매일 아침 이사에게 짧은 상황 메모를 씀. 메모는 엔지니어들이 하루에도 여러 번 고치는 Google Drive의 프로젝트 추적 문서와, 그날 아침 업계 규제 기관이 관련 발표를 했는지 가볍게 확인한 내용을 바탕으로 함. 지금은 메모를 쓸 때마다 추적 파일을 직접 올리고 뉴스도 직접 찾음. 이 일과를 가장 잘 개선하는 선택 두 가지는 무엇인가? (두 개 선택)",
   "opts": [
    {
     "t": "Upload the tracker documents to a Project's knowledge base once, so each note reads them as they were then.",
@@ -2382,6 +2433,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "3.1",
   "lvl": "실전",
   "multi": 2,
@@ -2424,10 +2476,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s2",
   "ts": "3.2",
   "lvl": "실전",
-  "q": "Matteo, a claims operations lead at an insurer, needs about 1,200 adjuster notes sorted into four fraud-risk levels using a clear written rubric. The notes are long and informal, and the signs the rubric describes are usually indirect, such as small inconsistencies across a claimant's statements. A wrongly low rating can let a costly fraudulent claim through without further review. Which model choice is MOST appropriate?",
-  "ko": "보험사의 보상 운영 리드 Matteo는 손해사정사 메모 약 1,200건을 글로 정리된 분명한 기준표에 따라 사기 위험 네 단계로 분류해야 함. 메모는 길고 형식이 자유로우며, 기준표가 말하는 신호는 청구인 진술 사이의 작은 불일치처럼 대개 간접적으로 드러남. 위험도를 낮게 잘못 매기면 손해가 큰 사기 청구가 추가 검토 없이 통과될 수 있음. 가장 적절한 모델 선택은 무엇인가?",
+  "q": "Matteo, a claims operations lead at the network's health plan, needs about 1,200 adjuster notes sorted into four fraud-risk levels using a clear written rubric. The notes are long and informal, and the signs the rubric describes are usually indirect, such as small inconsistencies across a claimant's statements. A wrongly low rating can let a costly fraudulent claim through without further review. Which model choice is MOST appropriate?",
+  "ko": "병원 네트워크가 운영하는 건강보험 부문의 보상 운영 리드 Matteo는 손해사정사 메모 약 1,200건을 글로 정리된 분명한 기준표에 따라 사기 위험 네 단계로 분류해야 함. 메모는 길고 형식이 자유로우며, 기준표가 말하는 신호는 청구인 진술 사이의 작은 불일치처럼 대개 간접적으로 드러남. 위험도를 낮게 잘못 매기면 손해가 큰 사기 청구가 추가 검토 없이 통과될 수 있음. 가장 적절한 모델 선택은 무엇인가?",
   "opts": [
    {
     "t": "Use Haiku for the classification, since the rubric is clear and the volume is high, and spot-check a sample of the ratings.",
@@ -2460,6 +2513,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s2",
   "ts": "3.2",
   "lvl": "기초",
   "q": "Lena, an HR generalist, uses Sonnet at a high effort level to turn daily interview notes into short candidate summaries. The summaries are accurate and complete, but each one takes noticeably long to come back, and she processes many of them every afternoon. She has no complaints about quality and wants to keep the same level of detail. Which adjustment should Lena try FIRST?",
@@ -2496,10 +2550,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "3.2",
   "lvl": "실전",
-  "q": "Gabriel, a pricing manager at a software company, asked Opus in a chat for a table of three competitors' current subscription prices. A sales rep says the prices in the draft changed earlier this year. Gabriel raised the effort level to maximum and asked again, and the new answer was more detailed but showed the same old prices. He needs the table for a pricing review tomorrow. What should Gabriel do next?",
-  "ko": "소프트웨어 회사의 가격 담당 매니저 Gabriel은 채팅에서 Opus에게 경쟁사 세 곳의 현재 구독 가격을 표로 정리해 달라고 했음. 영업 담당자는 초안의 가격이 올해 초에 바뀌었다고 말함. Gabriel이 노력 수준을 최대로 올려 다시 물었더니 답은 더 자세해졌는데도 같은 옛 가격이 나왔음. 내일 가격 검토 회의에 이 표가 필요함. Gabriel이 다음에 할 일은 무엇인가?",
+  "q": "Gabriel, a pricing manager, asked Opus in a chat for a table of three competitors' current subscription prices. A sales rep says the prices in the draft changed earlier this year. Gabriel raised the effort level to maximum and asked again, and the new answer was more detailed but showed the same old prices. He needs the table for a pricing review tomorrow. What should Gabriel do next?",
+  "ko": "가격 담당 매니저 Gabriel은 채팅에서 Opus에게 경쟁사 세 곳의 현재 구독 가격을 표로 정리해 달라고 했음. 영업 담당자는 초안의 가격이 올해 초에 바뀌었다고 말함. Gabriel이 노력 수준을 최대로 올려 다시 물었더니 답은 더 자세해졌는데도 같은 옛 가격이 나왔음. 내일 가격 검토 회의에 이 표가 필요함. Gabriel이 다음에 할 일은 무엇인가?",
   "opts": [
    {
     "t": "Ask again on Fable at maximum effort, requesting each competitor's current price from its official pricing page with a source link.",
@@ -2532,10 +2587,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s4",
   "ts": "3.2",
   "lvl": "기초",
-  "q": "Hye-jin, a school district budget analyst, asked Sonnet to compute weighted average class sizes across 40 schools from an uploaded spreadsheet. Spot checks show several results are slightly off, although Claude's description of the method is correct. A colleague suggests switching to Opus and raising the effort level to maximum. The figures will go into a report for the school board. What should Hye-jin do?",
-  "ko": "교육청 예산 분석가 Hye-jin은 올린 스프레드시트로 학교 40곳의 가중 평균 학급 규모를 Sonnet에게 계산하게 했음. 표본으로 확인해 보니 결과 몇 개가 조금씩 틀렸는데, Claude가 설명한 계산 방법은 맞았음. 동료는 Opus로 바꾸고 노력 수준을 최대로 올리자고 함. 이 수치는 교육위원회 보고서에 들어감. Hye-jin이 할 일은 무엇인가?",
+  "q": "Hye-jin, an analyst on a school district budget study, asked Sonnet to compute weighted average class sizes across 40 schools from an uploaded spreadsheet. Spot checks show several results are slightly off, although Claude's description of the method is correct. A colleague suggests switching to Opus and raising the effort level to maximum. The figures will go into a report for the school board. What should Hye-jin do?",
+  "ko": "교육청 예산 연구를 맡은 분석가 Hye-jin은 올린 스프레드시트로 학교 40곳의 가중 평균 학급 규모를 Sonnet에게 계산하게 했음. 표본으로 확인해 보니 결과 몇 개가 조금씩 틀렸는데, Claude가 설명한 계산 방법은 맞았음. 동료는 Opus로 바꾸고 노력 수준을 최대로 올리자고 함. 이 수치는 교육위원회 보고서에 들어감. Hye-jin이 할 일은 무엇인가?",
   "opts": [
    {
     "t": "Rerun the calculation on Opus at maximum effort on the uploaded spreadsheet, and ask for the formula alongside the results.",
@@ -2568,6 +2624,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s2",
   "ts": "3.3",
   "lvl": "실전",
   "q": "Selin, a communications manager, is drafting a crisis FAQ for a hospital network in her team's Project. Early in the chat, Claude misread the brief as a consumer marketing piece. Selin has corrected it three times, but each new draft drifts back to promotional language, and nothing in the chat is worth keeping. The Project's instructions and the approved fact sheet in its knowledge base are correct. What should Selin do next?",
@@ -2604,10 +2661,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s4",
   "ts": "3.3",
   "lvl": "기초",
-  "q": "Arjun, a freelance management consultant, uses regular chats for many unrelated short tasks each week. In almost every chat he retypes the same facts: he writes for clients in the logistics industry, he prefers conclusions first, and he uses British spelling. Memory is turned on in his account, and he expects his client industries to change over the next year. Which approach BEST reduces this repetition?",
-  "ko": "프리랜서 경영 컨설턴트 Arjun은 매주 서로 관련 없는 짧은 작업을 일반 채팅에서 여러 개 함. 거의 모든 채팅에서 같은 사실을 다시 입력함. 물류 업계 고객을 위해 글을 쓴다는 점, 결론을 먼저 쓰는 방식을 좋아한다는 점, 영국식 철자를 쓴다는 점임. 계정의 메모리는 켜져 있고, 내년에는 고객 업종이 바뀔 것으로 예상함. 이 반복을 가장 잘 줄이는 방법은 무엇인가?",
+  "q": "Arjun, a management consultant, uses regular chats for many unrelated short tasks each week. In almost every chat he retypes the same facts: he writes for clients in the logistics industry, he prefers conclusions first, and he uses British spelling. Memory is turned on in his account, and he expects his client industries to change over the next year. Which approach BEST reduces this repetition?",
+  "ko": "경영 컨설턴트 Arjun은 매주 서로 관련 없는 짧은 작업을 일반 채팅에서 여러 개 함. 거의 모든 채팅에서 같은 사실을 다시 입력함. 물류 업계 고객을 위해 글을 쓴다는 점, 결론을 먼저 쓰는 방식을 좋아한다는 점, 영국식 철자를 쓴다는 점임. 계정의 메모리는 켜져 있고, 내년에는 고객 업종이 바뀔 것으로 예상함. 이 반복을 가장 잘 줄이는 방법은 무엇인가?",
   "opts": [
    {
     "t": "Keep memory on so these preferences carry into his regular chats, and never review the saved entries once they look right.",
@@ -2640,6 +2698,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "3.3",
   "lvl": "실전",
   "q": "Beatriz, a legal operations specialist at a company on a Team plan, wants Claude to summarize a supplier contract that includes another company's confidential pricing, protected by a nondisclosure agreement. She plans to use an incognito chat and tells a colleague, \"Incognito chats aren't kept, so it's fine.\" The company's AI policy does not mention third-party confidential material. What should Beatriz do FIRST?",
@@ -3175,10 +3234,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "4.1",
   "lvl": "실전",
-  "q": "Hamid, a strategy analyst at a retail chain, ran a Research task on how three mobile payment providers changed their merchant fees over the past three months. The result is a table with change dates, descriptions and source links. Two rows are marked \"single source\" because each relies on one trade article. The fee comparison will go into a cost-cutting proposal for the finance committee. What should Hamid do next?",
-  "ko": "유통 체인의 전략 분석가 하미드가 모바일 간편결제 3사가 최근 3개월 동안 가맹점 수수료를 어떻게 바꿨는지 연구 기능으로 조사했음. 결과는 변경 일자, 변경 내용, 출처 링크가 있는 표이고, 두 행은 업계 기사 한 건에만 기대고 있어 \"단일 출처\"로 표시됨. 이 수수료 비교는 재무위원회에 낼 비용 절감 제안서에 들어감. 하미드가 다음으로 해야 할 일은 무엇인가?",
+  "q": "Hamid, a strategy analyst, ran a Research task on how three mobile payment providers changed their merchant fees over the past three months. The result is a table with change dates, descriptions and source links. Two rows are marked \"single source\" because each relies on one trade article. The fee comparison will go into a cost-cutting proposal for the finance committee. What should Hamid do next?",
+  "ko": "전략 분석가 하미드가 모바일 간편결제 3사가 최근 3개월 동안 가맹점 수수료를 어떻게 바꿨는지 연구 기능으로 조사했음. 결과는 변경 일자, 변경 내용, 출처 링크가 있는 표이고, 두 행은 업계 기사 한 건에만 기대고 있어 \"단일 출처\"로 표시됨. 이 수수료 비교는 재무위원회에 낼 비용 절감 제안서에 들어감. 하미드가 다음으로 해야 할 일은 무엇인가?",
   "opts": [
    {
     "t": "Open the cited sources to check each key claim, and treat the single-source rows as confirmed since a trade article is cited for each.",
@@ -3211,10 +3271,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "4.1",
   "lvl": "실전",
-  "q": "Over three days, Ingrid, an operations analyst at a subscription meal-kit company, confirmed a requirements table with her director, checked a research table against its sources, and verified a calculation table of churn by sign-up channel. She also still has an exploratory draft from day one that contains several figures she never checked. She is now about to ask Claude to write next quarter's churn-reduction plan. Which request is MOST appropriate?",
-  "ko": "구독형 밀키트 회사의 운영 분석가 잉그리드가 사흘에 걸쳐 본부장과 요구 사항 표를 확정하고, 조사 표를 출처와 대조하고, 가입 경로별 해지율 계산 결과 표를 검증했음. 첫날 만든 탐색용 초안도 아직 있는데, 거기에는 한 번도 확인하지 않은 수치가 여러 개 들어 있음. 이제 Claude에게 다음 분기 해지 감소 계획을 쓰게 하려 함. 가장 적절한 요청은 무엇인가?",
+  "q": "Over three days, Ingrid, an operations analyst on the meal-kit team, confirmed a requirements table with her director, checked a research table against its sources, and verified a calculation table of churn by sign-up channel. She also still has an exploratory draft from day one that contains several figures she never checked. She is now about to ask Claude to write next quarter's churn-reduction plan. Which request is MOST appropriate?",
+  "ko": "밀키트 팀의 운영 분석가 잉그리드가 사흘에 걸쳐 본부장과 요구 사항 표를 확정하고, 조사 표를 출처와 대조하고, 가입 경로별 해지율 계산 결과 표를 검증했음. 첫날 만든 탐색용 초안도 아직 있는데, 거기에는 한 번도 확인하지 않은 수치가 여러 개 들어 있음. 이제 Claude에게 다음 분기 해지 감소 계획을 쓰게 하려 함. 가장 적절한 요청은 무엇인가?",
   "opts": [
    {
     "t": "Base the plan on the three checked tables only, linking each claim to evidence, marking gaps as assumptions, and listing decisions.",
@@ -3247,10 +3308,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "4.1",
   "lvl": "기초",
-  "q": "Akosua, a product manager at a fitness app company, receives a draft retention plan from a colleague. One recommendation rests on the sentence \"the industry-average churn rate for fitness apps is high,\" followed by a specific percentage. No source is given, and the colleague says the number came from asking Claude. The plan will be presented to the leadership team next week. What is the MOST appropriate way to handle this figure?",
-  "ko": "피트니스 앱 회사의 제품 매니저 아코수아가 동료에게서 고객 유지 계획 초안을 받았음. 권고 하나가 \"피트니스 앱의 업계 평균 해지율은 높음\"이라는 문장과 구체적인 퍼센트 수치에 기대고 있음. 출처는 없고, 동료는 Claude에게 물어서 얻은 숫자라고 함. 계획은 다음 주 경영진에게 발표됨. 이 수치를 다루는 가장 적절한 방법은 무엇인가?",
+  "q": "Akosua, a product manager for the fitness app, receives a draft retention plan from a colleague. One recommendation rests on the sentence \"the industry-average churn rate for fitness apps is high,\" followed by a specific percentage. No source is given, and the colleague says the number came from asking Claude. The plan will be presented to the leadership team next week. What is the MOST appropriate way to handle this figure?",
+  "ko": "피트니스 앱의 제품 매니저 아코수아가 동료에게서 고객 유지 계획 초안을 받았음. 권고 하나가 \"피트니스 앱의 업계 평균 해지율은 높음\"이라는 문장과 구체적인 퍼센트 수치에 기대고 있음. 출처는 없고, 동료는 Claude에게 물어서 얻은 숫자라고 함. 계획은 다음 주 경영진에게 발표됨. 이 수치를 다루는 가장 적절한 방법은 무엇인가?",
   "opts": [
    {
     "t": "Ask Claude to find a source for the figure, and keep the figure as a fact if Claude names a plausible industry report.",
@@ -3283,10 +3345,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "4.1",
   "lvl": "기초",
-  "q": "A marketing team at a cosmetics company is choosing where to use Claude first. One candidate is the monthly ad spend reconciliation: each month, staff total spending from the ad platforms' execution files and compare it with the approved budget, and errors in the amounts go straight into the finance team's books. Valentina, the team lead, asks how Claude should be applied to this task. Which approach is MOST appropriate?",
-  "ko": "화장품 회사 마케팅팀이 Claude를 먼저 쓸 곳을 고르고 있음. 후보 하나는 월간 광고비 정산임. 매달 직원이 광고 플랫폼의 집행 내역 파일에서 지출을 합산해 승인 예산과 비교하고, 금액 오류는 그대로 재무팀 장부에 들어감. 팀장 발렌티나가 이 업무에 Claude를 어떻게 적용해야 하는지 물음. 가장 적절한 방식은 무엇인가?",
+  "q": "A marketing team is choosing where to use Claude first. One candidate is the monthly ad spend reconciliation: each month, staff total spending from the ad platforms' execution files and compare it with the approved budget, and errors in the amounts go straight into the finance team's books. Valentina, the team lead, asks how Claude should be applied to this task. Which approach is MOST appropriate?",
+  "ko": "마케팅팀이 Claude를 먼저 쓸 곳을 고르고 있음. 후보 하나는 월간 광고비 정산임. 매달 직원이 광고 플랫폼의 집행 내역 파일에서 지출을 합산해 승인 예산과 비교하고, 금액 오류는 그대로 재무팀 장부에 들어감. 팀장 발렌티나가 이 업무에 Claude를 어떻게 적용해야 하는지 물음. 가장 적절한 방식은 무엇인가?",
   "opts": [
    {
     "t": "Compute the totals from the execution files with code execution, and have a person confirm the amounts before the settlement is final.",
@@ -3319,6 +3382,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s4",
   "ts": "4.2",
   "lvl": "실전",
   "q": "A consulting team already built a \"report formatter\" Skill last quarter. Now Callum, the engagement manager, is mapping the quarterly client report workflow before expanding Claude's role. He starts the mapping table by listing every place the existing Skill could be used, and plans to fill in the remaining steps afterward. A colleague says the order is wrong. What should Callum do instead?",
@@ -3355,10 +3419,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "4.2",
   "lvl": "기초",
-  "q": "A manufacturing company is planning a reorganization that will eliminate several roles, and HR wants Claude's help with the process. The steps are: summarize the severance policy for managers, compile the list of affected roles from the HR system export, draft an FAQ for affected employees, and tell each affected employee about the decision in a private meeting. Ewa, the HR director, asks which step must stay entirely with a person. Which step is it?",
-  "ko": "제조 회사가 몇몇 직무를 없애는 조직 개편을 계획하고 있고, 인사팀은 이 과정에 Claude의 도움을 받으려 함. 단계는 관리자용 퇴직 보상 정책 요약, 인사 시스템 내보내기 파일에서 대상 직무 목록 정리, 대상 직원용 자주 묻는 질문 초안 작성, 대상 직원 한 명 한 명에게 개별 면담으로 결정 알리기임. 인사 책임자 에바가 사람이 전부 맡아야 할 단계가 무엇인지 물음. 어느 단계인가?",
+  "q": "The company is planning a reorganization that will eliminate several roles, and HR wants Claude's help with the process. The steps are: summarize the severance policy for managers, compile the list of affected roles from the HR system export, draft an FAQ for affected employees, and tell each affected employee about the decision in a private meeting. Ewa, the HR director, asks which step must stay entirely with a person. Which step is it?",
+  "ko": "회사가 몇몇 직무를 없애는 조직 개편을 계획하고 있고, 인사팀은 이 과정에 Claude의 도움을 받으려 함. 단계는 관리자용 퇴직 보상 정책 요약, 인사 시스템 내보내기 파일에서 대상 직무 목록 정리, 대상 직원용 자주 묻는 질문 초안 작성, 대상 직원 한 명 한 명에게 개별 면담으로 결정 알리기임. 인사 책임자 에바가 사람이 전부 맡아야 할 단계가 무엇인지 물음. 어느 단계인가?",
   "opts": [
    {
     "t": "Telling each affected employee about the decision in a private one-on-one meeting with their manager",
@@ -3391,10 +3456,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "4.2",
   "lvl": "실전",
-  "q": "At a logistics company, Claude drafts the monthly cost variance commentary, and Joon, a finance analyst, reviews it before it goes to the CFO. In this month's review meeting, the CFO asks Joon why a large variance was attributed to fuel surcharges. Joon cannot explain the reasoning and says, \"That is what the draft said.\" The ledger data was attached but never opened. What should the finance manager do next?",
-  "ko": "물류 회사에서 Claude가 월간 비용 차이 설명 초안을 쓰고, 재무 분석가 준이 검토한 뒤 CFO에게 올림. 이번 달 검토 회의에서 CFO가 큰 차이를 왜 유류 할증료 탓으로 봤는지 묻자, 준은 근거를 설명하지 못하고 \"초안에 그렇게 적혀 있었다\"고 답함. 장부 데이터는 첨부되어 있었지만 한 번도 열어 보지 않았음. 재무 매니저가 다음으로 해야 할 일은 무엇인가?",
+  "q": "In the logistics division, Claude drafts the monthly cost variance commentary, and Joon, a finance analyst, reviews it before it goes to the CFO. In this month's review meeting, the CFO asks Joon why a large variance was attributed to fuel surcharges. Joon cannot explain the reasoning and says, \"That is what the draft said.\" The ledger data was attached but never opened. What should the finance manager do next?",
+  "ko": "물류 부문에서 Claude가 월간 비용 차이 설명 초안을 쓰고, 재무 분석가 준이 검토한 뒤 CFO에게 올림. 이번 달 검토 회의에서 CFO가 큰 차이를 왜 유류 할증료 탓으로 봤는지 묻자, 준은 근거를 설명하지 못하고 \"초안에 그렇게 적혀 있었다\"고 답함. 장부 데이터는 첨부되어 있었지만 한 번도 열어 보지 않았음. 재무 매니저가 다음으로 해야 할 일은 무엇인가?",
   "opts": [
    {
     "t": "Treat it as a sign of over-delegation, and restore the review with the analyst checking each stated cause against the ledger before submission.",
@@ -3427,11 +3493,12 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "4.2",
   "lvl": "실전",
   "multi": 2,
-  "q": "Wen, a marketing operations lead at a software company, filled in a delegation mapping form for the monthly customer newsletter sent to 30,000 subscribers. The steps are: pull product updates from release notes (AI-executed), draft the articles (human-reviewed), and approve and schedule the send (human-retained). The gate column, meant to say who checks what and when, is still empty for the second and third steps. Which TWO entries BEST complete the design? (Select TWO.)",
-  "ko": "소프트웨어 회사의 마케팅 운영 리드 웬이 구독자 3만 명에게 보내는 월간 고객 뉴스레터의 위임 매핑 양식을 채웠음. 단계는 릴리스 노트에서 제품 업데이트 뽑기(AI 실행), 기사 초안 작성(사람 검토), 발송 승인과 예약(사람 유지)임. 누가 무엇을 언제 확인하는지 적는 관문 열이 둘째와 셋째 단계에서 아직 비어 있음. 설계를 가장 잘 완성하는 항목 두 가지는 무엇인가? (두 개 선택)",
+  "q": "Wen, a marketing operations lead, filled in a delegation mapping form for the monthly customer newsletter sent to 30,000 subscribers. The steps are: pull product updates from release notes (AI-executed), draft the articles (human-reviewed), and approve and schedule the send (human-retained). The gate column, meant to say who checks what and when, is still empty for the second and third steps. Which TWO entries BEST complete the design? (Select TWO.)",
+  "ko": "마케팅 운영 리드 웬이 구독자 3만 명에게 보내는 월간 고객 뉴스레터의 위임 매핑 양식을 채웠음. 단계는 릴리스 노트에서 제품 업데이트 뽑기(AI 실행), 기사 초안 작성(사람 검토), 발송 승인과 예약(사람 유지)임. 누가 무엇을 언제 확인하는지 적는 관문 열이 둘째와 셋째 단계에서 아직 비어 있음. 설계를 가장 잘 완성하는 항목 두 가지는 무엇인가? (두 개 선택)",
   "opts": [
    {
     "t": "Article drafts: Claude checks feature accuracy and tone against the release notes by itself before the send is scheduled.",
@@ -3469,10 +3536,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s4",
   "ts": "4.3",
   "lvl": "기초",
-  "q": "An agency's account team writes quarterly performance reports for clients in a shared Claude Project. On almost every draft, the reviewing director, Sipho, makes the same correction: figures appear without the name of the source file they came from. Team members sometimes remember to ask for source names in their requests and sometimes forget. Which change BEST stops this recurring correction?",
-  "ko": "대행사의 어카운트팀이 공유 Claude 프로젝트에서 고객사 분기 성과 보고서를 씀. 검토하는 디렉터 시포는 거의 모든 초안에서 같은 수정을 함. 수치가 어느 출처 파일에서 왔는지 이름이 없이 나온다는 것임. 팀원들은 요청할 때 출처 이름을 달라고 적을 때도 있고 잊을 때도 있음. 이 반복 수정을 멈추는 가장 좋은 변경은 무엇인가?",
+  "q": "An account team writes quarterly performance reports for clients in a shared Claude Project. On almost every draft, the reviewing director, Sipho, makes the same correction: figures appear without the name of the source file they came from. Team members sometimes remember to ask for source names in their requests and sometimes forget. Which change BEST stops this recurring correction?",
+  "ko": "어카운트팀이 공유 Claude 프로젝트에서 고객사 분기 성과 보고서를 씀. 검토하는 디렉터 시포는 거의 모든 초안에서 같은 수정을 함. 수치가 어느 출처 파일에서 왔는지 이름이 없이 나온다는 것임. 팀원들은 요청할 때 출처 이름을 달라고 적을 때도 있고 잊을 때도 있음. 이 반복 수정을 멈추는 가장 좋은 변경은 무엇인가?",
   "opts": [
    {
     "t": "Add a rule to the Project instructions to show the source file name in parentheses next to every figure.",
@@ -3505,10 +3573,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s4",
   "ts": "4.3",
   "lvl": "실전",
-  "q": "Inés, a research analyst at a think tank, built a workflow for summarizing policy papers: she uses a Claude Project but gives most rules, the glossary and the step order in her own chat messages each time. When her colleague Tom ran the workflow with the same input files, his summary had different sections and no verification column. Inés will hand the workflow to Tom next month. What should she do next?",
-  "ko": "싱크탱크의 연구 분석가 이네스가 정책 보고서 요약 흐름을 만들었음. Claude 프로젝트를 쓰지만 대부분의 규칙, 용어집, 단계 순서는 매번 자기 채팅 메시지로 줌. 동료 톰이 같은 입력 파일로 이 흐름을 돌렸더니 요약의 섹션이 다르고 검증 열도 없었음. 이네스는 다음 달 이 흐름을 톰에게 넘길 예정임. 이네스가 다음으로 해야 할 일은 무엇인가?",
+  "q": "Inés, a research analyst, built a workflow for summarizing policy papers: she uses a Claude Project but gives most rules, the glossary and the step order in her own chat messages each time. When her colleague Tom ran the workflow with the same input files, his summary had different sections and no verification column. Inés will hand the workflow to Tom next month. What should she do next?",
+  "ko": "연구 분석가 이네스가 정책 보고서 요약 흐름을 만들었음. Claude 프로젝트를 쓰지만 대부분의 규칙, 용어집, 단계 순서는 매번 자기 채팅 메시지로 줌. 동료 톰이 같은 입력 파일로 이 흐름을 돌렸더니 요약의 섹션이 다르고 검증 열도 없었음. 이네스는 다음 달 이 흐름을 톰에게 넘길 예정임. 이네스가 다음으로 해야 할 일은 무엇인가?",
   "opts": [
    {
     "t": "Have Tom switch to the most capable model, since different results between two people come from model variability.",
@@ -3541,6 +3610,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "4.3",
   "lvl": "기초",
   "q": "Marisol, a sales analyst, recorded one cycle of her weekly regional sales summary to build an optimization backlog. Her manual steps are: pasting the same regional naming rules into the chat, uploading this week's sales export, rechecking growth rates with a calculator, and rewriting Claude's conclusion into an action-item layout. Which step should stay as it is rather than be moved into the Project's settings?",
@@ -3577,6 +3647,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s2",
   "ts": "4.4",
   "lvl": "실전",
   "multi": 2,
@@ -3619,10 +3690,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "4.4",
   "lvl": "실전",
-  "q": "A customer support team at a telecom company will start using a workflow in which Claude drafts email replies and agents check them before sending. During the pilot, the most common errors were outdated plan names and refund amounts that did not match the account. Darius, the team lead, is preparing the training session for the 25 agents who will use it daily. Which explanation BEST fits this audience?",
-  "ko": "통신사 고객지원팀이 Claude가 이메일 답변 초안을 쓰고 상담원이 확인한 뒤 보내는 흐름을 쓰기 시작함. 시범 운영에서 가장 흔한 오류는 예전 요금제 이름과 계정과 맞지 않는 환불 금액이었음. 팀장 다리우스가 이 흐름을 매일 쓸 상담원 25명을 위한 교육을 준비하고 있음. 이 청중에게 가장 잘 맞는 설명은 무엇인가?",
+  "q": "The customer support team will start using a workflow in which Claude drafts email replies and agents check them before sending. During the pilot, the most common errors were outdated plan names and refund amounts that did not match the account. Darius, the team lead, is preparing the training session for the 25 agents who will use it daily. Which explanation BEST fits this audience?",
+  "ko": "고객지원팀이 Claude가 이메일 답변 초안을 쓰고 상담원이 확인한 뒤 보내는 흐름을 쓰기 시작함. 시범 운영에서 가장 흔한 오류는 예전 요금제 이름과 계정과 맞지 않는 환불 금액이었음. 팀장 다리우스가 이 흐름을 매일 쓸 상담원 25명을 위한 교육을 준비하고 있음. 이 청중에게 가장 잘 맞는 설명은 무엇인가?",
   "opts": [
    {
     "t": "Which steps Claude drafts, what agents must check before sending, and that the latest model's drafts rarely need edits.",
@@ -4037,6 +4109,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s2",
   "ts": "5.1",
   "lvl": "기초",
   "q": "An IT support lead set up a Project to draft answers to employee laptop questions. Answers varied from person to person, so she added an instruction: \"Answer from the official troubleshooting guide and cite the section number.\" The next answers include section numbers, but several of those sections do not exist, and some steps differ from the guide. The Project's files are empty; the guide lives only on the company intranet. What should she do next?",
@@ -4073,10 +4146,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s4",
   "ts": "5.1",
   "lvl": "실전",
-  "q": "A partner at a research consultancy runs six client Projects herself. Each Project's instructions contain the same seven-step routine for turning interview notes into a synthesis report. Last month the team revised step four, and she updated four of the six Projects; the other two still produce reports with the old step. Several more client Projects will start next quarter, and the routine is likely to change again. What is the MOST appropriate change?",
-  "ko": "리서치 컨설팅 회사의 파트너가 고객사 프로젝트 여섯 개를 직접 운영함. 프로젝트마다 지침에 인터뷰 메모를 종합 보고서로 바꾸는 같은 7단계 절차가 들어 있음. 지난달 팀이 4단계를 고쳤고 파트너는 여섯 중 네 개를 고침. 나머지 두 개는 아직 예전 단계로 보고서를 만듦. 다음 분기에 고객사 프로젝트가 몇 개 더 생기고, 절차는 또 바뀔 가능성이 높음. 가장 적절한 변경은 무엇인가?",
+  "q": "A research director runs six client Projects herself. Each Project's instructions contain the same seven-step routine for turning interview notes into a synthesis report. Last month the team revised step four, and she updated four of the six Projects; the other two still produce reports with the old step. Several more client Projects will start next quarter, and the routine is likely to change again. What is the MOST appropriate change?",
+  "ko": "연구 책임자가 고객사 프로젝트 여섯 개를 직접 운영함. 프로젝트마다 지침에 인터뷰 메모를 종합 보고서로 바꾸는 같은 7단계 절차가 들어 있음. 지난달 팀이 4단계를 고쳤고 책임자는 여섯 중 네 개를 고침. 나머지 두 개는 아직 예전 단계로 보고서를 만듦. 다음 분기에 고객사 프로젝트가 몇 개 더 생기고, 절차는 또 바뀔 가능성이 높음. 가장 적절한 변경은 무엇인가?",
   "opts": [
    {
     "t": "Build the seven-step routine once as a Skill, and keep the routine text in every Project's instructions as a backup.",
@@ -4109,6 +4183,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s2",
   "ts": "5.2",
   "lvl": "기초",
   "q": "A recruiter connected Gmail, Google Drive and her calendar to Claude during a three-month hiring sprint, when Claude searched candidate emails and helped schedule interviews. The sprint has ended. Her only ongoing task is a weekly summary of interview scorecards stored in one Drive folder. During the team's monthly setup check, she reviews which services are connected. What is the MOST appropriate action?",
@@ -4145,6 +4220,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s2",
   "ts": "5.2",
   "lvl": "실전",
   "multi": 2,
@@ -4187,6 +4263,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "5.2",
   "lvl": "실전",
   "q": "A regional sales manager connected Google Drive so Claude could summarize the quarterly forecasts kept in a finance folder. Claude keeps saying it cannot find the folder. He disconnected and reconnected the connector, but nothing changed. When he opens Drive himself, the finance folder does not appear in his list, because it belongs to the finance team and was never shared with him. What should he do next?",
@@ -4223,6 +4300,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "5.3",
   "lvl": "기초",
   "q": "A support operations lead is setting up a new Project that agents will start using on Monday to draft replies to warranty claims. Replies will quote coverage end dates and repair costs to customers. The warranty policy will be uploaded as a file. A teammate suggests launching with tone rules only and adding accuracy rules after the first week's reviews show what goes wrong. What should the lead do before Monday?",
@@ -4259,6 +4337,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "5.3",
   "lvl": "실전",
   "q": "A marketing team's campaign-planning Project keeps proposing paid social ads. In last Tuesday's leadership meeting, the company froze all paid media spending for the rest of the year. Since then two planners have each typed \"no paid media\" into their own chats, but a third planner's plan this morning again included paid ads. The meeting minutes cover many other topics and sit in a shared folder that is not connected to Claude. What is the MOST appropriate change?",
@@ -4295,6 +4374,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s2",
   "ts": "5.4",
   "lvl": "기초",
   "q": "A finance team formats invoices with a Skill that the organization deployed to all staff. Since a tax rule changed last month, invoices drafted with the Skill still show the old tax field. An accounts specialist heard that a corrected version of the Skill exists but has not yet been approved for deployment. Several invoices go to clients every day. What should the specialist do FIRST?",
@@ -4331,6 +4411,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "5.4",
   "lvl": "실전",
   "q": "An operations director's company merged with another firm and took a new name. Across her account, memory is full of the old company name, former teams, ended projects and a retired org chart, and it shows up in chats both inside and outside her Projects. She has reviewed the entries and found almost nothing worth keeping, though she wants a record of past decisions for the audit file. What is the MOST appropriate approach?",
@@ -4367,6 +4448,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "5.4",
   "lvl": "실전",
   "multi": 2,
@@ -4865,10 +4947,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "6.1",
   "lvl": "기초",
-  "q": "A support team at a water utility wants Claude to draft replies to customers who dispute their bills. Each reply explains charges and billing terms, and agents send it from the company's account after adjusting the tone. Team lead Fatima must record a classification for this use and name the one criterion that, if it changed, would change the classification. Which record is correct?",
-  "ko": "수도 회사의 고객지원팀이 요금에 이의를 제기한 고객에게 보낼 답변 초안을 Claude로 쓰려 함. 답변은 요금 내역과 청구 조건을 설명하고, 상담원이 어조를 다듬은 뒤 회사 계정으로 보냄. 팀장 Fatima는 이 사용 사례의 분류와, 값이 바뀌면 분류도 바뀌는 결정 기준 하나를 기록해야 함. 올바른 기록은 무엇인가?",
+  "q": "A support team wants Claude to draft replies to customers who dispute their bills. Each reply explains charges and billing terms, and agents send it from the company's account after adjusting the tone. Team lead Fatima must record a classification for this use and name the one criterion that, if it changed, would change the classification. Which record is correct?",
+  "ko": "고객지원팀이 요금에 이의를 제기한 고객에게 보낼 답변 초안을 Claude로 쓰려 함. 답변은 요금 내역과 청구 조건을 설명하고, 상담원이 어조를 다듬은 뒤 회사 계정으로 보냄. 팀장 Fatima는 이 사용 사례의 분류와, 값이 바뀌면 분류도 바뀌는 결정 기준 하나를 기록해야 함. 올바른 기록은 무엇인가?",
   "opts": [
    {
     "t": "Appropriate with safeguards; the deciding criterion is need for empathy, since disputing customers are often upset.",
@@ -4901,6 +4984,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s2",
   "ts": "6.1",
   "lvl": "실전",
   "q": "A finance analyst, Noor, wants to use an \"Expense Report Formatter\" Skill published on a well-known accounting software vendor's website. She downloads the bundle and reads the instructions, which cover only formatting expense tables. The bundle also contains two script files she has not opened, and her chats often include connected finance folders. A teammate says the vendor is reputable, so she can just enable it. What should Noor do next?",
@@ -4937,11 +5021,12 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s4",
   "ts": "6.1",
   "lvl": "실전",
   "multi": 2,
-  "q": "A city economic development office will use Claude to summarize applications for a small-business grant so reviewers can build a shortlist. The office classifies the use as \"appropriate with safeguards.\" Program director Samuel must now write down the review gate before the first funding round opens, and the auditor wants it to name who checks, what they check, and when. Which TWO statements belong in a properly defined review gate? (Select TWO.)",
-  "ko": "시 경제개발과가 소상공인 지원금 신청서를 Claude로 요약해 심사위원이 후보 목록을 만들 수 있게 하려 함. 이 과는 이 사용 사례를 \"안전장치 조건부 적절\"로 분류함. 사업 책임자 Samuel은 첫 지원 회차가 열리기 전에 검토 관문을 적어야 하고, 감사 담당자는 누가, 무엇을, 언제 확인하는지가 드러나기를 원함. 제대로 정의된 검토 관문에 들어갈 문장 두 가지는 무엇인가? (두 개 선택)",
+  "q": "The institute's grant program team, which runs a small-business grant for a city, will use Claude to summarize applications so reviewers can build a shortlist. The team classifies the use as \"appropriate with safeguards.\" Program director Samuel must now write down the review gate before the first funding round opens, and the auditor wants it to name who checks, what they check, and when. Which TWO statements belong in a properly defined review gate? (Select TWO.)",
+  "ko": "시의 소상공인 지원금 사업을 맡아 운영하는 지원금 사업팀이 신청서를 Claude로 요약해 심사위원이 후보 목록을 만들 수 있게 하려 함. 이 팀은 이 사용 사례를 \"안전장치 조건부 적절\"로 분류함. 사업 책임자 Samuel은 첫 지원 회차가 열리기 전에 검토 관문을 적어야 하고, 감사 담당자는 누가, 무엇을, 언제 확인하는지가 드러나기를 원함. 제대로 정의된 검토 관문에 들어갈 문장 두 가지는 무엇인가? (두 개 선택)",
   "opts": [
    {
     "t": "Whichever reviewer has time that week checks each summary against the original application before the shortlist is set.",
@@ -4979,10 +5064,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s2",
   "ts": "6.1",
   "lvl": "기초",
-  "q": "A clinic's operations manager suggests that Claude review lab results and message each patient directly about whether they need a follow-up visit, with no clinician involved. The clinic's AI policy approves Claude for patient communication through its enterprise workspace. The goal is to shorten the time patients wait for news about their results. How should this proposal be handled?",
-  "ko": "의원의 운영 관리자가 Claude가 검사 결과를 보고 재방문이 필요한지 환자마다 직접 메시지를 보내게 하자고 제안함. 의료진은 관여하지 않음. 의원의 AI 정책은 기업 워크스페이스를 통한 환자 커뮤니케이션에 Claude를 쓰도록 승인함. 목표는 환자가 결과 소식을 기다리는 시간을 줄이는 것임. 이 제안을 어떻게 처리해야 하는가?",
+  "q": "The operations manager of one of the network's clinics suggests that Claude review lab results and message each patient directly about whether they need a follow-up visit, with no clinician involved. The clinic's AI policy approves Claude for patient communication through its enterprise workspace. The goal is to shorten the time patients wait for news about their results. How should this proposal be handled?",
+  "ko": "네트워크 소속 의원의 운영 관리자가 Claude가 검사 결과를 보고 재방문이 필요한지 환자마다 직접 메시지를 보내게 하자고 제안함. 의료진은 관여하지 않음. 의원의 AI 정책은 기업 워크스페이스를 통한 환자 커뮤니케이션에 Claude를 쓰도록 승인함. 목표는 환자가 결과 소식을 기다리는 시간을 줄이는 것임. 이 제안을 어떻게 처리해야 하는가?",
   "opts": [
    {
     "t": "Accept it as proposed for normal results only, since those messages carry little risk and can be corrected later.",
@@ -5015,10 +5101,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s2",
   "ts": "6.2",
   "lvl": "기초",
-  "q": "A legal operations specialist, Dana, hears a teammate tell others that incognito chats \"delete everything right away,\" so confidential settlement drafts are fine to paste there. The drafts are not regulated data, and firm policy allows them in the approved workspace. Dana wants to give the team one accurate statement about what incognito chats do and do not control. Which statement is accurate?",
-  "ko": "법무 운영 담당자 Dana는 팀원이 \"시크릿 채팅은 모든 것을 바로 지운다\"며 기밀 합의서 초안을 거기에 붙여 넣어도 된다고 말하는 것을 들음. 초안은 규제 대상 데이터가 아니고, 회사 정책은 승인된 워크스페이스에서 쓰는 것을 허용함. Dana는 시크릿 채팅이 무엇을 통제하고 무엇을 통제하지 않는지 팀에 정확한 설명 하나를 주려 함. 정확한 설명은 무엇인가?",
+  "q": "A legal operations specialist, Dana, hears a teammate tell others that incognito chats \"delete everything right away,\" so confidential settlement drafts are fine to paste there. The drafts are not regulated data, and the network's policy allows them in the approved workspace. Dana wants to give the team one accurate statement about what incognito chats do and do not control. Which statement is accurate?",
+  "ko": "법무 운영 담당자 Dana는 팀원이 \"시크릿 채팅은 모든 것을 바로 지운다\"며 기밀 합의서 초안을 거기에 붙여 넣어도 된다고 말하는 것을 들음. 초안은 규제 대상 데이터가 아니고, 병원 네트워크 정책은 승인된 워크스페이스에서 쓰는 것을 허용함. Dana는 시크릿 채팅이 무엇을 통제하고 무엇을 통제하지 않는지 팀에 정확한 설명 하나를 주려 함. 정확한 설명은 무엇인가?",
   "opts": [
    {
     "t": "Incognito keeps the chat out of history and Memory, and also removes it from retention, so it suits any confidential draft.",
@@ -5051,10 +5138,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "6.2",
   "lvl": "실전",
-  "q": "A product manager at a consumer electronics company, Jonah, wants Claude to turn a pre-launch product roadmap into a one-page briefing for executives. The roadmap is an internal draft, but one section contains a partner company's cost figures shared under a non-disclosure agreement. The briefing does not need the partner's figures. A colleague says the briefing is internal-only, so the whole roadmap can go in as is. What is the MOST appropriate approach?",
-  "ko": "가전 회사의 제품 관리자 Jonah가 출시 전 제품 로드맵을 Claude로 임원용 한 장 요약으로 만들려 함. 로드맵은 내부 초안이지만, 한 부분에 비밀 유지 계약으로 받은 협력사의 원가 수치가 들어 있음. 요약에는 협력사 수치가 필요 없음. 동료는 요약이 내부용이니 로드맵 전체를 그대로 넣어도 된다고 말함. 가장 적절한 방식은 무엇인가?",
+  "q": "A product manager for the fitness tracker, Jonah, wants Claude to turn a pre-launch product roadmap into a one-page briefing for executives. The roadmap is an internal draft, but one section contains a partner company's cost figures shared under a non-disclosure agreement. The briefing does not need the partner's figures. A colleague says the briefing is internal-only, so the whole roadmap can go in as is. What is the MOST appropriate approach?",
+  "ko": "피트니스 트래커의 제품 관리자 Jonah가 출시 전 제품 로드맵을 Claude로 임원용 한 장 요약으로 만들려 함. 로드맵은 내부 초안이지만, 한 부분에 비밀 유지 계약으로 받은 협력사의 원가 수치가 들어 있음. 요약에는 협력사 수치가 필요 없음. 동료는 요약이 내부용이니 로드맵 전체를 그대로 넣어도 된다고 말함. 가장 적절한 방식은 무엇인가?",
   "opts": [
    {
     "t": "Remove the partner's NDA figures, confirm policy allows the pre-launch roadmap in this workspace, then upload the rest.",
@@ -5087,10 +5175,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s1",
   "ts": "6.2",
   "lvl": "실전",
   "multi": 2,
-  "q": "A finance analyst, Wei, must run code-executed analysis on a confidential acquisition model. Her firm approves this data in its claude.ai workspace, but policy says the analysis must not carry over into later conversations. Wei opened an incognito chat to do the work and found that she could not run the analysis there. Her deadline is tomorrow morning. Which TWO actions should she take now? (Select TWO.)",
+  "q": "A finance analyst, Wei, must run code-executed analysis on a confidential acquisition model. Her company approves this data in its claude.ai workspace, but policy says the analysis must not carry over into later conversations. Wei opened an incognito chat to do the work and found that she could not run the analysis there. Her deadline is tomorrow morning. Which TWO actions should she take now? (Select TWO.)",
   "ko": "재무 분석가 Wei가 기밀 인수 모델을 코드 실행으로 분석해야 함. 회사는 claude.ai 워크스페이스에서 이 데이터를 쓰도록 승인했지만, 정책은 분석 내용이 이후 대화로 이어지지 않아야 한다고 정함. Wei는 시크릿 채팅을 열어 작업하려 했지만 그곳에서는 분석을 실행할 수 없었음. 마감은 내일 아침임. 지금 해야 할 조치 두 가지는 무엇인가? (두 개 선택)",
   "opts": [
    {
@@ -5129,6 +5218,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "6.2",
   "lvl": "기초",
   "q": "A marketing analyst, Elena, has an anonymous customer survey already aggregated into counts by age band and region, and it is approved for company-wide sharing. She wants Claude to find the strongest trends and report exact percentages to leadership. A cautious colleague suggests removing the age bands, using an incognito chat, and getting manager sign-off first. What is the MOST appropriate approach?",
@@ -5165,6 +5255,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s2",
   "ts": "6.3",
   "lvl": "기초",
   "q": "A recruiting coordinator, Tariq, connected Gmail and Google Drive to Claude last spring, when his work included screening candidate emails. His task has since changed: he now only drafts job postings from templates stored in one Drive folder. Both connectors are still on. This week his manager asked everyone to review their Claude setups against the governance standards. What should Tariq do next?",
@@ -5201,10 +5292,11 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s4",
   "ts": "6.3",
   "lvl": "기초",
-  "q": "A communications officer at a city council, Ravi, used Claude to draft a public consultation summary, then rewrote much of it and checked every figure against the original responses. The council's guidelines do not say whether AI assistance must be disclosed in public documents. A colleague argues that no disclosure is needed, because Ravi made the final edits himself. What is the MOST appropriate approach?",
-  "ko": "시의회 커뮤니케이션 담당자 Ravi가 Claude로 공개 의견 수렴 결과 요약 초안을 쓴 뒤, 상당 부분을 다시 쓰고 모든 수치를 원래 응답과 대조함. 시의회 지침에는 공개 문서에서 AI 지원 사실을 밝혀야 하는지에 대한 내용이 없음. 동료는 Ravi가 최종 수정을 직접 했으니 밝힐 필요가 없다고 주장함. 가장 적절한 방식은 무엇인가?",
+  "q": "A communications officer, Ravi, used Claude to draft a public consultation summary for a city council client, then rewrote much of it and checked every figure against the original responses. The council's guidelines do not say whether AI assistance must be disclosed in public documents. A colleague argues that no disclosure is needed, because Ravi made the final edits himself. What is the MOST appropriate approach?",
+  "ko": "커뮤니케이션 담당자 Ravi가 고객인 시의회의 공개 의견 수렴 결과 요약 초안을 Claude로 쓴 뒤, 상당 부분을 다시 쓰고 모든 수치를 원래 응답과 대조함. 시의회 지침에는 공개 문서에서 AI 지원 사실을 밝혀야 하는지에 대한 내용이 없음. 동료는 Ravi가 최종 수정을 직접 했으니 밝힐 필요가 없다고 주장함. 가장 적절한 방식은 무엇인가?",
   "opts": [
    {
     "t": "Note in the summary that staff checked every figure against the original responses, without mentioning AI.",
@@ -5237,6 +5329,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s2",
   "ts": "6.3",
   "lvl": "실전",
   "q": "A recruiting team at a hospital network uses Claude to draft summaries of interview feedback for each candidate before hiring panels meet. Their current plan is to fact-check each summary against the interviewers' notes now, and to review the summaries for bias later at a separate quarterly ethics meeting. Talent lead Jun asks whether the plan is sound before the next hiring cycle. What is the MOST appropriate change?",
@@ -5273,6 +5366,7 @@ window.CCAO_MOCK = [
  },
  {
   "set": 2,
+  "sc": "m2s3",
   "ts": "6.3",
   "lvl": "실전",
   "multi": 2,
