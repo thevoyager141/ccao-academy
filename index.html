@@ -368,7 +368,7 @@ try{ if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) w
   .brief .bt{font-size:calc(11px*var(--fs));letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px}
   .brief .bb{font-size:calc(14.5px*var(--fs));line-height:1.65}
 
-  /* 모의고사 좌우 화면: 왼쪽 시나리오, 오른쪽 문항 */
+  /* 모의고사 좌우 화면: 왼쪽 상황, 오른쪽 문항 */
   .lt-wrap.wide,.bb-wrap.wide,.stage.exwide{max-width:1240px}
   .exgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:start}
   .exscen{position:sticky;top:76px;max-height:calc(100vh - 170px);overflow-y:auto;background:var(--surface2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0}
@@ -377,14 +377,12 @@ try{ if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) w
   .exscen .bt{font-size:calc(11px*var(--fs));letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
   .exscen .bn{font-size:calc(16px*var(--fs));font-weight:700;margin-top:4px;line-height:1.4}
   .exscen .bq{font-size:calc(12px*var(--fs));color:var(--muted);font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
-  .exscen .bb{font-size:calc(14.5px*var(--fs));line-height:1.7;padding:12px 18px 16px}
-  .exscen .bb p{margin:0 0 10px}
-  .exscen .bb ul{margin:0 0 10px;padding-left:20px}
-  .exscen .bb li{margin:4px 0}
-  .exscen .bb table{width:100%;border-collapse:collapse;font-size:calc(13.5px*var(--fs));margin:0 0 10px}
-  .exscen .bb th,.exscen .bb td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
-  .exscen .bb th{background:var(--surface);color:var(--muted);font-size:calc(12px*var(--fs))}
+  .exscen .bb{font-size:calc(15px*var(--fs));line-height:1.75;padding:12px 18px 16px;text-wrap:pretty}
+  .exscen .bb p{margin:0 0 12px}
+  .exscen .bb p:last-child{margin-bottom:0}
   .exscen .tap{display:none}
+  .exnote{font-size:calc(12.5px*var(--fs));color:var(--muted);margin-top:26px}
+  .exnote-in{display:block;font-weight:500;font-size:calc(12px*var(--fs));margin-top:2px}
   @media(max-width:900px){
     .exgrid{grid-template-columns:minmax(0,1fr);gap:18px}
     .exscen{position:static;max-height:none}
@@ -1738,6 +1736,7 @@ function openExam(){
             ${prev? `<li>기록: 최고 <strong>${prev.best}점</strong> · ${prev.attempts||1}회 응시 (마지막 ${prev.when})</li>`:""}
           </ul>
           <div class="callout">120분을 연속으로 확보한 뒤 시작할 것. 중간에 나가면 이번 응시는 기록되지 않음.</div>
+          <div class="callout warn">${EXAM_NOTICE}</div>
         </div>
         <div style="margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
           ${mockSetsHTML()}
@@ -1749,9 +1748,12 @@ function openExam(){
     </div>`;
   window.scrollTo(0,0);
 }
-/* 시나리오 묶음: 문항에 sc가 있으면 같은 시나리오 문항을 한 묶음으로 모음. 묶음 순서와 묶음 안 문항 순서는 응시마다 섞임 */
+/* 실제 시험과 다를 수 있다는 안내. 모의고사 시작, 문제, 결과 화면에 같은 문장으로 표시 */
+const EXAM_NOTICE = "공식 자료와 시험 가이드를 바탕으로 생성한 문항이며 실제 시험과 다를 수 있음";
+/* 상황 묶음: 문항에 sc가 있으면 같은 상황의 문항을 한 묶음으로 모음. 묶음 순서와 묶음 안 문항 순서는 응시마다 섞임 */
 function scenOf(k){ const S = window.CCAO_SCEN; return (k && S && S[k]) || null; }
 function groupByScenario(flat){
+  flat.forEach(it=>{ it.sc = scenOf(it.q.sc)? it.q.sc : null; });
   if(!flat.length || !flat.every(it=>it.sc)) { flat.forEach(it=>{ it.sc = null; }); return; }
   const order = []; const by = {};
   flat.forEach(it=>{ if(!by[it.sc]){ by[it.sc] = []; order.push(it.sc); } by[it.sc].push(it); });
@@ -1764,8 +1766,8 @@ function examScenHTML(item){
   return `<details class="exscen" ${open? "open":""}>
     <summary onclick="if(window.matchMedia && window.matchMedia('(min-width:901px)').matches) event.preventDefault()">
       <div class="bt">Scenario ${item.blk} of ${item.nblk}<span class="tap">눌러서 펼치기·접기</span></div>
-      <div class="bn">${sc.en}</div>
-      <div class="bq">Question ${item.bi+1} of ${item.bn} in this scenario</div>
+      ${sc.en? `<div class="bn">${sc.en}</div>`:""}
+      <div class="bq">Question ${item.bi+1} of ${item.bn} for this scenario</div>
     </summary>
     <div class="bb">${sc.brief}</div>
   </details>`;
@@ -1778,7 +1780,7 @@ function startExam(avoidLast, mockSet){
   const flat = [];
   if(mockSet){
     /* 모의고사 전용 회차: 연습 문제와 겹치지 않는 고정 70문항 */
-    mockQuestions().filter(q=>q.set===mockSet).forEach(q=>flat.push({q, d:domOf(q), sc:scenOf(q.sc)? q.sc : null}));
+    mockQuestions().filter(q=>q.set===mockSet).forEach(q=>flat.push({q, d:domOf(q)}));
   } else {
     const pools = buildExamPools();
     Object.entries(EXAM_COUNTS).forEach(([d,n])=>{
@@ -1832,7 +1834,7 @@ function examNext(){
       ${split? `</div>`:""}
     </div>
     <div class="bbar"><div class="bb-wrap${split? " wide":""}">
-      <span class="pos">답과 확신도를 골라야 진행됨</span>
+      <span class="pos">답과 확신도를 골라야 진행됨<span class="exnote-in">${EXAM_NOTICE}</span></span>
       <button class="btn btn-primary" id="exNext" disabled onclick="examNext()">다음 →</button>
     </div></div>`;
   window.scrollTo(0,0);
@@ -1885,6 +1887,7 @@ function finishExam(){
       <div class="sub" style="font-weight:700;font-size:calc(16px*var(--fs));color:${pass? "var(--ok)":"var(--no)"}">${pass? "Pass":"Did Not Pass"}</div>
       <div class="sub">추정 점수 · 정답 ${right}/${total} (${Math.round(right/total*100)}%) · 정답률 75%를 합격선 720에 맞춘 보수적 환산이며 실제 점수 산식과 다름</div>
     </div>
+    <p class="exnote" style="margin-top:0;text-align:center">${EXAM_NOTICE}</p>
     ${confSummaryHTML(EX.flat.map((item,i)=>({ok:ansRight(item.q, EX.answers[i]), conf:EX.confs[i]})))}
     <h2 style="font-size:calc(17px*var(--fs));margin:24px 0 12px">Performance by domain</h2>
     ${Object.keys(EXAM_COUNTS).filter(d=>dom[d]).map(d=>{
